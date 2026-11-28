@@ -1,11 +1,11 @@
 import { queryOptions } from '@tanstack/react-query';
 import { api } from '@/lib/api';
-import type { User } from '../userSchema';
+import { UserSchema, type User } from '../userSchema';
 import { queryKeys } from './queryKeys';
 
 async function getUser(): Promise<User> {
-  const response = await api.get<User>(`/users/me`);
-  return response.data;
+  const response = await api.get(`/users/me`);
+  return UserSchema.parse(response.data);
 }
 
 const queries = {
