@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -58,20 +57,7 @@ public static partial class InfrastructureConfiguration
     {
         services.AddOptions<JwtSettings>()
             .Bind(configuration.GetSection(JwtSettings.SectionName))
-            .Validate(settings =>
-            {
-                var validator = new JwtTokensSettingsValidator();
-                var validationResult = validator.Validate(settings);
-                if (!validationResult.IsValid)
-                {
-                    throw new OptionsValidationException(
-                        "JwtSettings",
-                        typeof(JwtSettings),
-                        validationResult.Errors.Select(e => e.ErrorMessage)
-                    );
-                }
-                return true;
-            })
+            .ValidateDataAnnotations()
             .ValidateOnStart();
 
         services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
@@ -103,20 +89,7 @@ public static partial class InfrastructureConfiguration
     {
         services.AddOptions<UsosOAuthSettings>()
             .Bind(configuration.GetSection(UsosOAuthSettings.SectionName))
-            .Validate(settings =>
-            {
-                var validator = new UsosOAuthSettingsValidator();
-                var validationResult = validator.Validate(settings);
-                if (!validationResult.IsValid)
-                {
-                    throw new OptionsValidationException(
-                        "UsosOAuthSettings",
-                        typeof(UsosOAuthSettings),
-                        validationResult.Errors.Select(e => e.ErrorMessage)
-                    );
-                }
-                return true;
-            })
+            .ValidateDataAnnotations()
             .ValidateOnStart();
 
         services.AddScoped<IUsosOAuthService, UsosOAuthService>();
