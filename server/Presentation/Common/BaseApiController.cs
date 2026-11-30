@@ -8,7 +8,7 @@ using FluentResults;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Presentation.Controllers;
+namespace Presentation.Common;
 
 [ApiController]
 [Route("api/[controller]")]

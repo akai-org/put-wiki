@@ -8,7 +8,9 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Presentation.Controllers;
+using Presentation.Common;
+
+namespace Presentation.Features.Users;
 
 public class UsersController(
     UpdateNicknameCommandHandler updateNicknameCommandHandler) : BaseApiController

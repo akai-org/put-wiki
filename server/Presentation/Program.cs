@@ -9,8 +9,8 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
+using Presentation.Common;
 using Presentation.Extensions;
-using Presentation.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 
