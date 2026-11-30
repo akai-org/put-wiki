@@ -2,7 +2,7 @@
 using System.Security.Cryptography;
 using System.Text;
 
-using Application.Features.Users.Commands.ProvisionUser;
+using Application.Auth.Commands.ProvisionUser;
 
 using Microsoft.Extensions.Options;
 
