@@ -1,11 +1,9 @@
 ﻿using Domain.Users;
 
-using Infrastructure.Auth;
-
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Infrastructure.EntitiesConfiguration;
+namespace Infrastructure.Auth;
 
 public class RefreshTokenEntityTypeConfiguration : IEntityTypeConfiguration<RefreshToken>
 {

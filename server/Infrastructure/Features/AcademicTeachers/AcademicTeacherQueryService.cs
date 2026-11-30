@@ -7,7 +7,7 @@ using Application.Features.AcademicTeachers.Queries;
 
 using Microsoft.EntityFrameworkCore;
 
-namespace Infrastructure.Services;
+namespace Infrastructure.Features.AcademicTeachers;
 
 public class AcademicTeacherQueryService(AppDbContext context) : IAcademicTeacherQueryService
 {

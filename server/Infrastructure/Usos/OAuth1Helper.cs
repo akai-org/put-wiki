@@ -4,7 +4,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace Infrastructure.Auth;
+namespace Infrastructure.Usos;
 
 // OAuth 1.0a spec: https://oauth.net/core/1.0a/
 internal static class OAuth1Helper

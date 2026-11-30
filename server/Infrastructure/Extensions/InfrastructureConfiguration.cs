@@ -12,10 +12,9 @@ using Domain.AcademicTeachers;
 using Domain.Users;
 
 using Infrastructure.Auth;
-using Infrastructure.Auth.Configuration;
-using Infrastructure.Clients;
-using Infrastructure.Repositories;
-using Infrastructure.Services;
+using Infrastructure.Features.AcademicTeachers;
+using Infrastructure.Features.Users;
+using Infrastructure.Usos;
 
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;

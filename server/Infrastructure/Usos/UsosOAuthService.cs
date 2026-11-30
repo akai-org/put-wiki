@@ -11,14 +11,11 @@ using Application.Errors;
 
 using FluentResults;
 
-using Infrastructure.Auth.Configuration;
-using Infrastructure.Clients;
-
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
-namespace Infrastructure.Auth;
+namespace Infrastructure.Usos;
 
 public partial class UsosOAuthService(
     IUsosHttpClient usosHttpClient,

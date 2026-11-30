@@ -8,8 +8,6 @@ using System.Threading.Tasks;
 
 using Application.Auth;
 
-using Infrastructure.Auth.Configuration;
-
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;

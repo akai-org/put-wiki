@@ -9,13 +9,10 @@ using Application.Errors;
 
 using FluentResults;
 
-using Infrastructure.Auth;
-using Infrastructure.Auth.Configuration;
-
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
-namespace Infrastructure.Clients;
+namespace Infrastructure.Usos;
 
 public partial class UsosHttpClient(
     HttpClient httpClient,
