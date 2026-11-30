@@ -2,7 +2,7 @@
 
 using Microsoft.AspNetCore.Routing;
 
-namespace Presentation.Transformers;
+namespace Presentation.Common;
 
 public partial class ToKebabParameterTransformer : IOutboundParameterTransformer
 {

@@ -8,7 +8,9 @@ using Application.Features.AcademicTeachers.Queries;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Presentation.Controllers;
+using Presentation.Common;
+
+namespace Presentation.Features.AcademicTeachers;
 
 public class AcademicTeachersController(
     GetAcademicTeacherQueryHandler getAcademicTeacherQueryHandler) : BaseApiController
