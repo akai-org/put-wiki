@@ -7,12 +7,12 @@ using System.Text;
 namespace Infrastructure.Usos;
 
 // OAuth 1.0a spec: https://oauth.net/core/1.0a/
-internal static class OAuth1Helper
+public static class OAuth1Helper
 {
-    internal const string SignatureMethod = "HMAC-SHA1";
-    internal const string Version = "1.0";
+    public const string SignatureMethod = "HMAC-SHA1";
+    public const string Version = "1.0";
 
-    internal static Dictionary<string, string> BuildOAuthParameters(string consumerKey, string nonce, string timestamp, string? token)
+    public static Dictionary<string, string> BuildOAuthParameters(string consumerKey, string nonce, string timestamp, string? token)
     {
         var parameters = new Dictionary<string, string>
         {
@@ -31,14 +31,14 @@ internal static class OAuth1Helper
         return parameters;
     }
 
-    internal static string CreateSignatureBaseString(string httpMethod, string url, IReadOnlyDictionary<string, string> parameters)
+    public static string CreateSignatureBaseString(string httpMethod, string url, IReadOnlyDictionary<string, string> parameters)
     {
         var sorted = parameters.OrderBy(p => p.Key, StringComparer.Ordinal).ThenBy(p => p.Value, StringComparer.Ordinal);
         var parameterString = string.Join("&", sorted.Select(p => $"{UrlEncode(p.Key)}={UrlEncode(p.Value)}"));
         return $"{httpMethod.ToUpperInvariant()}&{UrlEncode(url)}&{UrlEncode(parameterString)}";
     }
 
-    internal static string ComputeHmacSha1Signature(string signatureBaseString, string consumerSecret, string? tokenSecret)
+    public static string ComputeHmacSha1Signature(string signatureBaseString, string consumerSecret, string? tokenSecret)
     {
         var signingKey = $"{UrlEncode(consumerSecret)}&{UrlEncode(tokenSecret ?? string.Empty)}";
 
@@ -52,7 +52,7 @@ internal static class OAuth1Helper
         return Convert.ToBase64String(signatureBytes);
     }
 
-    internal static string BuildAuthorizationHeader(IReadOnlyDictionary<string, string> parameters)
+    public static string BuildAuthorizationHeader(IReadOnlyDictionary<string, string> parameters)
     {
         var headerParams = parameters
             .Where(p => p.Key.StartsWith("oauth_", StringComparison.Ordinal))
@@ -62,7 +62,7 @@ internal static class OAuth1Helper
         return $"OAuth {string.Join(", ", headerParams)}";
     }
 
-    internal static string UrlEncode(string value)
+    public static string UrlEncode(string value)
     {
         const string unreservedChars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_.~";
         var result = new StringBuilder();
