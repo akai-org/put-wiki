@@ -24,7 +24,7 @@ public partial class ProvisionUserCommandHandler(
     IUserSessionService userSessionService)
 {
 
-    public async Task<Result<JwtTokenPair>> ExecuteAsync(ProvisionUserCommand cmd,
+    public async Task<Result<SessionTokens>> ExecuteAsync(ProvisionUserCommand cmd,
         CancellationToken ct = default)
     {
         var usosResult = await usosOAuthService.HandleCallbackAndGetUserAsync(cmd.OauthToken, cmd.OauthVerifier, ct);

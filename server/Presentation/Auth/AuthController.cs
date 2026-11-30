@@ -113,7 +113,7 @@ public partial class AuthController(
         return HandleResult(Result.Ok());
     }
 
-    private void AppendTokenCookies(JwtTokenPair tokenPair)
+    private void AppendTokenCookies(SessionTokens tokens)
     {
         var accessTokenOptions = new CookieOptions
         {
@@ -121,7 +121,7 @@ public partial class AuthController(
             Secure = true,
             SameSite = SameSiteMode.Strict,
             IsEssential = true,
-            Expires = tokenPair.AccessTokenExpiresAt
+            Expires = tokens.AccessTokenExpiresAt
         };
 
         var refreshTokenOptions = new CookieOptions
@@ -130,12 +130,12 @@ public partial class AuthController(
             Secure = true,
             SameSite = SameSiteMode.Strict,
             IsEssential = true,
-            Expires = tokenPair.RefreshTokenExpiresAt,
+            Expires = tokens.RefreshTokenExpiresAt,
             Path = "/api/auth/refresh"
         };
 
-        Response.Cookies.Append(AuthConstants.AccessTokenCookieName, tokenPair.AccessToken, accessTokenOptions);
-        Response.Cookies.Append(AuthConstants.RefreshTokenCookieName, tokenPair.RefreshToken, refreshTokenOptions);
+        Response.Cookies.Append(AuthConstants.AccessTokenCookieName, tokens.AccessToken, accessTokenOptions);
+        Response.Cookies.Append(AuthConstants.RefreshTokenCookieName, tokens.RefreshToken, refreshTokenOptions);
     }
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Detected possible CSRF attack. Reason: {reason}")]

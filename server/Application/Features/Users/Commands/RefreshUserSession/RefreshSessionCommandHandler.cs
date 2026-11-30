@@ -13,7 +13,7 @@ public class RefreshSessionCommandHandler(
     IUserSessionService userSessionService,
     IUnitOfWork unitOfWork)
 {
-    public async Task<Result<JwtTokenPair>> ExecuteAsync(RefreshSessionCommand cmd, CancellationToken ct)
+    public async Task<Result<SessionTokens>> ExecuteAsync(RefreshSessionCommand cmd, CancellationToken ct)
     {
         var newPair = await userSessionService.RefreshSession(cmd.RefreshToken);
         if (newPair is null)

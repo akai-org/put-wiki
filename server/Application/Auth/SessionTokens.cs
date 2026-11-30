@@ -2,7 +2,7 @@
 
 namespace Application.Auth;
 
-public sealed record JwtTokenPair(
+public sealed record SessionTokens(
     string AccessToken,
     DateTimeOffset AccessTokenExpiresAt,
     string RefreshToken,

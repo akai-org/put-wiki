@@ -26,7 +26,7 @@ public sealed partial class JwtUserSessionService(
     /**
      * NOTE: after calling this method use IUnitOfWork to persist changes
      */
-    public JwtTokenPair CreateSession(Guid userId)
+    public SessionTokens CreateSession(Guid userId)
     {
         var now = timeProvider.GetUtcNow();
         var accessTokenExpiresAt = now.Add(settings.Value.AccessTokenLifetime);
@@ -48,7 +48,7 @@ public sealed partial class JwtUserSessionService(
 
         dbContext.RefreshTokens.Add(refreshToken);
 
-        return new JwtTokenPair(
+        return new SessionTokens(
             AccessToken: accessToken,
             AccessTokenExpiresAt: accessTokenExpiresAt,
             RefreshToken: rawRefreshTokenString,
@@ -59,7 +59,7 @@ public sealed partial class JwtUserSessionService(
     /**
      * NOTE: after calling this method use IUnitOfWork to persist changes
      */
-    public async Task<JwtTokenPair?> RefreshSession(string rawRefreshTokenString)
+    public async Task<SessionTokens?> RefreshSession(string rawRefreshTokenString)
     {
         var hashedRefreshTokenString = RefreshTokenHasher.CreateHash(rawRefreshTokenString);
 

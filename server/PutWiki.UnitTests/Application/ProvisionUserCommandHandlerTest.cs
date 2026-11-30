@@ -86,7 +86,7 @@ public class ProvisionUserCommandHandlerTest
 
         var existingUser = User.Create(hashedUsosId, fakeDate);
         var usosUserDto = new UsosUserDto(rawUsosId);
-        var fakeJwtTokenPair = new JwtTokenPair(
+        var fakeSessionTokens = new SessionTokens(
             "ACCESS_TOKEN",
             accessExpiresAt,
             "REFRESH_TOKEN",
@@ -106,7 +106,7 @@ public class ProvisionUserCommandHandlerTest
 
         _userSessionServiceMock
             .Setup(x => x.CreateSession(existingUser.Id))
-            .Returns(fakeJwtTokenPair);
+            .Returns(fakeSessionTokens);
 
         // Act
         var result = await _sut.ExecuteAsync(cmd, CancellationToken.None);
@@ -133,7 +133,7 @@ public class ProvisionUserCommandHandlerTest
         var fakeDate = new DateTimeOffset(2026, 6, 6, 12, 0, 0, TimeSpan.Zero);
         var accessExpiresAt = fakeDate.AddMinutes(15);
         var refreshExpiresAt = fakeDate.AddDays(7);
-        var fakeJwtTokenPair = new JwtTokenPair(
+        var fakeSessionTokens = new SessionTokens(
             "ACCESS_TOKEN",
             accessExpiresAt,
             "REFRESH_TOKEN",
@@ -153,7 +153,7 @@ public class ProvisionUserCommandHandlerTest
 
         _userSessionServiceMock
             .Setup(x => x.CreateSession(It.IsAny<Guid>()))
-            .Returns(fakeJwtTokenPair);
+            .Returns(fakeSessionTokens);
 
         _fakeTimeProvider.SetUtcNow(fakeDate);
 
