@@ -1,11 +1,7 @@
-﻿using System;
-using System.Text;
-using System.Text.Json;
+﻿using System.Text.Json;
 using System.Threading.Tasks;
 
 using Application.Abstractions;
-
-using Infrastructure.Auth.Configuration;
 
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
@@ -13,8 +9,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ApplicationModels;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Options;
-using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 
 using Presentation.Auth;
@@ -75,28 +69,11 @@ public static class PresentationConfiguration
 
     private static void AddPutWikiAuthentication(this IServiceCollection services)
     {
-        services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
-            .Configure<IOptions<JwtSettings>>((options, jwtOptions) =>
+        services
+            .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+            .AddJwtBearer(options =>
             {
-                var settings = jwtOptions.Value;
-
                 options.MapInboundClaims = false;
-                options.TokenValidationParameters = new TokenValidationParameters
-                {
-                    ValidateIssuer = true,
-                    ValidIssuer = settings.Issuer,
-
-                    ValidateAudience = true,
-                    ValidAudience = settings.Audience,
-
-                    ValidateIssuerSigningKey = true,
-                    IssuerSigningKey = new SymmetricSecurityKey(
-                        Encoding.UTF8.GetBytes(settings.SecretKey)),
-
-                    ValidateLifetime = true,
-                    ClockSkew = TimeSpan.Zero
-                };
-
                 options.Events = new JwtBearerEvents
                 {
                     OnMessageReceived = context =>
@@ -110,10 +87,6 @@ public static class PresentationConfiguration
                     }
                 };
             });
-
-        services
-            .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-            .AddJwtBearer();
 
         services.AddAuthorization();
     }
@@ -154,6 +127,7 @@ public static class PresentationConfiguration
                 options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
             });
 
+        services.AddExceptionHandler<GlobalExceptionHandler>();
         services.AddProblemDetails(options =>
         {
             options.CustomizeProblemDetails = context =>
