@@ -3,7 +3,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Infrastructure.EntitiesConfiguration;
+namespace Infrastructure.Features.AcademicTeachers;
 
 public class AcademicTeacherEntityTypeConfiguration : IEntityTypeConfiguration<AcademicTeacher>
 {

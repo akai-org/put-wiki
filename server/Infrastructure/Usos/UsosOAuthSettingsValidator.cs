@@ -2,7 +2,7 @@ using System;
 
 using FluentValidation;
 
-namespace Infrastructure.Auth.Configuration;
+namespace Infrastructure.Usos;
 
 public class UsosOAuthSettingsValidator : AbstractValidator<UsosOAuthSettings>
 {

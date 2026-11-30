@@ -4,11 +4,9 @@ using System.Text;
 
 using Application.Features.Users.Commands.ProvisionUser;
 
-using Infrastructure.Auth.Configuration;
-
 using Microsoft.Extensions.Options;
 
-namespace Infrastructure.Auth;
+namespace Infrastructure.Usos;
 
 public class HmacUsosIdHasher(IOptions<UsosOAuthSettings> options) : IUsosIdHasher
 {

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Infrastructure.Auth.Configuration;
+namespace Infrastructure.Auth;
 
 public class JwtSettings
 {

@@ -6,7 +6,7 @@ using Domain.AcademicTeachers;
 
 using Microsoft.EntityFrameworkCore;
 
-namespace Infrastructure.Repositories;
+namespace Infrastructure.Features.AcademicTeachers;
 
 public class AcademicTeacherRepository(AppDbContext context) : IAcademicTeacherRepository
 {

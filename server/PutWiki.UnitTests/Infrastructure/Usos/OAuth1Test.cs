@@ -2,9 +2,9 @@ using System.Collections.Generic;
 
 using FluentAssertions;
 
-using Infrastructure.Auth;
+using Infrastructure.Usos;
 
-namespace PutWiki.UnitTests.Infrastructure.Auth;
+namespace PutWiki.UnitTests.Infrastructure.Usos;
 
 public class OAuth1Test
 {

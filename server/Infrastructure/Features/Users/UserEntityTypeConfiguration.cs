@@ -3,7 +3,7 @@ using Domain.Users;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Infrastructure.EntitiesConfiguration;
+namespace Infrastructure.Features.Users;
 
 public class UserEntityTypeConfiguration : IEntityTypeConfiguration<User>
 {

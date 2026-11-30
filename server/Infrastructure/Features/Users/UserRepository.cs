@@ -7,7 +7,7 @@ using Domain.Users;
 
 using Microsoft.EntityFrameworkCore;
 
-namespace Infrastructure.Repositories;
+namespace Infrastructure.Features.Users;
 
 public class UserRepository(AppDbContext context) : IUserRepository
 {

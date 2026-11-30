@@ -6,7 +6,6 @@ using Domain.Users;
 
 using Infrastructure;
 using Infrastructure.Auth;
-using Infrastructure.Auth.Configuration;
 
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;

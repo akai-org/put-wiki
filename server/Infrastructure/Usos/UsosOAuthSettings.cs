@@ -1,4 +1,4 @@
-namespace Infrastructure.Auth.Configuration;
+namespace Infrastructure.Usos;
 
 public class UsosOAuthSettings
 {

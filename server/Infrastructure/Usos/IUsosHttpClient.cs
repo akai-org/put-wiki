@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 
 using FluentResults;
 
-namespace Infrastructure.Clients;
+namespace Infrastructure.Usos;
 
 public interface IUsosHttpClient
 {

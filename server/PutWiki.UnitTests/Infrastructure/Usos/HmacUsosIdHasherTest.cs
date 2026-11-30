@@ -1,11 +1,10 @@
 ﻿using FluentAssertions;
 
-using Infrastructure.Auth;
-using Infrastructure.Auth.Configuration;
+using Infrastructure.Usos;
 
 using Microsoft.Extensions.Options;
 
-namespace PutWiki.UnitTests.Infrastructure.Auth;
+namespace PutWiki.UnitTests.Infrastructure.Usos;
 
 public class HmacUsosIdHasherTest
 {

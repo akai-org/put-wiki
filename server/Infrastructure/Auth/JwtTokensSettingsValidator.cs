@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
 
-namespace Infrastructure.Auth.Configuration;
+namespace Infrastructure.Auth;
 
 public class JwtTokensSettingsValidator : AbstractValidator<JwtSettings>
 {

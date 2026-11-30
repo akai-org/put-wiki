@@ -11,7 +11,7 @@ using Domain.Users;
 
 using Microsoft.EntityFrameworkCore;
 
-namespace Infrastructure.Services;
+namespace Infrastructure.Features.Users;
 
 public class UserQueryService(AppDbContext context) : IUserQueryService
 {
