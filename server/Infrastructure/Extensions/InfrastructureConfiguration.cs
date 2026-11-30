@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
 
 using Application.Abstractions;
@@ -17,11 +18,13 @@ using Infrastructure.Clients;
 using Infrastructure.Repositories;
 using Infrastructure.Services;
 
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
 
 namespace Infrastructure.Extensions;
 
@@ -36,6 +39,7 @@ public static partial class InfrastructureConfiguration
         );
         services.AddScoped<IUnitOfWork>(provider => provider.GetRequiredService<AppDbContext>());
 
+        services.AddMemoryCache();
         services.AddHttpClient<IUsosHttpClient, UsosHttpClient>();
 
         services.AddScoped<IUserRepository, UserRepository>();
@@ -72,6 +76,28 @@ public static partial class InfrastructureConfiguration
                 return true;
             })
             .ValidateOnStart();
+
+        services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
+            .Configure<IOptions<JwtSettings>>((options, jwtOptions) =>
+            {
+                var settings = jwtOptions.Value;
+
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidIssuer = settings.Issuer,
+
+                    ValidateAudience = true,
+                    ValidAudience = settings.Audience,
+
+                    ValidateIssuerSigningKey = true,
+                    IssuerSigningKey = new SymmetricSecurityKey(
+                        Encoding.UTF8.GetBytes(settings.SecretKey)),
+
+                    ValidateLifetime = true,
+                    ClockSkew = TimeSpan.Zero
+                };
+            });
 
         services.AddScoped<IUserSessionService, JwtUserSessionService>();
     }
