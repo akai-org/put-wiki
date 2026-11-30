@@ -4,8 +4,8 @@ using System.Threading.Tasks;
 
 using Application.Abstractions;
 using Application.Auth;
+using Application.Auth.Commands.ProvisionUser;
 using Application.Errors;
-using Application.Features.Users.Commands.ProvisionUser;
 
 using Domain.Users;
 

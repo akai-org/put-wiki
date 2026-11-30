@@ -2,12 +2,11 @@
 using System.Threading.Tasks;
 
 using Application.Abstractions;
-using Application.Auth;
 using Application.Errors;
 
 using FluentResults;
 
-namespace Application.Features.Users.Commands.RefreshUserSession;
+namespace Application.Auth.Commands.RefreshUserSession;
 
 public class RefreshSessionCommandHandler(
     IUserSessionService userSessionService,

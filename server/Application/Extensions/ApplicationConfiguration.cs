@@ -1,6 +1,6 @@
-﻿using Application.Features.AcademicTeachers.Queries;
-using Application.Features.Users.Commands.ProvisionUser;
-using Application.Features.Users.Commands.RefreshUserSession;
+﻿using Application.Auth.Commands.ProvisionUser;
+using Application.Auth.Commands.RefreshUserSession;
+using Application.Features.AcademicTeachers.Queries;
 using Application.Features.Users.Commands.UpdateNickname;
 
 using Microsoft.Extensions.DependencyInjection;

@@ -1,3 +1,3 @@
-﻿namespace Application.Features.Users.Commands.ProvisionUser;
+﻿namespace Application.Auth.Commands.ProvisionUser;
 
 public sealed record ProvisionUserCommand(string OauthToken, string OauthVerifier);

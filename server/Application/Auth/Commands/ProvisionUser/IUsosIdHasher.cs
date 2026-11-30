@@ -1,4 +1,4 @@
-﻿namespace Application.Features.Users.Commands.ProvisionUser;
+﻿namespace Application.Auth.Commands.ProvisionUser;
 
 public interface IUsosIdHasher
 {

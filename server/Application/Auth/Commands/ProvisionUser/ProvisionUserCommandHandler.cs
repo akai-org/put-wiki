@@ -3,7 +3,6 @@ using System.Threading;
 using System.Threading.Tasks;
 
 using Application.Abstractions;
-using Application.Auth;
 using Application.Errors;
 
 using Domain.Users;
@@ -12,7 +11,7 @@ using FluentResults;
 
 using Microsoft.Extensions.Logging;
 
-namespace Application.Features.Users.Commands.ProvisionUser;
+namespace Application.Auth.Commands.ProvisionUser;
 
 public partial class ProvisionUserCommandHandler(
     IUsosOAuthService usosOAuthService,
