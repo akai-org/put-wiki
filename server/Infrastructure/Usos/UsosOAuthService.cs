@@ -18,7 +18,7 @@ using Microsoft.Extensions.Options;
 namespace Infrastructure.Usos;
 
 public partial class UsosOAuthService(
-    IUsosHttpClient usosHttpClient,
+    UsosHttpClient usosHttpClient,
     IOptions<UsosOAuthSettings> settings,
     IMemoryCache cache,
     ILogger<UsosOAuthService> logger

@@ -18,7 +18,6 @@ public partial class UsosHttpClient(
     HttpClient httpClient,
     IOptions<UsosOAuthSettings> settings,
     ILogger<UsosHttpClient> logger)
-    : IUsosHttpClient
 {
     private readonly UsosOAuthSettings _settings = settings.Value;
 

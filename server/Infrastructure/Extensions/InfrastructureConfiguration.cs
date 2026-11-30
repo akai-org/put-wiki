@@ -37,7 +37,7 @@ public static partial class InfrastructureConfiguration
         services.AddScoped<IUnitOfWork>(provider => provider.GetRequiredService<AppDbContext>());
 
         services.AddMemoryCache();
-        services.AddHttpClient<IUsosHttpClient, UsosHttpClient>();
+        services.AddHttpClient<UsosHttpClient>();
 
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddSingleton<IUsosIdHasher, HmacUsosIdHasher>();
