@@ -6,7 +6,7 @@ import { queryKeys } from './queryKeys';
 
 async function getUser(): Promise<User | null> {
   try {
-    const response = await api.get<User>(`/users/me`);
+    const response = await api.get<User>(`/api/users/me`);
     return response.data;
   } catch (error) {
     // 401 that survived the silent refresh means there is no session - not an error state.
