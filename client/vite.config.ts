@@ -31,5 +31,12 @@ export default defineConfig({
       usePolling: true,
       interval: 100,
     },
+    // In production nginx routes /api to the backend; in dev Vite does it.
+    proxy: {
+      '/api': {
+        target: process.env.VITE_API_PROXY_TARGET ?? 'http://localhost:7278',
+        changeOrigin: true,
+      },
+    },
   },
 });
