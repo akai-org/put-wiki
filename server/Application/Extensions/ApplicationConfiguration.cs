@@ -2,6 +2,8 @@
 using Application.Features.Users.Commands.ProvisionUser;
 using Application.Features.Users.Commands.RefreshUserSession;
 using Application.Features.Users.Commands.UpdateNickname;
+using Application.Features.Users.Queries.GetPrivateUserProfile;
+using Application.Features.Users.Queries.GetPublicUserProfile;
 using Application.Mappings;
 
 using Microsoft.Extensions.DependencyInjection;
@@ -22,6 +24,8 @@ public static class ApplicationConfiguration
 
         services.AddScoped<GetAcademicTeacherQueryHandler>();
         services.AddScoped<UpdateNicknameCommandHandler>();
+        services.AddScoped<GetPublicUserProfileQueryHandler>();
+        services.AddScoped<GetPrivateUserProfileQueryHandler>();
 
         return services;
     }
