@@ -15,7 +15,9 @@ export interface HeaderProps {
 
 const variantClassName: Record<HeaderVariant, string> = {
   solid: 'bg-background shadow-header',
-  transparent: '-mb-16 bg-brand/40 backdrop-blur-sm lg:-mb-22',
+  // MainLayout paints the page gradient behind the header; the navy scrim keeps white
+  // text above 4.5:1 on its lightest stop.
+  transparent: 'bg-brand/40 backdrop-blur-sm',
 };
 
 export default function Header({ variant = 'solid', showAuthAction = true }: HeaderProps) {

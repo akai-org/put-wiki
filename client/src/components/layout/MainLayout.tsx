@@ -14,9 +14,9 @@ export function MainLayout({ children }: MainLayoutProps) {
   });
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-dvh flex-col bg-gradient">
       {isWelcomePage ? <Header showAuthAction={false} variant="transparent" /> : <Header />}
-      <main className="flex flex-col items-center-safe">{children}</main>
+      <main className="flex flex-1 flex-col items-center-safe">{children}</main>
       {/* <Footer /> */}
     </div>
   );
