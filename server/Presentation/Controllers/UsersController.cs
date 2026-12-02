@@ -21,7 +21,8 @@ public class UsersController(
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetMyProfile(CancellationToken ct)
     {
-        var result = await getPrivateUserProfileQueryHandler.ExecuteAsync(ct);
+        var query = new GetPrivateUserProfileQuery();
+        var result = await getPrivateUserProfileQueryHandler.ExecuteAsync(query, ct);
 
         return HandleResult(result);
     }

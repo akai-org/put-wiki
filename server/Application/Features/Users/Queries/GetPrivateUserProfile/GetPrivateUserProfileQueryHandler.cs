@@ -13,7 +13,9 @@ public class GetPrivateUserProfileQueryHandler(
     IUserContext userContext,
     IUserQueryService userQueryService)
 {
-    public async Task<Result<PrivateUserProfileResponse>> ExecuteAsync(CancellationToken ct = default)
+    public async Task<Result<PrivateUserProfileResponse>> ExecuteAsync(
+        GetPrivateUserProfileQuery query,
+        CancellationToken ct = default)
     {
         Guid userId = userContext.UserId;
         var profile = await userQueryService.GetPrivateProfileByIdAsync(userId, ct);

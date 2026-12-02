@@ -49,7 +49,7 @@ public class GetPrivateUserProfileQueryHandlerTest
             .ReturnsAsync(expectedProfile);
 
         // Act
-        var result = await _sut.ExecuteAsync(CancellationToken.None);
+        var result = await _sut.ExecuteAsync(new GetPrivateUserProfileQuery(), CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeTrue();
@@ -71,7 +71,7 @@ public class GetPrivateUserProfileQueryHandlerTest
             .ReturnsAsync((PrivateUserProfileResponse?)null);
 
         // Act
-        var result = await _sut.ExecuteAsync(CancellationToken.None);
+        var result = await _sut.ExecuteAsync(new GetPrivateUserProfileQuery(), CancellationToken.None);
 
         // Assert
         result.IsFailed.Should().BeTrue();
