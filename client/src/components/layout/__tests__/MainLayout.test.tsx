@@ -26,17 +26,12 @@ describe('MainLayout', () => {
     expect(screen.getByText('Treść strony')).toBeInTheDocument();
   });
 
-  it('leaves the login action to the hero on the welcome page', async () => {
-    const header = await renderLayoutAt('/');
+  it.each(['/', '/lecturers/jan-kowalski'])(
+    'offers the login in the header of %s to a logged-out user',
+    async (path) => {
+      const header = await renderLayoutAt(path);
 
-    expect(
-      within(header).queryByRole('button', { name: /Zaloguj z USOS/ })
-    ).not.toBeInTheDocument();
-  });
-
-  it('shows the login action in the header on other pages', async () => {
-    const header = await renderLayoutAt('/lecturers/jan-kowalski');
-
-    expect(within(header).getByRole('button', { name: /Zaloguj z USOS/ })).toBeInTheDocument();
-  });
+      expect(within(header).getByRole('button', { name: /Zaloguj z USOS/ })).toBeInTheDocument();
+    }
+  );
 });

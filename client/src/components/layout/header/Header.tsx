@@ -1,4 +1,4 @@
-import { cn } from '@/utils';
+import { useUserSession } from '@/features/auth';
 import { AppearanceMenu } from '@/components/layout/header/components/AppearanceMenu';
 import { AuthAction } from '@/components/layout/header/components/AuthAction';
 import { Logo } from '@/components/layout/header/components/Logo';
@@ -6,40 +6,33 @@ import { MobileMenu } from '@/components/layout/header/components/MobileMenu';
 import { NavLinks } from '@/components/layout/header/components/NavLinks';
 import { SearchBar } from '@/components/layout/header/components/SearchBar';
 
-export type HeaderVariant = 'solid' | 'transparent';
+export default function Header() {
+  // Logged-out visitors only get the logo, the appearance control and the login button.
+  const { isLoggedIn } = useUserSession();
 
-export interface HeaderProps {
-  variant?: HeaderVariant;
-  showAuthAction?: boolean;
-}
-
-const variantClassName: Record<HeaderVariant, string> = {
-  solid: 'bg-background shadow-header',
-  // MainLayout paints the page gradient behind the header; the navy scrim keeps white
-  // text above 4.5:1 on its lightest stop.
-  transparent: 'bg-brand/40 backdrop-blur-sm',
-};
-
-export default function Header({ variant = 'solid', showAuthAction = true }: HeaderProps) {
   return (
     <header
       aria-label="PUTWiki"
-      className={cn(
-        'sticky top-0 z-50 w-full text-foreground select-none',
-        variantClassName[variant]
-      )}
+      className="sticky top-0 z-50 w-full text-foreground drop-shadow-header select-none"
     >
       <div className="mx-auto flex h-16 w-full max-w-header items-center gap-5.5 px-5 sm:px-8 lg:h-22">
         <Logo />
-        <NavLinks className="hidden lg:block" />
 
-        <div className="hidden flex-1 items-center justify-end gap-5.5 lg:flex">
-          <SearchBar className="max-w-search" />
+        {isLoggedIn ? (
+          <>
+            <NavLinks className="hidden lg:block" />
+            <div className="hidden min-w-0 flex-1 justify-center lg:flex">
+              <SearchBar className="max-w-search" />
+            </div>
+          </>
+        ) : null}
+
+        <div className="ml-auto hidden items-center gap-5.5 lg:flex">
           <AppearanceMenu />
-          {showAuthAction ? <AuthAction variant="desktop" /> : null}
+          <AuthAction variant="desktop" />
         </div>
 
-        <MobileMenu className="ml-auto lg:hidden" showAuthAction={showAuthAction} />
+        <MobileMenu className="ml-auto lg:hidden" />
       </div>
     </header>
   );

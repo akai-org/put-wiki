@@ -5,11 +5,18 @@ import { server } from '@/tests/__mocks__/node';
 import { authHandlers } from '@/tests/__mocks__/authHandlers';
 import { renderWithProviders } from '@/tests/utils/renderWithProviders';
 import type { AppProvidersOptions } from '@/tests/utils/AppProviders';
-import { Header, type HeaderProps } from '..';
+import { Header } from '..';
 
-async function renderHeader(props: HeaderProps = {}, options: AppProvidersOptions = {}) {
-  renderWithProviders(<Header {...props} />, { theme: 'light', ...options });
+async function renderHeader(options: AppProvidersOptions = {}) {
+  renderWithProviders(<Header />, { theme: 'light', ...options });
   return screen.findByRole('banner');
+}
+
+async function renderLoggedInHeader(options: AppProvidersOptions = {}) {
+  server.use(...authHandlers.loggedIn);
+  const header = await renderHeader(options);
+  await within(header).findByText('Witaj, Lolek');
+  return header;
 }
 
 function getMainNav() {
@@ -26,18 +33,45 @@ describe('Header', () => {
     document.documentElement.classList.remove('dark');
   });
 
-  describe('links', () => {
-    it('renders the logo as a link to the home page', async () => {
-      await renderHeader();
+  describe('logged out', () => {
+    it('shows only the logo, the "Wygląd" control and the login button', async () => {
+      const header = await renderHeader();
 
-      expect(screen.getByRole('link', { name: 'PUTWiki – strona główna' })).toHaveAttribute(
+      expect(within(header).getByRole('link', { name: 'PUTWiki – strona główna' })).toHaveAttribute(
         'href',
         '/'
       );
+      expect(within(header).getByRole('button', { name: 'Wygląd' })).toBeInTheDocument();
+      expect(within(header).getByRole('button', { name: /Zaloguj z USOS/ })).toBeInTheDocument();
+      expect(within(header).queryByRole('navigation')).not.toBeInTheDocument();
+      expect(within(header).queryByRole('search')).not.toBeInTheDocument();
+    });
+
+    it('keeps the mobile menu to the "Wygląd" control and the login button', async () => {
+      const user = userEvent.setup();
+      await renderHeader();
+
+      await user.click(screen.getByRole('button', { name: 'Otwórz menu' }));
+
+      const dialog = await screen.findByRole('dialog', { name: 'Menu nawigacyjne' });
+      expect(within(dialog).getByRole('button', { name: 'Wygląd' })).toBeInTheDocument();
+      expect(within(dialog).getByRole('button', { name: /Zaloguj z USOS/ })).toBeInTheDocument();
+      expect(within(dialog).queryByRole('navigation')).not.toBeInTheDocument();
+      expect(within(dialog).queryByRole('search')).not.toBeInTheDocument();
+    });
+  });
+
+  describe('logged in', () => {
+    it('greets the user instead of offering the login', async () => {
+      const header = await renderLoggedInHeader();
+
+      expect(
+        within(header).queryByRole('button', { name: /Zaloguj z USOS/ })
+      ).not.toBeInTheDocument();
     });
 
     it('renders catalog links in the main navigation', async () => {
-      await renderHeader();
+      await renderLoggedInHeader();
 
       const nav = getMainNav();
       expect(within(nav).getByRole('link', { name: 'Przedmioty' })).toHaveAttribute(
@@ -51,7 +85,7 @@ describe('Header', () => {
     });
 
     it('marks the link of the current section as the current page', async () => {
-      await renderHeader({}, { initialPath: '/courses/algorytmy' });
+      await renderLoggedInHeader({ initialPath: '/courses/algorytmy' });
 
       const nav = getMainNav();
       expect(within(nav).getByRole('link', { name: 'Przedmioty' })).toHaveAttribute(
@@ -64,23 +98,49 @@ describe('Header', () => {
     });
 
     it('does not mark any section link on the welcome page', async () => {
-      await renderHeader({ variant: 'transparent' }, { initialPath: '/' });
+      await renderLoggedInHeader({ initialPath: '/' });
 
       const nav = getMainNav();
       for (const name of ['Przedmioty', 'Prowadzący']) {
         expect(within(nav).getByRole('link', { name })).not.toHaveAttribute('aria-current');
       }
     });
-  });
 
-  describe('search', () => {
     it('renders a labelled search field with the catalog placeholder', async () => {
-      await renderHeader();
+      await renderLoggedInHeader();
 
       const search = within(screen.getByRole('search')).getByRole('searchbox', {
         name: 'Szukaj przedmiotów i prowadzących',
       });
       expect(search).toHaveAttribute('placeholder', 'Szukaj przedmiotów i prowadzących');
+    });
+
+    it('opens a mobile menu with navigation, search and the "Wygląd" control', async () => {
+      const user = userEvent.setup();
+      await renderLoggedInHeader();
+
+      const toggle = screen.getByRole('button', { name: 'Otwórz menu' });
+      expect(toggle).toHaveAttribute('aria-expanded', 'false');
+
+      await user.click(toggle);
+
+      const dialog = await screen.findByRole('dialog', { name: 'Menu nawigacyjne' });
+      expect(toggle).toHaveAttribute('aria-expanded', 'true');
+      expect(within(dialog).getByRole('link', { name: 'Przedmioty' })).toBeInTheDocument();
+      expect(within(dialog).getByRole('link', { name: 'Prowadzący' })).toBeInTheDocument();
+      expect(within(dialog).getByRole('searchbox')).toBeInTheDocument();
+      expect(within(dialog).getByRole('button', { name: 'Wygląd' })).toBeInTheDocument();
+    });
+
+    it('closes the mobile menu after choosing a link', async () => {
+      const user = userEvent.setup();
+      await renderLoggedInHeader();
+
+      await user.click(screen.getByRole('button', { name: 'Otwórz menu' }));
+      const dialog = await screen.findByRole('dialog', { name: 'Menu nawigacyjne' });
+      await user.click(within(dialog).getByRole('link', { name: 'Prowadzący' }));
+
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     });
   });
 
@@ -131,56 +191,7 @@ describe('Header', () => {
     });
   });
 
-  describe('auth action', () => {
-    it('shows the login button by default', async () => {
-      await renderHeader();
-
-      expect(screen.getByRole('button', { name: /Zaloguj z USOS/ })).toBeInTheDocument();
-    });
-
-    it('greets the logged-in user', async () => {
-      server.use(...authHandlers.loggedIn);
-      await renderHeader();
-
-      expect(await screen.findByText('Witaj, Lolek')).toBeInTheDocument();
-    });
-
-    it('hides the auth action when showAuthAction is false', async () => {
-      await renderHeader({ variant: 'transparent', showAuthAction: false });
-
-      expect(screen.queryByRole('button', { name: /Zaloguj z USOS/ })).not.toBeInTheDocument();
-    });
-  });
-
   describe('mobile menu', () => {
-    it('opens a dialog with navigation, search and the "Wygląd" control', async () => {
-      const user = userEvent.setup();
-      await renderHeader();
-
-      const toggle = screen.getByRole('button', { name: 'Otwórz menu' });
-      expect(toggle).toHaveAttribute('aria-expanded', 'false');
-
-      await user.click(toggle);
-
-      const dialog = await screen.findByRole('dialog', { name: 'Menu nawigacyjne' });
-      expect(toggle).toHaveAttribute('aria-expanded', 'true');
-      expect(within(dialog).getByRole('link', { name: 'Przedmioty' })).toBeInTheDocument();
-      expect(within(dialog).getByRole('link', { name: 'Prowadzący' })).toBeInTheDocument();
-      expect(within(dialog).getByRole('searchbox')).toBeInTheDocument();
-      expect(within(dialog).getByRole('button', { name: 'Wygląd' })).toBeInTheDocument();
-    });
-
-    it('closes after choosing a link', async () => {
-      const user = userEvent.setup();
-      await renderHeader();
-
-      await user.click(screen.getByRole('button', { name: 'Otwórz menu' }));
-      const dialog = await screen.findByRole('dialog', { name: 'Menu nawigacyjne' });
-      await user.click(within(dialog).getByRole('link', { name: 'Prowadzący' }));
-
-      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-    });
-
     it('closes with its close button', async () => {
       const user = userEvent.setup();
       await renderHeader();

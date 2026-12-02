@@ -177,6 +177,7 @@
   --radius-search: 12px;
 
   --shadow-header: 0 8px 24px rgb(22 41 87 / 0.07);
+  --drop-shadow-header: 0 8px 24px rgb(22 41 87 / 0.07);
 
   --shadow-2xs: var(--shadow-2xs);
   --shadow-xs: var(--shadow-xs);

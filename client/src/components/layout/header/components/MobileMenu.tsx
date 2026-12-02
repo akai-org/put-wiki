@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/Sheet';
+import { useUserSession } from '@/features/auth';
 import { cn } from '@/utils';
 import { focusRing } from '../focusRing';
 import { AppearanceMenu } from './AppearanceMenu';
@@ -14,13 +15,8 @@ const iconButtonClassName = cn(
   focusRing
 );
 
-export function MobileMenu({
-  showAuthAction = true,
-  className,
-}: {
-  showAuthAction?: boolean;
-  className?: string;
-}) {
+export function MobileMenu({ className }: { className?: string }) {
+  const { isLoggedIn } = useUserSession();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
@@ -53,17 +49,18 @@ export function MobileMenu({
           </SheetClose>
         </div>
 
-        <NavLinks onNavigate={close} orientation="vertical" />
+        {isLoggedIn ? (
+          <>
+            <NavLinks onNavigate={close} orientation="vertical" />
+            <SearchBar />
+          </>
+        ) : null}
 
-        <SearchBar />
-
-        <div className="flex items-center gap-4 border-t border-border pt-4">
+        <div className={cn('flex items-center gap-4', isLoggedIn && 'border-t border-border pt-4')}>
           <AppearanceMenu />
-          {showAuthAction ? (
-            <div className="flex flex-1 justify-end">
-              <AuthAction onAction={close} variant="mobile" />
-            </div>
-          ) : null}
+          <div className="flex flex-1 justify-end">
+            <AuthAction onAction={close} variant="mobile" />
+          </div>
         </div>
       </SheetContent>
     </Sheet>

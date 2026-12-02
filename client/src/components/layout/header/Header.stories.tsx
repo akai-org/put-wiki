@@ -4,13 +4,12 @@ import Header from './Header';
 import { withAppProviders } from '@/tests/utils/withAppProviders';
 import { authHandlers } from '@/tests/__mocks__/authHandlers';
 
-// Stand-in for the welcome page gradient (owned by the welcome page task). `primary` has
-// about the same lightness as the lightest Figma stop (#A297BC), so contrast checks stay honest.
-const withWelcomeGradient: Decorator = (Story) => (
-  <div className="min-h-screen bg-linear-to-br from-primary via-muted to-background">
+// Same gradient as MainLayout paints behind the header on every page.
+const withPageGradient: Decorator = (Story) => (
+  <div className="min-h-screen bg-gradient">
     <Story />
-    <section className="px-8 pt-40">
-      <p className="text-4xl font-bold text-foreground">Strona powitalna</p>
+    <section className="px-8 pt-20">
+      <p className="text-4xl font-bold text-foreground">Treść strony</p>
     </section>
   </div>
 );
@@ -23,41 +22,30 @@ const meta = {
     theme: 'light',
     msw: authHandlers.loggedOut,
   },
-  args: {
-    variant: 'solid',
-    showAuthAction: true,
-  },
-  argTypes: {
-    variant: { control: 'inline-radio', options: ['solid', 'transparent'] },
-  },
-  decorators: [withAppProviders],
+  decorators: [withPageGradient, withAppProviders],
 } satisfies Meta<typeof Header>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Standard: Story = {};
+const loggedIn = { msw: authHandlers.loggedIn };
 
-export const StandardLoggedIn: Story = {
-  parameters: { msw: authHandlers.loggedIn },
+export const LoggedOut: Story = {};
+
+export const LoggedIn: Story = {
+  parameters: loggedIn,
 };
 
-export const StandardActiveLink: Story = {
-  parameters: { router: { initialPath: '/courses' } },
+export const ActiveLink: Story = {
+  parameters: { ...loggedIn, router: { initialPath: '/courses' } },
 };
 
-export const StandardDark: Story = {
+export const DarkLoggedOut: Story = {
   parameters: { theme: 'dark' },
 };
 
-export const Transparent: Story = {
-  args: { variant: 'transparent', showAuthAction: false },
-  decorators: [withWelcomeGradient],
-};
-
-export const TransparentDark: Story = {
-  ...Transparent,
-  parameters: { theme: 'dark' },
+export const DarkLoggedIn: Story = {
+  parameters: { ...loggedIn, theme: 'dark' },
 };
 
 const openMobileMenu: Story['play'] = async ({ canvas, canvasElement, userEvent }) => {
@@ -67,9 +55,7 @@ const openMobileMenu: Story['play'] = async ({ canvas, canvasElement, userEvent 
     name: 'Menu nawigacyjne',
   });
   // The sheet fades in from opacity 0, so wait for the animation instead of checking the first frame.
-  await waitFor(() =>
-    expect(within(dialog).getByRole('navigation', { name: 'Główna nawigacja' })).toBeVisible()
-  );
+  await waitFor(() => expect(within(dialog).getByRole('button', { name: 'Wygląd' })).toBeVisible());
 };
 
 export const Mobile: Story = {
@@ -79,5 +65,5 @@ export const Mobile: Story = {
 
 export const MobileLoggedIn: Story = {
   ...Mobile,
-  parameters: { msw: authHandlers.loggedIn },
+  parameters: loggedIn,
 };
