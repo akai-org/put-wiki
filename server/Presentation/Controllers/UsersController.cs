@@ -3,7 +3,6 @@ using System.Threading.Tasks;
 
 using Application.Features.Users.Commands.UpdateNickname;
 using Application.Features.Users.Queries.GetPrivateUserProfile;
-using Application.Features.Users.Queries.GetPublicUserProfile;
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -13,7 +12,6 @@ namespace Presentation.Controllers;
 
 public class UsersController(
     UpdateNicknameCommandHandler updateNicknameCommandHandler,
-    GetPublicUserProfileQueryHandler getPublicUserProfileQueryHandler,
     GetPrivateUserProfileQueryHandler getPrivateUserProfileQueryHandler) : BaseApiController
 {
     [Authorize]
@@ -24,19 +22,6 @@ public class UsersController(
     public async Task<IActionResult> GetMyProfile(CancellationToken ct)
     {
         var result = await getPrivateUserProfileQueryHandler.ExecuteAsync(ct);
-
-        return HandleResult(result);
-    }
-
-    [AllowAnonymous]
-    [HttpGet("{nickname}")]
-    [ProducesResponseType(typeof(PublicUserProfileResponse), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> GetPublicProfile(string nickname, CancellationToken ct)
-    {
-        var query = new GetPublicUserProfileQuery(nickname);
-        var result = await getPublicUserProfileQueryHandler.ExecuteAsync(query, ct);
 
         return HandleResult(result);
     }
