@@ -118,6 +118,11 @@ namespace Infrastructure.Migrations
                         .HasColumnType("citext")
                         .HasColumnName("nickname");
 
+                    b.Property<string>("ProfileSlug")
+                        .HasMaxLength(39)
+                        .HasColumnType("character varying(39)")
+                        .HasColumnName("profile_slug");
+
                     b.HasKey("Id")
                         .HasName("pk_users");
 
@@ -129,6 +134,11 @@ namespace Infrastructure.Migrations
                         .IsUnique()
                         .HasDatabaseName("ix_users_nickname")
                         .HasFilter("\"nickname\" IS NOT NULL");
+
+                    b.HasIndex("ProfileSlug")
+                        .IsUnique()
+                        .HasDatabaseName("ix_users_profile_slug")
+                        .HasFilter("\"profile_slug\" IS NOT NULL");
 
                     b.ToTable("users", (string)null);
                 });

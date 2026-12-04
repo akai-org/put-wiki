@@ -11,6 +11,7 @@ public partial class User
     public required string HashedUsosId { get; init; } = null!;
     public required DateTimeOffset JoinedDate { get; init; }
     public Nickname? Nickname { get; private set; }
+    public ProfileSlug? ProfileSlug { get; private set; }
 
     [SetsRequiredMembers]
     private User() { }
@@ -35,6 +36,7 @@ public partial class User
             return Result.Fail(result.Errors);
 
         Nickname = result.Value;
+        ProfileSlug = ProfileSlug.Create(result.Value, Id);
         return Result.Ok();
     }
 }

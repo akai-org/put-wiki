@@ -24,5 +24,17 @@ public class UserEntityTypeConfiguration : IEntityTypeConfiguration<User>
         builder.HasIndex(x => x.Nickname)
             .IsUnique()
             .HasFilter("\"nickname\" IS NOT NULL");
+
+        builder.Property(x => x.ProfileSlug)
+            .HasConversion(
+                s => s != null ? s.Value : null,
+                v => v != null ? ProfileSlug.Parse(v).Value : null)
+            .HasColumnName("profile_slug")
+            .HasMaxLength(ProfileSlug.MaxLength)
+            .IsRequired(false);
+
+        builder.HasIndex(x => x.ProfileSlug)
+            .IsUnique()
+            .HasFilter("\"profile_slug\" IS NOT NULL");
     }
 }
