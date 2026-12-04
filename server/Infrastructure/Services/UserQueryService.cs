@@ -34,56 +34,32 @@ public class UserQueryService(AppDbContext context) : IUserQueryService
 
         var nicknameObject = nicknameResult.Value;
 
-        var user = await context.Users
+        return await context.Users
             .AsNoTracking()
             .Where(u => u.Nickname == nicknameObject)
-            .Select(u => new
-            {
-                u.Nickname,
-                u.JoinedDate
-            })
+            .Select(u => new PublicUserProfileResponse(
+                u.Nickname!.Value,
+                DateOnly.FromDateTime(u.JoinedDate.UtcDateTime),
+                DefaultUserStatus,
+                DefaultOpinionsCount,
+                DefaultReactionsCount,
+                DefaultKarma))
             .FirstOrDefaultAsync(ct);
-
-        if (user is null)
-        {
-            return null;
-        }
-
-        return new PublicUserProfileResponse(
-            user.Nickname!.Value,
-            DateOnly.FromDateTime(user.JoinedDate.UtcDateTime),
-            DefaultUserStatus,
-            DefaultOpinionsCount,
-            DefaultReactionsCount,
-            DefaultKarma);
     }
 
     public async Task<PrivateUserProfileResponse?> GetPrivateProfileByIdAsync(
         Guid userId,
         CancellationToken ct = default)
     {
-        var user = await context.Users
+        return await context.Users
             .AsNoTracking()
             .Where(u => u.Id == userId)
-            .Select(u => new
-            {
-                u.Nickname,
-                u.JoinedDate
-            })
+            .Select(u => new PrivateUserProfileResponse(
+                u.Nickname != null ? u.Nickname.Value : null,
+                DateOnly.FromDateTime(u.JoinedDate.UtcDateTime),
+                DefaultIsUsosVerified,
+                u.Nickname != null ? u.Nickname.Value : null,
+                DefaultUserStatus))
             .FirstOrDefaultAsync(ct);
-
-        if (user is null)
-        {
-            return null;
-        }
-
-        var nicknameValue = user.Nickname?.Value;
-
-        return new PrivateUserProfileResponse(
-            nicknameValue,
-            DateOnly.FromDateTime(user.JoinedDate.UtcDateTime),
-            DefaultIsUsosVerified,
-            nicknameValue,
-            DefaultUserStatus);
     }
 }
