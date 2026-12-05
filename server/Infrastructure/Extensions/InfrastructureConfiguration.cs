@@ -6,6 +6,7 @@ using Application.Abstractions;
 using Application.Auth;
 using Application.Features.AcademicTeachers.Queries;
 using Application.Features.Users.Commands.ProvisionUser;
+using Application.Features.Users.Queries;
 
 using Domain.AcademicTeachers;
 using Domain.Users;
@@ -39,6 +40,7 @@ public static partial class InfrastructureConfiguration
         services.AddHttpClient<IUsosHttpClient, UsosHttpClient>();
 
         services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IUserQueryService, UserQueryService>();
         services.AddSingleton<IUsosIdHasher, HmacUsosIdHasher>();
 
         services.AddSingleton(TimeProvider.System);
