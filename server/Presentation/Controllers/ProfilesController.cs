@@ -13,13 +13,13 @@ public class ProfilesController(
     GetPublicUserProfileQueryHandler getPublicUserProfileQueryHandler) : BaseApiController
 {
     [AllowAnonymous]
-    [HttpGet("{nickname}")]
+    [HttpGet("{slug}")]
     [ProducesResponseType(typeof(PublicUserProfileResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> GetPublicProfile([FromRoute] string nickname, CancellationToken ct)
+    public async Task<IActionResult> GetPublicProfile([FromRoute] string slug, CancellationToken ct)
     {
-        var query = new GetPublicUserProfileQuery(nickname);
+        var query = new GetPublicUserProfileQuery(slug);
         var result = await getPublicUserProfileQueryHandler.ExecuteAsync(query, ct);
 
         return HandleResult(result);

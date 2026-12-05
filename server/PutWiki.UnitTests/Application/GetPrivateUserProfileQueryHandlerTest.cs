@@ -37,7 +37,7 @@ public class GetPrivateUserProfileQueryHandlerTest
             "Lolek",
             new DateOnly(2026, 6, 15),
             true,
-            "Lolek",
+            "lolek-a1b2c3d4",
             "Aktywny");
 
         _userContextMock

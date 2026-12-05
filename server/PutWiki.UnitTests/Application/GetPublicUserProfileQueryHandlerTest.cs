@@ -6,6 +6,8 @@ using Application.Errors;
 using Application.Features.Users.Queries;
 using Application.Features.Users.Queries.GetPublicUserProfile;
 
+using Domain.Users;
+
 using FluentAssertions;
 
 using Moq;
@@ -27,6 +29,8 @@ public class GetPublicUserProfileQueryHandlerTest
     public async Task ExecuteAsync_WhenUserExists_ShouldReturnPublicProfile()
     {
         // Arrange
+        const string rawSlug = "lolek-a1b2c3d4";
+        var parsedSlug = ProfileSlug.Parse(rawSlug).Value;
         var expectedProfile = new PublicUserProfileResponse(
             "Lolek",
             new DateOnly(2026, 6, 15),
@@ -36,11 +40,11 @@ public class GetPublicUserProfileQueryHandlerTest
             0);
 
         _userQueryServiceMock
-            .Setup(x => x.GetPublicProfileByNicknameAsync("Lolek", It.IsAny<CancellationToken>()))
+            .Setup(x => x.GetPublicProfileBySlugAsync(parsedSlug, It.IsAny<CancellationToken>()))
             .ReturnsAsync(expectedProfile);
 
         // Act
-        var result = await _sut.ExecuteAsync(new GetPublicUserProfileQuery("Lolek"), CancellationToken.None);
+        var result = await _sut.ExecuteAsync(new GetPublicUserProfileQuery(rawSlug), CancellationToken.None);
 
         // Assert
         result.IsSuccess.Should().BeTrue();
@@ -51,12 +55,15 @@ public class GetPublicUserProfileQueryHandlerTest
     public async Task ExecuteAsync_WhenUserNotFound_ShouldReturnNotFoundError()
     {
         // Arrange
+        const string rawSlug = "nonexistent-a1b2c3d4";
+        var parsedSlug = ProfileSlug.Parse(rawSlug).Value;
+
         _userQueryServiceMock
-            .Setup(x => x.GetPublicProfileByNicknameAsync("NonExistent", It.IsAny<CancellationToken>()))
+            .Setup(x => x.GetPublicProfileBySlugAsync(parsedSlug, It.IsAny<CancellationToken>()))
             .ReturnsAsync((PublicUserProfileResponse?)null);
 
         // Act
-        var result = await _sut.ExecuteAsync(new GetPublicUserProfileQuery("NonExistent"), CancellationToken.None);
+        var result = await _sut.ExecuteAsync(new GetPublicUserProfileQuery(rawSlug), CancellationToken.None);
 
         // Assert
         result.IsFailed.Should().BeTrue();
@@ -66,16 +73,38 @@ public class GetPublicUserProfileQueryHandlerTest
     [Theory]
     [InlineData("")]
     [InlineData("   ")]
-    public async Task ExecuteAsync_WhenNicknameIsBlank_ShouldReturnValidationError(string nickname)
+    [InlineData("lolek")]
+    [InlineData("Invalid-Slug-a1b2c3d4")]
+    [InlineData("jan--kowalski-a1b2c3d4")]
+    public async Task ExecuteAsync_WhenSlugHasInvalidFormat_ShouldReturnValidationErrorWithDomainReason(string slug)
     {
         // Act
-        var result = await _sut.ExecuteAsync(new GetPublicUserProfileQuery(nickname), CancellationToken.None);
+        var result = await _sut.ExecuteAsync(new GetPublicUserProfileQuery(slug), CancellationToken.None);
 
         // Assert
         result.IsFailed.Should().BeTrue();
-        result.Errors.Should().ContainSingle().Which.Should().BeOfType<ValidationError>();
+        var error = result.Errors.Should().ContainSingle().Which.Should().BeOfType<ValidationError>().Subject;
+        error.Reasons.Should().ContainSingle().Which.Should().BeOfType<ProfileSlugInvalidFormatError>();
         _userQueryServiceMock.Verify(
-            x => x.GetPublicProfileByNicknameAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()),
+            x => x.GetPublicProfileBySlugAsync(It.IsAny<ProfileSlug>(), It.IsAny<CancellationToken>()),
+            Times.Never);
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_WhenSlugExceedsMaxLength_ShouldReturnValidationErrorWithTooLongReason()
+    {
+        // Arrange
+        var longSlug = $"{new string('a', Nickname.MaxLength + 1)}-a1b2c3d4";
+
+        // Act
+        var result = await _sut.ExecuteAsync(new GetPublicUserProfileQuery(longSlug), CancellationToken.None);
+
+        // Assert
+        result.IsFailed.Should().BeTrue();
+        var error = result.Errors.Should().ContainSingle().Which.Should().BeOfType<ValidationError>().Subject;
+        error.Reasons.Should().ContainSingle().Which.Should().BeOfType<ProfileSlugTooLongError>();
+        _userQueryServiceMock.Verify(
+            x => x.GetPublicProfileBySlugAsync(It.IsAny<ProfileSlug>(), It.IsAny<CancellationToken>()),
             Times.Never);
     }
 }

@@ -1,3 +1,3 @@
 namespace Application.Features.Users.Queries.GetPublicUserProfile;
 
-public sealed record GetPublicUserProfileQuery(string Nickname);
+public sealed record GetPublicUserProfileQuery(string Slug);
