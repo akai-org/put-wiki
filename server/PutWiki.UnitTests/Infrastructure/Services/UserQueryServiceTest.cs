@@ -36,7 +36,7 @@ public class UserQueryServiceTest
         // Assert
         result.Should().NotBeNull();
         result.Nickname.Should().Be("Łukasz Żółć");
-        result.JoinedDate.Should().Be(new DateOnly(2026, 6, 15));
+        result.JoinedAt.Should().Be(new DateTimeOffset(2026, 6, 15, 10, 0, 0, TimeSpan.Zero));
         result.UserStatus.Should().Be("Aktywny");
         result.Opinions.Should().Be(0);
         result.Reactions.Should().Be(0);
@@ -83,7 +83,7 @@ public class UserQueryServiceTest
         result.Should().NotBeNull();
         result.Nickname.Should().Be("Jan Kowalski");
         result.ProfileSlug.Should().Be(user.ProfileSlug!.Value);
-        result.JoinedDate.Should().Be(new DateOnly(2026, 6, 15));
+        result.JoinedAt.Should().Be(new DateTimeOffset(2026, 6, 15, 10, 0, 0, TimeSpan.Zero));
         result.UserStatus.Should().Be("Aktywny");
     }
 
@@ -108,7 +108,7 @@ public class UserQueryServiceTest
         result.Should().NotBeNull();
         result.Nickname.Should().BeNull();
         result.ProfileSlug.Should().BeNull();
-        result.JoinedDate.Should().Be(new DateOnly(2026, 6, 16));
+        result.JoinedAt.Should().Be(new DateTimeOffset(2026, 6, 16, 10, 0, 0, TimeSpan.Zero));
     }
 
     private static AppDbContext CreateContext(SqliteConnection connection)

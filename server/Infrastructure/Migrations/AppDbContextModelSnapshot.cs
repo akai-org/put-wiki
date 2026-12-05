@@ -109,9 +109,9 @@ namespace Infrastructure.Migrations
                         .HasColumnType("text")
                         .HasColumnName("hashed_usos_id");
 
-                    b.Property<DateTimeOffset>("JoinedDate")
+                    b.Property<DateTimeOffset>("JoinedAt")
                         .HasColumnType("timestamp with time zone")
-                        .HasColumnName("joined_date");
+                        .HasColumnName("joined_at");
 
                     b.Property<string>("Nickname")
                         .HasMaxLength(30)

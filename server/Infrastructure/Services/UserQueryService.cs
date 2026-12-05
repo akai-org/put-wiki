@@ -30,7 +30,7 @@ public class UserQueryService(AppDbContext context) : IUserQueryService
             .Where(u => u.ProfileSlug == slug)
             .Select(u => new PublicUserProfileResponse(
                 u.Nickname!.Value,
-                DateOnly.FromDateTime(u.JoinedDate.UtcDateTime),
+                u.JoinedAt,
                 DefaultUserStatus,
                 DefaultOpinionsCount,
                 DefaultReactionsCount,
@@ -47,7 +47,7 @@ public class UserQueryService(AppDbContext context) : IUserQueryService
             .Where(u => u.Id == userId)
             .Select(u => new PrivateUserProfileResponse(
                 u.Nickname != null ? u.Nickname.Value : null,
-                DateOnly.FromDateTime(u.JoinedDate.UtcDateTime),
+                u.JoinedAt,
                 u.ProfileSlug != null ? u.ProfileSlug.Value : null,
                 DefaultUserStatus))
             .FirstOrDefaultAsync(ct);
