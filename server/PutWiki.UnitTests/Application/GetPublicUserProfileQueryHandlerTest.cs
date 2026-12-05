@@ -33,7 +33,7 @@ public class GetPublicUserProfileQueryHandlerTest
         var parsedSlug = ProfileSlug.Parse(rawSlug).Value;
         var expectedProfile = new PublicUserProfileResponse(
             "Lolek",
-            new DateOnly(2026, 6, 15),
+            new DateTimeOffset(2026, 6, 15, 10, 0, 0, TimeSpan.Zero),
             "Aktywny",
             0,
             0,

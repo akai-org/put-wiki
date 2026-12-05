@@ -4,6 +4,6 @@ namespace Application.Features.Users.Queries.GetPrivateUserProfile;
 
 public sealed record PrivateUserProfileResponse(
     string? Nickname,
-    DateOnly JoinedDate,
+    DateTimeOffset JoinedAt,
     string? ProfileSlug,
     string UserStatus);

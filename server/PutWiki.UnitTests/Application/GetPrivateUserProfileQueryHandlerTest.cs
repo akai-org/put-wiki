@@ -35,7 +35,7 @@ public class GetPrivateUserProfileQueryHandlerTest
         var userId = Guid.CreateVersion7();
         var expectedProfile = new PrivateUserProfileResponse(
             "Lolek",
-            new DateOnly(2026, 6, 15),
+            new DateTimeOffset(2026, 6, 15, 10, 0, 0, TimeSpan.Zero),
             "lolek-a1b2c3d4",
             "Aktywny");
 

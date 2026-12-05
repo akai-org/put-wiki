@@ -4,7 +4,7 @@ namespace Application.Features.Users.Queries.GetPublicUserProfile;
 
 public sealed record PublicUserProfileResponse(
     string Nickname,
-    DateOnly JoinedDate,
+    DateTimeOffset JoinedAt,
     string UserStatus,
     int Opinions,
     int Reactions,
