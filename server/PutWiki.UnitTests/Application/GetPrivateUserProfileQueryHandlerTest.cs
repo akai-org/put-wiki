@@ -36,7 +36,6 @@ public class GetPrivateUserProfileQueryHandlerTest
         var expectedProfile = new PrivateUserProfileResponse(
             "Lolek",
             new DateOnly(2026, 6, 15),
-            true,
             "lolek-a1b2c3d4",
             "Aktywny");
 

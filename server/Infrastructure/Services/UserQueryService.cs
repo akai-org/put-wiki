@@ -20,7 +20,6 @@ public class UserQueryService(AppDbContext context) : IUserQueryService
     private const int DefaultOpinionsCount = 0;
     private const int DefaultReactionsCount = 0;
     private const int DefaultKarma = 0;
-    private const bool DefaultIsUsosVerified = true;
 
     public async Task<PublicUserProfileResponse?> GetPublicProfileBySlugAsync(
         ProfileSlug slug,
@@ -49,7 +48,6 @@ public class UserQueryService(AppDbContext context) : IUserQueryService
             .Select(u => new PrivateUserProfileResponse(
                 u.Nickname != null ? u.Nickname.Value : null,
                 DateOnly.FromDateTime(u.JoinedDate.UtcDateTime),
-                DefaultIsUsosVerified,
                 u.ProfileSlug != null ? u.ProfileSlug.Value : null,
                 DefaultUserStatus))
             .FirstOrDefaultAsync(ct);
