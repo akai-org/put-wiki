@@ -22,21 +22,13 @@ public class UserQueryService(AppDbContext context) : IUserQueryService
     private const int DefaultKarma = 0;
     private const bool DefaultIsUsosVerified = true;
 
-    public async Task<PublicUserProfileResponse?> GetPublicProfileByNicknameAsync(
-        string nickname,
+    public async Task<PublicUserProfileResponse?> GetPublicProfileBySlugAsync(
+        ProfileSlug slug,
         CancellationToken ct = default)
     {
-        var nicknameResult = Nickname.Create(nickname);
-        if (nicknameResult.IsFailed)
-        {
-            return null;
-        }
-
-        var nicknameObject = nicknameResult.Value;
-
         return await context.Users
             .AsNoTracking()
-            .Where(u => u.Nickname == nicknameObject)
+            .Where(u => u.ProfileSlug == slug)
             .Select(u => new PublicUserProfileResponse(
                 u.Nickname!.Value,
                 DateOnly.FromDateTime(u.JoinedDate.UtcDateTime),
@@ -58,7 +50,7 @@ public class UserQueryService(AppDbContext context) : IUserQueryService
                 u.Nickname != null ? u.Nickname.Value : null,
                 DateOnly.FromDateTime(u.JoinedDate.UtcDateTime),
                 DefaultIsUsosVerified,
-                u.Nickname != null ? u.Nickname.Value : null,
+                u.ProfileSlug != null ? u.ProfileSlug.Value : null,
                 DefaultUserStatus))
             .FirstOrDefaultAsync(ct);
     }
