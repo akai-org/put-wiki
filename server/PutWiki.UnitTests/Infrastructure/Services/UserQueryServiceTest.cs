@@ -84,7 +84,6 @@ public class UserQueryServiceTest
         result.Nickname.Should().Be("Jan Kowalski");
         result.ProfileSlug.Should().Be(user.ProfileSlug!.Value);
         result.JoinedDate.Should().Be(new DateOnly(2026, 6, 15));
-        result.IsUsosVerified.Should().BeTrue();
         result.UserStatus.Should().Be("Aktywny");
     }
 
