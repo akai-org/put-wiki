@@ -59,7 +59,7 @@ The state of a **Course** or **Teaching Assignment** that is not taught in the c
 _Avoid_: Archived, deleted, historical
 
 **Data Import** _(import danych)_:
-The automatic transfer of **Courses**, **Teaching Assignments** and **Lecturers** from official PUT sources into PutWiki, run at the start of each semester or on an **Administrator**'s request.
+The automatic transfer of **Courses**, **Teaching Assignments** and **Lecturers** from official PUT sources into PutWiki, run on a schedule or on an **Administrator**'s request.
 _Avoid_: Sync, scraping, crawl
 
 ## Pages
