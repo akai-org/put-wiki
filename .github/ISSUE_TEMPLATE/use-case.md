@@ -1,0 +1,28 @@
+---
+name: Use Case
+about: A use case from the functional requirements. Parent of its Task issues, usually one for the backend and one for the frontend.
+title: 'UC-<NN> <name>'
+labels: type:use-case
+assignees: ''
+
+---
+
+## Summary
+The goal of the use case in one sentence.
+
+## Links
+- Use case: [UC-<NN>](https://github.com/akai-org/put-wiki/blob/main/docs/product/requirements/functional.md)
+- Business case: parent issue
+- Business rules: [BR-<NN>](https://github.com/akai-org/put-wiki/blob/main/docs/product/requirements/business-rules.md)
+- Non-functional requirements: [NFR-<NN>](https://github.com/akai-org/put-wiki/blob/main/docs/product/requirements/non-functional.md)
+
+## [Acceptance criteria](https://www.atlassian.com/work-management/project-management/acceptance-criteria)
+- [ ] The main scenario works end to end.
+- [ ] Extension <step><letter>: [expected behaviour]
+- [ ] BR-<NN> is enforced.
+
+## Visuals (optional)
+Screenshots, Figma links, etc.
+
+## Notes
+Important context.
