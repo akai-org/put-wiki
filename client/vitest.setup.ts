@@ -4,7 +4,7 @@ import '@testing-library/jest-dom/vitest';
 
 import { server } from './src/tests/__mocks__/node';
 
-beforeAll(() => server.listen());
+beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
 afterEach(() => {
   // Vitest runs without globals, so RTL cannot register its automatic cleanup.
   cleanup();
