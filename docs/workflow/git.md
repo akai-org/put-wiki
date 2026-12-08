@@ -1,10 +1,10 @@
 # Git Workflow
 
-We work with Git following **[Trunk-based Development](https://www.atlassian.com/continuous-delivery/continuous-integration/trunk-based-development)**.
+We work with Git following **[Trunk-based development](https://www.atlassian.com/continuous-delivery/continuous-integration/trunk-based-development)**.
 
 ## Branching Strategy
 
-1. **`main`**: Code is merged here only after passing CI. This is the production version. The last merge with changes represents the latest deployed version (we have CD).
+1. **`main`**: Code is merged here only after passing CI. This is the production version. The last merge with changes represents the latest deployed version.
 2. **Feature branches**: Created from `main`.
    - Naming convention: `ID-short-desc`, where ID is the issue ID.
 
