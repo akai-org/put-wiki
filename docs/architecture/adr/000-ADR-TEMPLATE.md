@@ -29,3 +29,5 @@ Considered options and why we rejected them:
 ## Links to external or internal resources
 - [Demystifying Architectural Decision Records: Why Every Project Needs Them by Daniel Mackay](https://www.dandoescode.com/blog/demystifying-architectural-decision-records-why-every-project-needs-them)
 - [Documenting Architecture Decisions by Michael Nygard](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions.html)
+- https://adr.github.io/madr/
+

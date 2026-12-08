@@ -20,17 +20,17 @@ We have decided to implement **independent versioning** for the `client` and `se
 ## Consequences
 
 ### (+):
-- **CD resource efficiency:** We avoid rebuilding and releasing the frontend if only backend code was changed (and vice versa), saving GitHub Actions minutes.
-- **Precise rollbacks:** Decoupled versioning allows us to easily revert a faulty client release to a previous version without affecting the stable backend (and vice versa).
-- **Controlled downtime:** A manual trigger gives developers full control over the exact moment the production server restarts, avoiding sudden downtimes during peak hours. Also by using maintenance page the user friendly page is displayed during deployment.
-- **Hardware optimization:** By building images with Github Runner and only pulling images from container registry instead of building them on the Raspberry Pi, we significantly reduce the CPU and memory load on our physical hardware.
+- We avoid rebuilding and releasing the frontend if only backend code was changed (and vice versa), saving GitHub Actions minutes.
+- Decoupled versioning allows us to easily revert a faulty client release to a previous version without affecting the stable backend (and vice versa).
+- A manual trigger gives developers full control over the exact moment the production server restarts, avoiding sudden downtimes during peak hours. Also by using maintenance page the user friendly page is displayed during deployment.
+- By building images with Github Runner and only pulling images from container registry instead of building them on the Raspberry Pi, we significantly reduce the CPU and memory load on our physical hardware.
 
 ### (-):
-- **Manual overhead:** It requires an extra manual click from the developer to push code to production, making the process not fully automated.
-- **Human error:** There is a risk that a developer merges a PR and forgets to click the "Deploy" button, leaving the production environment out of sync with the `main` branch.
-- **Complexity in tracking:** It might sometimes be slightly confusing for newcomers to determine if the latest code on `main` is actually running on production without checking the GitHub Deployments tab in repo.
-- **Github Releases mismatch:** Because the repository has 2 independently versioned applications, the standard GitHub Releases page becomes a chronological mix of frontend and backend tags (e.g., `client-v1.2.0`, `server-v2.0.1`). This fragmentation makes it harder to see the unified state of the system at a glance, and the "Latest release" badge on the repository homepage will only display the most recently updated component, potentially hiding the current version of the other app.
-- **Cloudflare 502 HTTP status issue:** When starting maintenance page and stopping proxy (and vice versa) there is a few seconds when nothing can process requests, therefore Cloudflare displays 502 Bad Gateway for a short period of time (apart from that maintenance page is visible). However to fix that we would need to learn and configure more powerful tool like Traefik which is not crucial for current project scale.
+- It requires an extra manual click from the developer to push code to production, making the process not fully automated.
+- There is a risk that a developer merges a PR and forgets to click the "Deploy" button, leaving the production environment out of sync with the `main` branch.
+- It might sometimes be slightly confusing for newcomers to determine if the latest code on `main` is actually running on production without checking the GitHub Deployments tab in repo.
+- Because the repository has 2 independently versioned applications, the standard GitHub Releases page becomes a chronological mix of frontend and backend tags (e.g., `client-v1.2.0`, `server-v2.0.1`). This fragmentation makes it harder to see the unified state of the system at a glance, and the "Latest release" badge on the repository homepage will only display the most recently updated component, potentially hiding the current version of the other app.
+- When starting maintenance page and stopping proxy (and vice versa) there is a few seconds when nothing can process requests, therefore Cloudflare displays 502 Bad Gateway for a short period of time (apart from that maintenance page is visible). However to fix that we would need to learn and configure more powerful tool like Traefik which is not crucial for current project scale.
 
 ## Alternatives
 Considered options and why we rejected them:
