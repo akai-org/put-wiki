@@ -1,0 +1,181 @@
+# PutWiki
+
+PutWiki gives students of Poznan University of Technology (PUT) one trustworthy place to learn about courses and lecturers, and lets them share anonymous opinions about the classes they took. Each term below is given in English with its Polish equivalent in brackets.
+
+## Study programmes
+
+**Field of Study** _(kierunek studiów)_:
+A named area of study offered by a faculty, e.g. Informatyka.
+_Avoid_: Major, degree course, kierunek (in English text)
+
+**Study Level** _(stopień studiów)_:
+The cycle of studies: first-cycle (I stopień) or second-cycle (II stopień).
+_Avoid_: Degree, degree level
+
+**Study Mode** _(forma studiów)_:
+Whether studies are full-time (stacjonarne) or part-time (niestacjonarne).
+_Avoid_: Study type, study form
+
+**Study Programme** _(program studiów)_:
+A **Field of Study** offered at one **Study Level** in one **Study Mode**, e.g. full-time first-cycle Informatyka. Identified by a programme code such as `S1Inf1`.
+_Avoid_: Programme of study, curriculum, degree course
+
+**Academic Year** _(rok akademicki)_:
+The yearly teaching cycle in which **Class Groups** run, e.g. 2025/2026.
+_Avoid_: School year, cycle
+
+**Semester** _(semestr)_:
+The position of a **Course** in the plan of its **Study Programme**, e.g. semester 3.
+_Avoid_: Term (for this meaning)
+
+## Courses and teaching
+
+**Course** _(przedmiot)_:
+A subject as defined in one **Study Programme**, identified by the programme code and the course code, e.g. `S1Inf1>ELEK`. It stays the same **Course** across **Academic Years**, but two **Study Programmes** never share one: `S1Inf1>ANAM` and `N1Inf1>ANAM` are different **Courses**.
+_Avoid_: Subject, module
+
+**Class Type** _(forma zajęć)_:
+A kind of classes in which a **Course** is taught: lecture, laboratory, tutorial (ćwiczenia), project or seminar.
+_Avoid_: Course type, subject type, course form
+
+**Class Group** _(grupa zajęciowa)_:
+A group of students taking one **Class Type** of a **Course** in one **Academic Year**, taught by one **Lecturer**.
+_Avoid_: Group, section
+
+**Lecturer** _(prowadzący)_:
+A person who teaches at least one **Class Group**, regardless of their position or **Academic Title**, including doctoral students.
+_Avoid_: Academic teacher, teacher, instructor, professor
+
+**Academic Title** _(tytuł / stopień naukowy)_:
+A scientific degree or title a **Lecturer** holds, e.g. dr inż. or prof.
+_Avoid_: Degree
+
+**Teaching Assignment** _(przydział zajęć)_:
+A **Lecturer** teaching one **Class Type** of one **Course**, whatever the **Academic Year** or the number of **Class Groups**. It is what an **Opinion** is about.
+_Avoid_: Course type, class, lecturer's course
+
+**Inactive** _(nieprowadzony)_:
+The state of a **Course** or **Teaching Assignment** that is not taught in the current **Academic Year**. It is kept with all its **Opinions**, never deleted.
+_Avoid_: Archived, deleted, historical
+
+**Data Import** _(import danych)_:
+The automatic transfer of **Courses**, **Teaching Assignments** and **Lecturers** from official PUT sources into PutWiki, run at the start of each semester or on an **Administrator**'s request.
+_Avoid_: Sync, scraping, crawl
+
+## Pages
+
+**Welcome Page** _(strona powitalna)_:
+The only page a **Visitor** can see; it invites them to sign in through USOS.
+_Avoid_: Landing page, home page
+
+**Home Page** _(strona główna)_:
+The first page a signed-in **Student** sees, with an overview and a way into the catalogues.
+_Avoid_: Dashboard, welcome page
+
+**Onboarding** _(wprowadzenie)_:
+The short, skippable sequence of steps a **Student** goes through right after their first sign-in, one of which sets their **Nickname**.
+_Avoid_: Tutorial, wizard, first-run
+
+**Course Catalogue** _(katalog przedmiotów)_:
+The page for finding **Courses** by name and narrowing them by **Study Programme** attributes and **Semester**.
+_Avoid_: Course list, course search
+
+**Lecturer Catalogue** _(katalog prowadzących)_:
+The page for finding **Lecturers** by name and narrowing them by the **Study Programmes** they teach in.
+_Avoid_: Lecturer list, lecturer search
+
+**Course Profile** _(profil przedmiotu)_:
+The page that presents one **Course**: its official information, its **Teaching Assignments** and what **Students** have shared about them.
+_Avoid_: Course page, course card (that is PUT's official syllabus document)
+
+**Lecturer Profile** _(profil prowadzącego)_:
+The page that presents one **Lecturer**, built from official PUT sources only, with their **Teaching Assignments**.
+_Avoid_: Lecturer page, teacher profile
+
+## Grades
+
+**Exam Report** _(protokół)_:
+PUT's official record of final grades for one **Class Type** of a **Course** in one semester, kept in USOS.
+_Avoid_: Protocol, grade sheet
+
+**Grade Distribution** _(rozkład ocen)_:
+The share of each final grade in the **Exam Reports** of one **Class Type** of a **Course** in one **Academic Year**, as computed by USOS.
+_Avoid_: Grade statistics, grade histogram
+
+**Pass Rate** _(zdawalność)_:
+The share of passing grades in a **Grade Distribution**.
+_Avoid_: Success rate, pass percentage
+
+## Accounts
+
+**Visitor** _(gość)_:
+A person who has not signed in. A **Visitor** sees only the invitation to sign in.
+_Avoid_: Guest, anonymous user
+
+**Account** _(konto)_:
+A person's identity in PutWiki, created on their first sign-in through USOS, which is allowed only to an **Active Student**. It never holds data that identifies the person.
+_Avoid_: User, student account, private profile
+
+**Student** _(student)_:
+A person whose **Account** has the student role: either an **Active Student** or a **Former Student**.
+_Avoid_: User, member
+
+**Active Student** _(aktywny student)_:
+A **Student** whom USOS reports as currently studying at PUT. Only an **Active Student** without a **Posting Restriction** may publish **Opinions**, **Votes** and **Ratings**.
+_Avoid_: Verified student, current student
+
+**Former Student** _(były student)_:
+A **Student** whom USOS no longer reports as currently studying at PUT, e.g. a graduate. A **Former Student** can read and delete their own content but cannot publish.
+_Avoid_: Graduate, alumnus, inactive user
+
+**Student Status** _(status studenta)_:
+Whether a **Student** is an **Active Student** or a **Former Student**, as last reported by USOS. It is independent of any **Posting Restriction**.
+_Avoid_: Student standing, account status, account state
+
+**Sign-in Method** _(metoda logowania)_:
+A way a person proves they own an **Account**. USOS is the only one an **Account** can be created with; others can only be added to an existing **Account**.
+_Avoid_: Login provider, identity provider
+
+**Administrator** _(administrator)_:
+A person whose **Account** has the administrator role, which is granted manually and allows moderation.
+_Avoid_: Moderator, admin user, editor
+
+**Public Profile** _(profil publiczny)_:
+The view of an **Account** that other signed-in **Students** can see.
+_Avoid_: Student profile, user profile
+
+**Nickname** _(pseudonim)_:
+The name under which an **Account** appears to others, chosen by its owner.
+_Avoid_: Username, display name, login
+
+## Opinions
+
+**Opinion** _(opinia)_:
+A plain-text statement written by a **Student** about one **Teaching Assignment** they took part in.
+_Avoid_: Review, comment, rating
+
+**Vote** _(głos)_:
+A **Student**'s up or down judgement of another **Student**'s **Opinion**; one per **Student** per **Opinion**.
+_Avoid_: Like, reaction, upvote (as a noun for both directions)
+
+**Rating** _(ocena)_:
+A **Student**'s score from 1 to 5 stars for one **Teaching Assignment** they took part in; one per **Student** per **Teaching Assignment**, independent of any **Opinion**.
+_Avoid_: Course rating, stars, score, grade (a grade is what PUT gives a student)
+
+## Moderation
+
+**Content Check** _(automatyczna weryfikacja treści)_:
+The automatic screening an **Opinion** passes before it is published; an **Opinion** that fails is rejected with a reason.
+_Avoid_: Filter, auto-moderation
+
+**Report** _(zgłoszenie)_:
+A **Student**'s notice to **Administrators** that an **Opinion** may be illegal or break the rules, with a reason category.
+_Avoid_: Flag, complaint, notice
+
+**Removal** _(usunięcie przez administratora)_:
+An **Administrator**'s decision to take down an **Opinion**; its author sees that it was removed and why.
+_Avoid_: Moderation, ban, deletion (deletion is what an author does to their own **Opinion**)
+
+**Posting Restriction** _(blokada publikowania)_:
+An **Administrator**'s decision that a **Student** may not publish anything until it is lifted; the **Student** sees it and why.
+_Avoid_: Ban, ban flag, suspension
