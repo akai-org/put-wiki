@@ -2,7 +2,7 @@ import type { Decorator } from '@storybook/react-vite';
 import { AppProviders } from './AppProviders';
 
 /**
- * Wraps a story in theme, React Query and router providers.
+ * Wraps a story in `AppProviders`.
  * Configure with `parameters.theme` and `parameters.router.initialPath`.
  */
 export const withAppProviders: Decorator = (Story, { parameters }) => (

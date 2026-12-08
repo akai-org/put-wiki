@@ -9,7 +9,6 @@ export interface AppProvidersOptions {
   theme?: Theme;
 }
 
-/** Theme, React Query and router providers for tests and stories. */
 export function AppProviders({
   children,
   initialPath,
