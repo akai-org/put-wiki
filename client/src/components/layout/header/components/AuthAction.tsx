@@ -1,5 +1,6 @@
 import { User } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
+import { Button } from '@/components/ui/Button';
 import { useUserSession } from '@/features/auth';
 import { cn } from '@/utils';
 import { focusRing } from '../focusRing';
@@ -13,32 +14,39 @@ export function AuthAction({
 }) {
   const { user, isLoggedIn, login } = useUserSession();
 
+  if (!isLoggedIn) {
+    return (
+      <Button
+        className={cn(
+          'rounded-full border border-border hover:border-foreground hover:bg-transparent hover:text-foreground dark:hover:bg-transparent',
+          variant === 'mobile' && 'w-full text-base'
+        )}
+        onClick={() => {
+          login();
+          onAction?.();
+        }}
+        size="lg"
+        type="button"
+        variant="ghost"
+      >
+        <User aria-hidden="true" />
+        Zaloguj z USOS
+      </Button>
+    );
+  }
+
   if (variant === 'mobile') {
-    return isLoggedIn ? (
+    return (
       <div className="flex items-center gap-3">
         <div className="flex size-9 items-center justify-center rounded-full border border-border bg-muted text-muted-foreground">
           <User aria-hidden="true" className="size-5" />
         </div>
         <span className="text-muted-foreground">Witaj, {user?.nickname}</span>
       </div>
-    ) : (
-      <button
-        className={cn(
-          'flex w-full items-center justify-center gap-2 rounded-full border border-border py-2 text-center font-medium text-foreground hover:border-foreground',
-          focusRing
-        )}
-        onClick={() => {
-          login();
-          onAction?.();
-        }}
-        type="button"
-      >
-        <User aria-hidden="true" className="size-4" /> Zaloguj z USOS
-      </button>
     );
   }
 
-  return isLoggedIn ? (
+  return (
     <Link
       className={cn(
         'group flex items-center gap-3 rounded-full transition-all hover:opacity-90',
@@ -53,17 +61,5 @@ export function AuthAction({
         <User aria-hidden="true" className="size-5" />
       </div>
     </Link>
-  ) : (
-    <button
-      className={cn(
-        'flex h-10 shrink-0 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium whitespace-nowrap text-foreground transition-colors hover:border-foreground',
-        focusRing
-      )}
-      onClick={login}
-      type="button"
-    >
-      <User aria-hidden="true" className="size-4" />
-      Zaloguj z USOS
-    </button>
   );
 }
