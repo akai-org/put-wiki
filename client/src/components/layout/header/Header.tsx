@@ -13,7 +13,7 @@ export default function Header() {
   return (
     <header
       aria-label="PUTWiki"
-      className="sticky top-0 z-50 w-full text-foreground drop-shadow-header select-none"
+      className="sticky top-0 z-50 w-full bg-brand/40 text-foreground shadow-glass backdrop-blur-xl backdrop-saturate-150 select-none"
     >
       <div className="mx-auto flex h-16 w-full max-w-header items-center gap-5.5 px-5 sm:px-8 lg:h-22">
         <Logo />
