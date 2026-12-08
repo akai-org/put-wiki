@@ -9,21 +9,16 @@ We meet weekly. We upload notes from every meeting on [AKAI's google drive](http
 ### Meetings & decision making
 
 - We hold brief planning meetings to review progress, blockers, and priorities.
-- We discuss tasks in progress and confirm goals for the iteration.
-- When needed we use Figma board for brainstorming and visual references.
+- We discuss tasks in progress on [kanban board](https://github.com/orgs/akai-org/projects/23) (Github Projects) and assign new ones.
+- When needed we use Figma board for design, brainstorming and visual references.
 
-### Reflecting decisions for next iteration
+In **Backlog** column there are tasks ready to be picked for next iterations (unless marked with WIP prefix). Collaborators assign themselves to tasks and move them to **In progress** column. 
 
-- Review issues in **Backlog** on GitHub Projects.
-- Move selected issues to **Todo** for the current iteration.
-- Ensure each issue has a clear description and acceptance criteria.
-
-> [!NOTE] 
->We use issue templates (and PR template too). The most common we use daily are: **Task** and **User story**.
+All issues use templates with at least summary and acceptance criteria. They also have assigned various prefix labels such as: `area:`, `type:`, `prio:` and other labels.
 
 ### Working on issues
 
-1. Pick an unassigned issue from **Todo**.
+1. Pick an unassigned issue not prefixed with WIP from **Backlog**.
 2. Assign it to yourself and move it to **In Progress**.
 3. Create a branch following [branching guidelines](/docs/workflow/git.md).
 4. Complete the work and prepare a PR.
