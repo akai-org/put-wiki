@@ -3,7 +3,7 @@
 > [!NOTE]
 > Terms written with capital letters (Course, Teaching Assignment, Opinion, …) are defined in the [glossary](./GLOSSARY.md). Why PutWiki exists and what it deliberately does not do is described in the [product vision](./vision.md).
 
-A business case (BC) describes, at business level, how people achieve a goal with PutWiki: who takes part, what starts it and in which order things happen. Each step refers to the use cases (UC) that support it. The use cases are specified in the functional requirements.
+A business case (BC) describes, at business level, how people achieve a goal with PutWiki: who takes part, what starts it and in which order things happen. Each step refers to the use cases (UC) that support it. The use cases are specified in the [functional requirements](./requirements/functional.md).
 
 Conventions:
 
@@ -25,12 +25,12 @@ Conventions:
 
 | Business case | Primary actor | Use cases |
 |---|---|---|
-| [BC1 Joining PutWiki](#bc1-joining-putwiki) | Visitor | UC-01, UC-02, UC-03 |
-| [BC2 Researching a course](#bc2-researching-a-course) | Student | UC-04, UC-05, UC-06, UC-07, UC-08 |
-| [BC3 Sharing experience](#bc3-sharing-experience) | Active Student | UC-09, UC-10, UC-11, UC-12 |
-| [BC4 Managing own account](#bc4-managing-own-account) | Student | UC-13, UC-14, UC-15, UC-16 |
-| [BC5 Moderating content](#bc5-moderating-content) | Student, Administrator | UC-17, UC-18, UC-19, UC-20, UC-21 |
-| [BC6 Keeping data current](#bc6-keeping-data-current) | Scheduler, Administrator | UC-22, UC-23, UC-24 |
+| [BC1 Joining PutWiki](#bc1-joining-putwiki) | Visitor | [UC-01](./requirements/functional.md#uc-01-sign-in-with-usos), [UC-02](./requirements/functional.md#uc-02-complete-onboarding), [UC-03](./requirements/functional.md#uc-03-sign-out) |
+| [BC2 Researching a course](#bc2-researching-a-course) | Student | [UC-04](./requirements/functional.md#uc-04-find-course), [UC-05](./requirements/functional.md#uc-05-view-course-profile), [UC-06](./requirements/functional.md#uc-06-browse-opinions), [UC-07](./requirements/functional.md#uc-07-find-lecturer), [UC-08](./requirements/functional.md#uc-08-view-lecturer-profile) |
+| [BC3 Sharing experience](#bc3-sharing-experience) | Active Student | [UC-09](./requirements/functional.md#uc-09-publish-opinion), [UC-10](./requirements/functional.md#uc-10-delete-own-opinion), [UC-11](./requirements/functional.md#uc-11-rate-teaching-assignment), [UC-12](./requirements/functional.md#uc-12-vote-on-opinion) |
+| [BC4 Managing own account](#bc4-managing-own-account) | Student | [UC-13](./requirements/functional.md#uc-13-view-own-account), [UC-14](./requirements/functional.md#uc-14-set-nickname), [UC-15](./requirements/functional.md#uc-15-view-public-profile), [UC-16](./requirements/functional.md#uc-16-delete-account) |
+| [BC5 Moderating content](#bc5-moderating-content) | Student, Administrator | [UC-17](./requirements/functional.md#uc-17-report-opinion), [UC-18](./requirements/functional.md#uc-18-review-report), [UC-19](./requirements/functional.md#uc-19-remove-opinion), [UC-20](./requirements/functional.md#uc-20-impose-posting-restriction), [UC-21](./requirements/functional.md#uc-21-lift-posting-restriction) |
+| [BC6 Keeping data current](#bc6-keeping-data-current) | Scheduler, Administrator | [UC-22](./requirements/functional.md#uc-22-import-data), [UC-23](./requirements/functional.md#uc-23-collect-grade-distributions), [UC-24](./requirements/functional.md#uc-24-hide-lecturer-data) |
 
 ---
 
@@ -41,11 +41,11 @@ Conventions:
 **Trigger:** A Visitor opens PutWiki.
 
 1. The Visitor reads on the Welcome Page what PutWiki offers and how it treats their data.
-2. The Visitor signs in through USOS. On their first sign-in PutWiki creates an Account, provided USOS reports them as an Active Student. **[UC-01 Sign in with USOS]**
-3. _(system)_ On every sign-in PutWiki refreshes the Student's Student Status and collects the Grade Distributions of the Courses they took part in. **[UC-23 Collect Grade Distributions]**
-4. After their first sign-in the Student goes through Onboarding, where they can set their Nickname or skip it. **[UC-02 Complete Onboarding, UC-14 Set Nickname]**
+2. The Visitor signs in through USOS. On their first sign-in PutWiki creates an Account, provided USOS reports them as an Active Student. **[UC-01 Sign in with USOS](./requirements/functional.md#uc-01-sign-in-with-usos)**
+3. _(system)_ On every sign-in PutWiki refreshes the Student's Student Status and collects the Grade Distributions of the Courses they took part in. **[UC-23 Collect Grade Distributions](./requirements/functional.md#uc-23-collect-grade-distributions)**
+4. After their first sign-in the Student goes through Onboarding, where they can set their Nickname or skip it. **[UC-02 Complete Onboarding](./requirements/functional.md#uc-02-complete-onboarding), [UC-14 Set Nickname](./requirements/functional.md#uc-14-set-nickname)**
 5. The Student lands on the Home Page and continues with BC2 or BC3.
-6. The Student signs out when they are done. **[UC-03 Sign out]**
+6. The Student signs out when they are done. **[UC-03 Sign out](./requirements/functional.md#uc-03-sign-out)**
 
 **Outcome:** The Student has an Account that holds no data identifying them.
 
@@ -63,10 +63,10 @@ Conventions:
 **Primary actor:** Student (Active or Former).
 **Trigger:** The Student wants to know more about a Course or a Lecturer.
 
-1. The Student finds the Course in the Course Catalogue by its name, optionally narrowing the results by Field of Study, Study Level, Study Mode and Semester. **[UC-04 Find Course]**
-2. The Student opens the Course Profile. It shows the Course's official information, its Teaching Assignments, their Ratings, the Course's Grade Distribution and Pass Rate, and a link to the official course card. **[UC-05 View Course Profile]**
-3. The Student reads the Opinions, filtering them by Class Type or Lecturer and sorting them by date or by Votes. **[UC-06 Browse Opinions]**
-4. The Student follows a Lecturer to their Lecturer Profile, or finds a Lecturer directly in the Lecturer Catalogue. **[UC-07 Find Lecturer, UC-08 View Lecturer Profile]**
+1. The Student finds the Course in the Course Catalogue by its name, optionally narrowing the results by Field of Study, Study Level, Study Mode and Semester. **[UC-04 Find Course](./requirements/functional.md#uc-04-find-course)**
+2. The Student opens the Course Profile. It shows the Course's official information, its Teaching Assignments, their Ratings, the Course's Grade Distribution and Pass Rate, and a link to the official course card. **[UC-05 View Course Profile](./requirements/functional.md#uc-05-view-course-profile)**
+3. The Student reads the Opinions, filtering them by Class Type or Lecturer and sorting them by date or by Votes. **[UC-06 Browse Opinions](./requirements/functional.md#uc-06-browse-opinions)**
+4. The Student follows a Lecturer to their Lecturer Profile, or finds a Lecturer directly in the Lecturer Catalogue. **[UC-07 Find Lecturer](./requirements/functional.md#uc-07-find-lecturer), [UC-08 View Lecturer Profile](./requirements/functional.md#uc-08-view-lecturer-profile)**
 5. For anything binding, the Student follows the links to official PUT pages.
 
 **Outcome:** The Student has a structured picture of the Course and its Lecturers, built from official data and the experience of other Students.
@@ -80,16 +80,16 @@ Conventions:
 **Trigger:** The Student has taken part in classes of a Course, during or after the semester.
 
 1. The Student opens the Course Profile of a Course they took part in.
-2. The Student rates the Teaching Assignment they took part in. **[UC-11 Rate Teaching Assignment]**
-3. The Student writes an Opinion about that Teaching Assignment. PutWiki checks with USOS that the Student took part in it and runs the Content Check before publishing it. **[UC-09 Publish Opinion]**
-4. Other Students read the Opinion and Vote on it. **[UC-12 Vote on Opinion]**
-5. The author can later delete the Opinion, for example to fix a mistake, and write a new one. **[UC-10 Delete own Opinion]**
+2. The Student rates the Teaching Assignment they took part in. **[UC-11 Rate Teaching Assignment](./requirements/functional.md#uc-11-rate-teaching-assignment)**
+3. The Student writes an Opinion about that Teaching Assignment. PutWiki checks with USOS that the Student took part in it and runs the Content Check before publishing it. **[UC-09 Publish Opinion](./requirements/functional.md#uc-09-publish-opinion)**
+4. Other Students read the Opinion and Vote on it. **[UC-12 Vote on Opinion](./requirements/functional.md#uc-12-vote-on-opinion)**
+5. The author can later delete the Opinion, for example to fix a mistake, and write a new one. **[UC-10 Delete own Opinion](./requirements/functional.md#uc-10-delete-own-opinion)**
 
 **Outcome:** The Opinion and the Rating are visible to all Students on the Course Profile and on the Lecturer Profile.
 
 **Variations:**
 
-- A Student without a Nickname must set one before publishing an Opinion. **[UC-14 Set Nickname]**
+- A Student without a Nickname must set one before publishing an Opinion. **[UC-14 Set Nickname](./requirements/functional.md#uc-14-set-nickname)**
 - A Student who did not take part in the Teaching Assignment, has a Posting Restriction or is a Former Student cannot publish and is told why.
 - An Opinion that fails the Content Check is not published. The Student sees the reason and can correct the Opinion.
 
@@ -101,10 +101,10 @@ Conventions:
 **Primary actor:** Student (Active or Former).
 **Trigger:** The Student wants to review or change something about their Account.
 
-1. The Student opens their Account. It shows their Opinions, any Removal of them with its reason, any Posting Restriction with its reason, and the outcome of Reports they sent. **[UC-13 View own Account]**
-2. The Student changes their Nickname, at most once every 30 days. **[UC-14 Set Nickname]**
-3. The Student looks at another Student's Public Profile, reached from one of their Opinions. **[UC-15 View Public Profile]**
-4. The Student deletes their Account, which also erases their Opinions, Votes and Ratings. **[UC-16 Delete Account]**
+1. The Student opens their Account. It shows their Opinions, any Removal of them with its reason, any Posting Restriction with its reason, and the outcome of Reports they sent. **[UC-13 View own Account](./requirements/functional.md#uc-13-view-own-account)**
+2. The Student changes their Nickname, at most once every 30 days. **[UC-14 Set Nickname](./requirements/functional.md#uc-14-set-nickname)**
+3. The Student looks at another Student's Public Profile, reached from one of their Opinions. **[UC-15 View Public Profile](./requirements/functional.md#uc-15-view-public-profile)**
+4. The Student deletes their Account, which also erases their Opinions, Votes and Ratings. **[UC-16 Delete Account](./requirements/functional.md#uc-16-delete-account)**
 
 **Outcome:** The Student's Account reflects their choices, or it no longer exists.
 
@@ -116,11 +116,11 @@ Conventions:
 **Primary actors:** Student, Administrator.
 **Trigger:** An Opinion breaks the rules, or a Student believes it does.
 
-1. _(system)_ The Content Check stops obvious problems, such as spam, links and vulgar words, before an Opinion is published. This is part of UC-09.
-2. A Student who believes a published Opinion is illegal or breaks the rules Reports it. **[UC-17 Report Opinion]**
-3. An Administrator reviews the Report and either dismisses it or takes the Opinion down. The Student who sent the Report sees the outcome. **[UC-18 Review Report, UC-19 Remove Opinion]**
+1. _(system)_ The Content Check stops obvious problems, such as spam, links and vulgar words, before an Opinion is published. This is part of [UC-09](./requirements/functional.md#uc-09-publish-opinion).
+2. A Student who believes a published Opinion is illegal or breaks the rules Reports it. **[UC-17 Report Opinion](./requirements/functional.md#uc-17-report-opinion)**
+3. An Administrator reviews the Report and either dismisses it or takes the Opinion down. The Student who sent the Report sees the outcome. **[UC-18 Review Report](./requirements/functional.md#uc-18-review-report), [UC-19 Remove Opinion](./requirements/functional.md#uc-19-remove-opinion)**
 4. The author of a removed Opinion sees on their Account that it was removed and why.
-5. When a Student keeps breaking the rules, an Administrator imposes a Posting Restriction on them and lifts it later. **[UC-20 Impose Posting Restriction, UC-21 Lift Posting Restriction]**
+5. When a Student keeps breaking the rules, an Administrator imposes a Posting Restriction on them and lifts it later. **[UC-20 Impose Posting Restriction](./requirements/functional.md#uc-20-impose-posting-restriction), [UC-21 Lift Posting Restriction](./requirements/functional.md#uc-21-lift-posting-restriction)**
 
 **Outcome:** Content that breaks the rules is taken down, and the people involved know what happened and why.
 
@@ -134,10 +134,10 @@ Conventions:
 **Primary actors:** Scheduler, Administrator. **Supporting actor:** USOS.
 **Trigger:** A new semester starts, a scheduled refresh is due, a Student signs in, or a Lecturer asks for a correction.
 
-1. _(system)_ At the start of each semester PutWiki runs a Data Import of Courses, Teaching Assignments and Lecturers. An Administrator can also run it on request. **[UC-22 Import Data]**
+1. _(system)_ At the start of each semester PutWiki runs a Data Import of Courses, Teaching Assignments and Lecturers. An Administrator can also run it on request. **[UC-22 Import Data](./requirements/functional.md#uc-22-import-data)**
 2. _(system)_ Courses and Teaching Assignments that are not taught in the current Academic Year become Inactive. They are never deleted, and their Opinions stay visible.
-3. _(system)_ PutWiki refreshes Lecturers' contact data and consultation hours at least daily. This is part of UC-22.
-4. _(system)_ Each time a Student signs in, PutWiki collects the Grade Distributions of the Courses they took part in. **[UC-23 Collect Grade Distributions]**
-5. When a Lecturer asks by email to correct or hide their data, an Administrator does it. **[UC-24 Correct Lecturer Data]**
+3. _(system)_ PutWiki refreshes Lecturers' contact data and consultation hours at least daily. This is part of [UC-22](./requirements/functional.md#uc-22-import-data).
+4. _(system)_ Each time a Student signs in, PutWiki collects the Grade Distributions of the Courses they took part in. **[UC-23 Collect Grade Distributions](./requirements/functional.md#uc-23-collect-grade-distributions)**
+5. When a Lecturer asks by email to hide or correct their data, an Administrator hides it and explains that corrections must be made in the official PUT sources, from which the next Data Import takes them. **[UC-24 Hide Lecturer Data](./requirements/functional.md#uc-24-hide-lecturer-data)**
 
 **Outcome:** Course Profiles and Lecturer Profiles show current official data, each with the date of its last update.
