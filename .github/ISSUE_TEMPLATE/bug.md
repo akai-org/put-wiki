@@ -2,13 +2,17 @@
 name: Bug
 about: Something is not working as expected
 title: ''
-labels: bug, type:task
+labels: type:bug
 assignees: ''
 
 ---
 
-## Description
+## Summary
 Short description of the problem.
+
+## Links
+- Related use case or requirement: UC-<NN>, BR-<NN>, NFR-<NN> (if known)
+- Related issues or PRs: #<ID> (if known)
 
 ## Steps to reproduce
 1.
@@ -30,5 +34,5 @@ What happens instead.
 - [ ] Medium
 - [ ] High
 
-## Related
-User story / Epic / PR (if known): #ID
+## Notes
+Important context.

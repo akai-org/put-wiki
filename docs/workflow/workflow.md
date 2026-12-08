@@ -16,6 +16,8 @@ In **Backlog** column there are tasks ready to be picked for next iterations (un
 
 All issues use templates with at least summary and acceptance criteria. They also have assigned various prefix labels such as: `area:`, `type:`, `prio:` and other labels.
 
+Issues form a hierarchy: a **Business Case** issue is the parent of its **Use Case** issues, and each Use Case issue is the parent of its **Task** issues, usually one for the backend and one for the frontend. Issues refer to the identifiers from the [product documentation](../product/README.md#planning) (`UC-01`, `BR-01`, `NFR-01`) instead of repeating requirements.
+
 ### Working on issues
 
 1. Pick an unassigned issue not prefixed with WIP from **Backlog**.
