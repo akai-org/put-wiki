@@ -4,11 +4,11 @@ import { cn } from '@/utils';
 
 const SEARCH_LABEL = 'Szukaj przedmiotów i prowadzących';
 
-function handleSubmit(event: FormEvent<HTMLFormElement>) {
-  event.preventDefault();
-}
-
 export function SearchBar({ className }: { className?: string }) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+  }
+
   return (
     <form
       className={cn(
