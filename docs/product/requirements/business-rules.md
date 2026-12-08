@@ -1,0 +1,246 @@
+# Business Rules
+
+> [!NOTE]
+> Terms written with capital letters (Course, Teaching Assignment, Opinion, …) are defined in the [glossary](../GLOSSARY.md).
+
+Business rules are the constraints PutWiki enforces regardless of how a use case is carried out. The [use cases](./functional.md) refer to them instead of repeating them, so each rule is stated once, here.
+
+Conventions:
+
+- Rules are numbered `BR-01`, `BR-02`, … in one sequence. A number never changes and is never reused, even if the rule is dropped. Tests and issues refer to rules by their number.
+- Each rule follows one of the [EARS](https://alistairmavin.com/ears/) patterns:
+  - _always_: "PutWiki MUST …",
+  - _event_: "When …, PutWiki MUST …",
+  - _state_: "While …, PutWiki MUST …",
+  - _unwanted behaviour_: "If …, then PutWiki MUST …".
+- The keywords MUST, MUST NOT, SHOULD and MAY are used as defined in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119).
+
+## Access and accounts
+
+### BR-01 Visitor access
+
+While a person is not signed in, PutWiki MUST show them only the Welcome Page.
+
+### BR-02 Account creation
+
+When a person without an Account signs in through USOS, PutWiki MUST create an Account for them only if USOS reports them as currently studying at PUT.
+
+### BR-03 Student Status refresh
+
+When a Student signs in, PutWiki MUST set their Student Status to Active Student if USOS reports them as currently studying at PUT, and to Former Student otherwise.
+
+### BR-04 Publishing eligibility
+
+PutWiki MUST let a Student publish an Opinion, cast or change a Vote, or give or change a Rating only while they are an Active Student without a Posting Restriction.
+
+### BR-05 Former Student is read-only
+
+While a Student is a Former Student, PutWiki MUST NOT let them change anything in PutWiki, except deleting their own Opinions, withdrawing their own Votes and Ratings, and deleting their Account.
+
+### BR-06 Administrator role
+
+PutWiki MUST NOT let anyone obtain the administrator role through PutWiki. The project team grants it outside PutWiki.
+
+### BR-07 Onboarding
+
+When a Student signs in for the first time, PutWiki MUST show them Onboarding. The Student MAY skip it at any step. PutWiki MUST NOT show Onboarding to the same Account again.
+
+## Nickname
+
+### BR-08 Nickname format
+
+A Nickname MUST be 3 to 30 characters long after trimming surrounding spaces. It MUST start and end with a letter or a digit, MUST contain only letters, digits, spaces, hyphens and underscores, and MUST NOT contain two spaces in a row.
+
+### BR-09 Nickname uniqueness
+
+PutWiki MUST NOT give one Nickname to two Accounts. Two Nicknames that differ only in letter case are the same Nickname.
+
+### BR-10 Nickname change frequency
+
+If a Student changed their Nickname less than 30 days ago, then PutWiki MUST reject a new Nickname and tell them when they can change it. Setting the first Nickname is not a change and does not start this period.
+
+### BR-11 Nickname cannot be removed
+
+PutWiki MUST NOT let a Student remove their Nickname once it is set.
+
+### BR-12 Current Nickname is shown
+
+Wherever PutWiki shows the author of an Opinion, it MUST show the author's current Nickname, including on Opinions published before a Nickname change.
+
+### BR-13 Nickname required for Opinions
+
+If a Student without a Nickname tries to publish an Opinion, then PutWiki MUST ask them to set a Nickname first.
+
+## Opinions
+
+### BR-14 Participation check
+
+When a Student who has neither an Opinion nor a Rating about a Teaching Assignment publishes an Opinion or gives a Rating about it, PutWiki MUST check with USOS that the Student was in a Class Group of that Teaching Assignment, in any Academic Year. Later Opinions and Rating changes about it MUST NOT be checked again while the Student still has one of them.
+
+### BR-15 Unverifiable participation
+
+If PutWiki cannot get an answer from USOS for the participation check, then PutWiki MUST reject the Opinion or Rating and ask the Student to try again later. PutWiki MUST NOT publish anything without the check.
+
+### BR-16 One Opinion per Teaching Assignment
+
+PutWiki MUST NOT let a Student have more than one published Opinion about the same Teaching Assignment.
+
+### BR-17 Removal closes the Teaching Assignment
+
+If an Administrator has removed a Student's Opinion about a Teaching Assignment, then PutWiki MUST reject any further Opinion of that Student about that Teaching Assignment.
+
+### BR-18 No editing
+
+PutWiki MUST NOT let anyone change the text of a published Opinion.
+
+### BR-19 What an Opinion shows
+
+PutWiki MUST show an Opinion with its text, its author's Nickname, its publication date, its Vote balance and its Teaching Assignment (Course, Class Type and Lecturer). PutWiki MUST NOT show the Academic Year in which the author took part.
+
+### BR-20 Opinions about Inactive Teaching Assignments
+
+PutWiki MUST accept Opinions and Ratings about an Inactive Teaching Assignment under the same rules as for any other Teaching Assignment.
+
+### BR-21 Deleting an own Opinion
+
+When an author deletes their Opinion, PutWiki MUST delete its Votes and MUST let the author publish a new Opinion about the same Teaching Assignment.
+
+## Content Check
+
+### BR-22 Opinion length
+
+An Opinion MUST be 30 to 2000 characters long.
+
+### BR-23 No links
+
+An Opinion MUST NOT contain web addresses.
+
+### BR-24 No forbidden words
+
+An Opinion MUST NOT contain words from the list of forbidden words maintained by the project team.
+
+### BR-25 No duplicates
+
+An Opinion MUST NOT have the same text as another Opinion of the same author.
+
+### BR-26 Daily limit
+
+If a Student has published 10 Opinions within the last 24 hours, then PutWiki MUST reject their next Opinion until the oldest of them is more than 24 hours old.
+
+### BR-27 Reason for rejection
+
+If an Opinion fails the Content Check, then PutWiki MUST reject it and tell the Student which rule it broke.
+
+## Ratings
+
+### BR-28 Rating scale
+
+A Rating MUST be a whole number of stars from 1 to 5. A Student MUST NOT have more than one Rating per Teaching Assignment, and MAY change or withdraw it at any time.
+
+### BR-29 Rating threshold
+
+PutWiki MUST NOT show the average Rating of a Teaching Assignment until it has at least 3 Ratings. Until then it MUST show only that there are not enough Ratings yet.
+
+### BR-30 Course average
+
+PutWiki MUST compute the average Rating of a Course as the average of all Ratings of its Teaching Assignments, and MUST NOT show it until the Course has at least 3 Ratings.
+
+## Votes
+
+### BR-31 One Vote per Opinion
+
+A Vote MUST be either up or down. A Student MUST NOT have more than one Vote per Opinion, and MAY change or withdraw it at any time.
+
+### BR-32 No Votes on own Opinions
+
+PutWiki MUST NOT let a Student Vote on their own Opinion.
+
+### BR-33 Votes are anonymous
+
+PutWiki MUST NOT show anyone who cast a Vote.
+
+### BR-34 Vote balance
+
+The Vote balance of an Opinion MUST be its number of up Votes minus its number of down Votes.
+
+## Public Profile
+
+### BR-35 What a Public Profile shows
+
+A Public Profile MUST show only the Nickname, the date the Account was created, the number of published Opinions and the sum of their Vote balances. It MUST NOT list the Student's Opinions or Ratings.
+
+## Deletion and retention
+
+### BR-36 Account deletion
+
+When a Student deletes their Account, PutWiki MUST immediately erase the Account with all its Opinions, Votes and Ratings, except for Opinions kept under BR-37.
+
+### BR-37 Keeping reported content
+
+If an Opinion is deleted by its author, or together with their Account, while a Report about it is unresolved, then PutWiki MUST hide it from everyone except Administrators, and MUST erase it once the Report is resolved, at the latest 30 days after the deletion.
+
+### BR-38 Keeping removed Opinions
+
+PutWiki MUST keep a removed Opinion visible only to its author and to Administrators for 6 months after the Removal, and MUST erase it afterwards, or earlier if its author deletes their Account.
+
+## Moderation
+
+### BR-39 Report content
+
+A Report MUST have one reason category (illegal content, personal attack, spam or other) and MAY have a description. A Student MUST NOT Report their own Opinion or Report the same Opinion twice.
+
+### BR-40 Resolving Reports
+
+When an Administrator decides on a Report, PutWiki MUST apply the decision to all unresolved Reports about the same Opinion, and MUST show the outcome to each Student who sent one.
+
+### BR-41 Reason for Removal
+
+A Removal MUST have one reason category from BR-39. PutWiki MUST show the author of the removed Opinion the reason category.
+
+### BR-42 Posting Restriction
+
+A Posting Restriction MUST have a reason that PutWiki shows to the restricted Student. It MUST last until an Administrator lifts it.
+
+### BR-43 Acting through content only
+
+PutWiki MUST let an Administrator reach a Student only through that Student's Opinions. PutWiki MUST NOT offer a way to find an Account by data about the person.
+
+## Data
+
+### BR-44 Course identity on import
+
+When a Data Import finds a Course with the same programme code and course code as an existing Course, PutWiki MUST update the existing Course instead of creating a new one.
+
+### BR-45 Inactive instead of deleted
+
+When a Data Import no longer finds a Course or a Teaching Assignment in the current Academic Year, PutWiki MUST mark it Inactive and MUST NOT delete it.
+
+### BR-46 Which Lecturers are imported
+
+PutWiki MUST import only Lecturers who have at least one Teaching Assignment.
+
+### BR-47 Hidden Lecturer data stays hidden
+
+When a Data Import updates a Lecturer, PutWiki MUST keep hidden every piece of their data that an Administrator hid, until an Administrator shows it again.
+
+### BR-48 Grade Distributions are not linked to Students
+
+PutWiki MUST NOT store which Student a Grade Distribution was collected through.
+
+### BR-49 Showing Grade Distributions
+
+PutWiki MUST show Grade Distributions and Pass Rates separately for each Class Type of a Course and each Academic Year, starting with the latest Academic Year. PutWiki MUST NOT merge Grade Distributions of different Academic Years.
+
+### BR-50 Pass Rate
+
+The Pass Rate MUST be the share of grades in a Grade Distribution that USOS's grading scale marks as passing.
+
+## Search
+
+### BR-51 Matching names
+
+When a Student searches the Course Catalogue or the Lecturer Catalogue, PutWiki MUST match names regardless of letter case and Polish diacritics, so that "lodz" finds "Łódź".
+
+### BR-52 Inactive Courses in the catalogue
+
+PutWiki MUST include Inactive Courses in the Course Catalogue and MUST mark them as Inactive.

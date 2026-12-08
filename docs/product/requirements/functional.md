@@ -1,0 +1,641 @@
+# Functional Requirements
+
+> [!NOTE]
+> Terms written with capital letters (Course, Teaching Assignment, Opinion, …) are defined in the [glossary](../GLOSSARY.md).
+
+This document specifies what PutWiki does, as use cases (UC). Each use case supports a step of a [business case](../business-cases.md) and refers to the [business rules](./business-rules.md) it must respect. How well PutWiki must do it (speed, availability, privacy, …) is in the non-functional requirements.
+
+Conventions:
+
+- Use cases are numbered `UC-01`, `UC-02`, … in one sequence. A number never changes and is never reused, even if the use case moves to another business case or is dropped.
+- Each use case states its goal, actors, preconditions and outcome, a main scenario of 3 to 9 steps and its extensions. An extension is numbered after the step it branches from: `4a` is the first alternative to step 4.
+- Scenarios describe behaviour, not screens: they never mention buttons, fields or layout.
+- The actors are described in the [business cases](../business-cases.md#actors).
+
+## Use cases
+
+| Use case | Business case | Primary actor |
+|---|---|---|
+| [UC-01 Sign in with USOS](#uc-01-sign-in-with-usos) | BC1 | Visitor |
+| [UC-02 Complete Onboarding](#uc-02-complete-onboarding) | BC1 | Active Student |
+| [UC-03 Sign out](#uc-03-sign-out) | BC1 | Student |
+| [UC-04 Find Course](#uc-04-find-course) | BC2 | Student |
+| [UC-05 View Course Profile](#uc-05-view-course-profile) | BC2 | Student |
+| [UC-06 Browse Opinions](#uc-06-browse-opinions) | BC2 | Student |
+| [UC-07 Find Lecturer](#uc-07-find-lecturer) | BC2 | Student |
+| [UC-08 View Lecturer Profile](#uc-08-view-lecturer-profile) | BC2 | Student |
+| [UC-09 Publish Opinion](#uc-09-publish-opinion) | BC3 | Active Student |
+| [UC-10 Delete own Opinion](#uc-10-delete-own-opinion) | BC3 | Student |
+| [UC-11 Rate Teaching Assignment](#uc-11-rate-teaching-assignment) | BC3 | Active Student |
+| [UC-12 Vote on Opinion](#uc-12-vote-on-opinion) | BC3 | Active Student |
+| [UC-13 View own Account](#uc-13-view-own-account) | BC4 | Student |
+| [UC-14 Set Nickname](#uc-14-set-nickname) | BC4 | Active Student |
+| [UC-15 View Public Profile](#uc-15-view-public-profile) | BC4 | Student |
+| [UC-16 Delete Account](#uc-16-delete-account) | BC4 | Student |
+| [UC-17 Report Opinion](#uc-17-report-opinion) | BC5 | Student |
+| [UC-18 Review Report](#uc-18-review-report) | BC5 | Administrator |
+| [UC-19 Remove Opinion](#uc-19-remove-opinion) | BC5 | Administrator |
+| [UC-20 Impose Posting Restriction](#uc-20-impose-posting-restriction) | BC5 | Administrator |
+| [UC-21 Lift Posting Restriction](#uc-21-lift-posting-restriction) | BC5 | Administrator |
+| [UC-22 Import Data](#uc-22-import-data) | BC6 | Scheduler, Administrator |
+| [UC-23 Collect Grade Distributions](#uc-23-collect-grade-distributions) | BC6 | PutWiki (included in UC-01) |
+| [UC-24 Hide Lecturer Data](#uc-24-hide-lecturer-data) | BC6 | Administrator |
+
+---
+
+## BC1 Joining PutWiki
+
+### UC-01 Sign in with USOS
+
+- **Goal:** The person gets into PutWiki under their own Account.
+- **Actors:** Visitor (primary), USOS.
+- **Preconditions:** None.
+- **Outcome:** The person is signed in as a Student, and their Account exists and has a current Student Status.
+
+**Main scenario**
+
+1. The Visitor chooses to sign in.
+2. PutWiki sends the Visitor to USOS.
+3. The Visitor signs in at USOS and allows PutWiki to access their data.
+4. USOS returns the person's identity and student status to PutWiki.
+5. PutWiki finds the person's Account, or creates it if they sign in for the first time.
+6. PutWiki refreshes the Student's Student Status.
+7. PutWiki collects Grade Distributions ([UC-23](#uc-23-collect-grade-distributions)).
+8. PutWiki signs the Student in and shows Onboarding after the first sign-in ([UC-02](#uc-02-complete-onboarding)), or the Home Page otherwise.
+
+**Extensions**
+
+- **3a.** The Visitor does not allow access at USOS: PutWiki shows the Welcome Page and creates nothing.
+- **4a.** USOS is unavailable: PutWiki shows the Welcome Page with information that signing in is not possible at the moment.
+- **5a.** The person has no Account and USOS does not report them as currently studying at PUT: PutWiki creates no Account, tells them why and shows the Welcome Page.
+- **6a.** USOS no longer reports the Student as currently studying at PUT: PutWiki signs them in as a Former Student.
+- **7a.** Collecting Grade Distributions fails: PutWiki continues signing the Student in.
+
+**Business rules:** [BR-01](./business-rules.md#br-01-visitor-access), [BR-02](./business-rules.md#br-02-account-creation), [BR-03](./business-rules.md#br-03-student-status-refresh), [BR-07](./business-rules.md#br-07-onboarding).
+
+### UC-02 Complete Onboarding
+
+- **Goal:** A new Student learns what PutWiki offers and sets their Nickname.
+- **Actors:** Active Student (primary).
+- **Preconditions:** The Student has just signed in for the first time.
+- **Outcome:** The Student has seen Onboarding or skipped it, and possibly has a Nickname.
+
+**Main scenario**
+
+1. PutWiki presents what PutWiki offers and how Opinions, Ratings and Votes work.
+2. PutWiki explains how the Student's data is treated and that they appear only under a Nickname.
+3. PutWiki asks the Student to set a Nickname ([UC-14](#uc-14-set-nickname)).
+4. PutWiki shows the Home Page.
+
+**Extensions**
+
+- **1–3a.** The Student skips Onboarding: PutWiki shows the Home Page without a Nickname being set. The Home Page invites the Student to set a Nickname until they do.
+
+**Business rules:** [BR-07](./business-rules.md#br-07-onboarding).
+
+### UC-03 Sign out
+
+- **Goal:** The Student ends their session.
+- **Actors:** Student (primary).
+- **Preconditions:** The Student is signed in.
+- **Outcome:** The session is ended and the person is a Visitor again.
+
+**Main scenario**
+
+1. The Student chooses to sign out.
+2. PutWiki ends the Student's session.
+3. PutWiki shows the Welcome Page.
+
+---
+
+## BC2 Researching a course
+
+### UC-04 Find Course
+
+- **Goal:** The Student finds the Course they want to know about.
+- **Actors:** Student (primary).
+- **Preconditions:** The Student is signed in.
+- **Outcome:** The Student opens the Course Profile of the Course they were looking for.
+
+**Main scenario**
+
+1. The Student enters a Course name, or part of it, in the search on the Home Page or in the Course Catalogue.
+2. PutWiki shows in the Course Catalogue the matching Courses with their Study Programme, Semester, average Rating and number of Opinions.
+3. The Student narrows the results by Field of Study, Study Level, Study Mode or Semester.
+4. The Student sorts the results by name, average Rating or number of Opinions.
+5. The Student chooses a Course and PutWiki shows its Course Profile ([UC-05](#uc-05-view-course-profile)).
+
+**Extensions**
+
+- **1a.** The Student enters no name: PutWiki shows all Courses.
+- **2a.** No Course matches: PutWiki says so and keeps the search for the Student to change.
+
+**Business rules:** [BR-29](./business-rules.md#br-29-rating-threshold), [BR-30](./business-rules.md#br-30-course-average), [BR-51](./business-rules.md#br-51-matching-names), [BR-52](./business-rules.md#br-52-inactive-courses-in-the-catalogue).
+
+### UC-05 View Course Profile
+
+- **Goal:** The Student learns what to expect from a Course.
+- **Actors:** Student (primary).
+- **Preconditions:** The Student is signed in.
+- **Outcome:** The Student has seen the Course's official information and what other Students shared about it.
+
+**Main scenario**
+
+1. The Student opens a Course Profile.
+2. PutWiki shows the Course's name, programme code and course code, Study Programme, Semester, ECTS points, Class Types with their hours, and whether the Course is Inactive.
+3. PutWiki shows the Course's Teaching Assignments, each with its Class Type, Lecturer and average Rating, and marks the Inactive ones.
+4. PutWiki shows the Course's average Rating.
+5. PutWiki shows the Grade Distribution and Pass Rate of each Class Type for the latest Academic Year.
+6. PutWiki shows a link to the official course card and the date of the last update of the official data.
+7. PutWiki shows the Course's Opinions ([UC-06](#uc-06-browse-opinions)).
+
+**Extensions**
+
+- **3a.** The Student chooses a Lecturer: PutWiki shows their Lecturer Profile ([UC-08](#uc-08-view-lecturer-profile)).
+- **3b.** The Student rates a Teaching Assignment ([UC-11](#uc-11-rate-teaching-assignment)) or writes an Opinion about it ([UC-09](#uc-09-publish-opinion)).
+- **5a.** No Grade Distribution has been collected for a Class Type: PutWiki says that it is not available yet.
+- **5b.** The Student chooses an earlier Academic Year: PutWiki shows the Grade Distributions and Pass Rates of that year.
+
+**Business rules:** [BR-29](./business-rules.md#br-29-rating-threshold), [BR-30](./business-rules.md#br-30-course-average), [BR-49](./business-rules.md#br-49-showing-grade-distributions), [BR-50](./business-rules.md#br-50-pass-rate).
+
+### UC-06 Browse Opinions
+
+Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-profile).
+
+- **Goal:** The Student reads the Opinions that matter to them.
+- **Actors:** Student (primary).
+- **Preconditions:** The Student is on a Course Profile or a Lecturer Profile.
+- **Outcome:** The Student has read the Opinions they were interested in.
+
+**Main scenario**
+
+1. PutWiki shows the Opinions about the Teaching Assignments on the profile, newest first.
+2. The Student narrows the Opinions to one Class Type or one Lecturer.
+3. The Student sorts the Opinions by publication date or by Vote balance.
+4. The Student reads an Opinion and the Vote they cast on it, if any.
+
+**Extensions**
+
+- **1a.** There are no Opinions: PutWiki says so.
+- **4a.** The Student opens the author's Public Profile ([UC-15](#uc-15-view-public-profile)).
+- **4b.** The Student Votes on the Opinion ([UC-12](#uc-12-vote-on-opinion)).
+- **4c.** The Student Reports the Opinion ([UC-17](#uc-17-report-opinion)).
+
+**Business rules:** [BR-12](./business-rules.md#br-12-current-nickname-is-shown), [BR-19](./business-rules.md#br-19-what-an-opinion-shows), [BR-33](./business-rules.md#br-33-votes-are-anonymous), [BR-34](./business-rules.md#br-34-vote-balance).
+
+### UC-07 Find Lecturer
+
+- **Goal:** The Student finds the Lecturer they want to know about.
+- **Actors:** Student (primary).
+- **Preconditions:** The Student is signed in.
+- **Outcome:** The Student opens the Lecturer Profile of the Lecturer they were looking for.
+
+**Main scenario**
+
+1. The Student enters a Lecturer's name, or part of it, in the search on the Home Page or in the Lecturer Catalogue.
+2. PutWiki shows in the Lecturer Catalogue the matching Lecturers with their Academic Titles.
+3. The Student narrows the results by the Field of Study, Study Level or Study Mode of the Study Programmes the Lecturers teach in.
+4. The Student sorts the results by surname.
+5. The Student chooses a Lecturer and PutWiki shows their Lecturer Profile ([UC-08](#uc-08-view-lecturer-profile)).
+
+**Extensions**
+
+- **1a.** The Student enters no name: PutWiki shows all Lecturers.
+- **2a.** No Lecturer matches: PutWiki says so and keeps the search for the Student to change.
+
+**Business rules:** [BR-51](./business-rules.md#br-51-matching-names).
+
+### UC-08 View Lecturer Profile
+
+- **Goal:** The Student learns who a Lecturer is, where to find them and what they teach.
+- **Actors:** Student (primary).
+- **Preconditions:** The Student is signed in.
+- **Outcome:** The Student has seen the Lecturer's official information and what other Students shared about their classes.
+
+**Main scenario**
+
+1. The Student opens a Lecturer Profile.
+2. PutWiki shows the Lecturer's name, Academic Titles, photo and short description.
+3. PutWiki shows the Lecturer's email address, phone number, consultation hours and links to their official PUT pages.
+4. PutWiki shows the Lecturer's Teaching Assignments grouped by Course, each with its average Rating, and marks the Inactive ones.
+5. PutWiki shows the date of the last update of the official data.
+6. PutWiki shows the Opinions about the Lecturer's Teaching Assignments ([UC-06](#uc-06-browse-opinions)).
+
+**Extensions**
+
+- **2–3a.** An Administrator has hidden a piece of the Lecturer's data ([UC-24](#uc-24-hide-lecturer-data)): PutWiki leaves it out.
+- **4a.** The Student chooses a Course: PutWiki shows its Course Profile ([UC-05](#uc-05-view-course-profile)).
+
+**Business rules:** [BR-29](./business-rules.md#br-29-rating-threshold), [BR-47](./business-rules.md#br-47-hidden-lecturer-data-stays-hidden).
+
+---
+
+## BC3 Sharing experience
+
+### UC-09 Publish Opinion
+
+- **Goal:** The Student shares what the classes of a Teaching Assignment were like.
+- **Actors:** Active Student (primary), USOS.
+- **Preconditions:** The Student is signed in.
+- **Outcome:** The Opinion is published on the Course Profile and on the Lecturer Profile.
+
+**Main scenario**
+
+1. The Student chooses to write an Opinion about a Teaching Assignment.
+2. PutWiki checks that the Student may publish and has a Nickname.
+3. The Student writes the Opinion and submits it.
+4. PutWiki checks that the Student has no other Opinion about this Teaching Assignment and no Removal for it.
+5. PutWiki runs the Content Check.
+6. PutWiki checks with USOS that the Student took part in the Teaching Assignment, unless they already have a Rating of it.
+7. PutWiki publishes the Opinion with the Student's Nickname and the publication date.
+
+**Extensions**
+
+- **2a.** The Student is a Former Student or has a Posting Restriction: PutWiki refuses and tells them why.
+- **2b.** The Student has no Nickname: PutWiki asks them to set one ([UC-14](#uc-14-set-nickname)) and then continues.
+- **4a.** The Student already has an Opinion about this Teaching Assignment: PutWiki tells them so. They can delete it ([UC-10](#uc-10-delete-own-opinion)) and write a new one.
+- **4b.** An Opinion of the Student about this Teaching Assignment was removed: PutWiki rejects the Opinion and tells them why.
+- **5a.** The Opinion fails the Content Check: PutWiki rejects it and tells the Student which rule it broke. The Student can correct it and submit it again (step 3).
+- **6a.** USOS does not confirm that the Student took part: PutWiki rejects the Opinion and tells them why.
+- **6b.** USOS does not answer: PutWiki rejects the Opinion, keeps its text for the Student and asks them to try again later.
+
+**Business rules:** [BR-04](./business-rules.md#br-04-publishing-eligibility), [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-13](./business-rules.md#br-13-nickname-required-for-opinions), [BR-14](./business-rules.md#br-14-participation-check), [BR-15](./business-rules.md#br-15-unverifiable-participation), [BR-16](./business-rules.md#br-16-one-opinion-per-teaching-assignment), [BR-17](./business-rules.md#br-17-removal-closes-the-teaching-assignment), [BR-19](./business-rules.md#br-19-what-an-opinion-shows), [BR-20](./business-rules.md#br-20-opinions-about-inactive-teaching-assignments), [BR-22](./business-rules.md#br-22-opinion-length), [BR-23](./business-rules.md#br-23-no-links), [BR-24](./business-rules.md#br-24-no-forbidden-words), [BR-25](./business-rules.md#br-25-no-duplicates), [BR-26](./business-rules.md#br-26-daily-limit), [BR-27](./business-rules.md#br-27-reason-for-rejection).
+
+### UC-10 Delete own Opinion
+
+- **Goal:** The Student takes back their Opinion, for example to fix a mistake.
+- **Actors:** Student (primary).
+- **Preconditions:** The Student is signed in and has a published Opinion.
+- **Outcome:** The Opinion and its Votes are gone, and the Student can write a new Opinion about the same Teaching Assignment.
+
+**Main scenario**
+
+1. The Student chooses to delete one of their Opinions.
+2. PutWiki asks the Student to confirm.
+3. The Student confirms.
+4. PutWiki deletes the Opinion and its Votes.
+
+**Extensions**
+
+- **3a.** The Student does not confirm: nothing changes.
+- **4a.** A Report about the Opinion is unresolved: PutWiki hides the Opinion from everyone except Administrators until the Report is resolved.
+
+**Business rules:** [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-21](./business-rules.md#br-21-deleting-an-own-opinion), [BR-37](./business-rules.md#br-37-keeping-reported-content).
+
+### UC-11 Rate Teaching Assignment
+
+- **Goal:** The Student scores a Teaching Assignment they took part in.
+- **Actors:** Active Student (primary), USOS.
+- **Preconditions:** The Student is signed in.
+- **Outcome:** The Student's Rating is counted in the averages of the Teaching Assignment and its Course.
+
+**Main scenario**
+
+1. The Student chooses a number of stars for a Teaching Assignment.
+2. PutWiki checks that the Student may publish.
+3. PutWiki checks with USOS that the Student took part in the Teaching Assignment, unless they already have a Rating of it or an Opinion about it.
+4. PutWiki saves the Rating, replacing the Student's earlier Rating of the Teaching Assignment if there is one.
+
+**Extensions**
+
+- **1a.** The Student withdraws their Rating: PutWiki deletes it. A Former Student can do this too.
+- **2a.** The Student is a Former Student or has a Posting Restriction: PutWiki refuses and tells them why.
+- **3a.** USOS does not confirm that the Student took part: PutWiki rejects the Rating and tells them why.
+- **3b.** USOS does not answer: PutWiki rejects the Rating and asks the Student to try again later.
+
+**Business rules:** [BR-04](./business-rules.md#br-04-publishing-eligibility), [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-14](./business-rules.md#br-14-participation-check), [BR-15](./business-rules.md#br-15-unverifiable-participation), [BR-20](./business-rules.md#br-20-opinions-about-inactive-teaching-assignments), [BR-28](./business-rules.md#br-28-rating-scale), [BR-29](./business-rules.md#br-29-rating-threshold), [BR-30](./business-rules.md#br-30-course-average).
+
+### UC-12 Vote on Opinion
+
+- **Goal:** The Student shows whether they found another Student's Opinion useful.
+- **Actors:** Active Student (primary).
+- **Preconditions:** The Student is signed in and reads an Opinion.
+- **Outcome:** The Student's Vote is counted in the Opinion's Vote balance.
+
+**Main scenario**
+
+1. The Student Votes up or down on an Opinion.
+2. PutWiki checks that the Student may publish and is not the author of the Opinion.
+3. PutWiki saves the Vote, replacing the Student's earlier Vote on the Opinion if there is one.
+4. PutWiki shows the updated Vote balance.
+
+**Extensions**
+
+- **1a.** The Student withdraws their Vote: PutWiki deletes it. A Former Student can do this too.
+- **2a.** The Student is a Former Student or has a Posting Restriction: PutWiki refuses and tells them why.
+- **2b.** The Student is the author of the Opinion: PutWiki refuses.
+
+**Business rules:** [BR-04](./business-rules.md#br-04-publishing-eligibility), [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-31](./business-rules.md#br-31-one-vote-per-opinion), [BR-32](./business-rules.md#br-32-no-votes-on-own-opinions), [BR-33](./business-rules.md#br-33-votes-are-anonymous), [BR-34](./business-rules.md#br-34-vote-balance).
+
+---
+
+## BC4 Managing own account
+
+### UC-13 View own Account
+
+- **Goal:** The Student reviews what PutWiki holds about them and what happened to their content.
+- **Actors:** Student (primary).
+- **Preconditions:** The Student is signed in.
+- **Outcome:** The Student has seen the state of their Account.
+
+**Main scenario**
+
+1. The Student opens their Account.
+2. PutWiki shows their Nickname, or that none is set, the date the Account was created and their Student Status.
+3. PutWiki shows their Posting Restriction with its reason, if they have one.
+4. PutWiki shows their Opinions, including removed ones with the reason category of the Removal.
+5. PutWiki shows their Ratings.
+6. PutWiki shows the outcome of the Reports they sent.
+
+**Extensions**
+
+- **2a.** The Student sets or changes their Nickname ([UC-14](#uc-14-set-nickname)).
+- **4a.** The Student deletes one of their Opinions ([UC-10](#uc-10-delete-own-opinion)).
+- **5a.** The Student withdraws a Rating ([UC-11](#uc-11-rate-teaching-assignment)).
+- **6a.** The Student deletes their Account ([UC-16](#uc-16-delete-account)).
+
+**Business rules:** [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-40](./business-rules.md#br-40-resolving-reports), [BR-41](./business-rules.md#br-41-reason-for-removal), [BR-42](./business-rules.md#br-42-posting-restriction).
+
+### UC-14 Set Nickname
+
+- **Goal:** The Student chooses the name under which others see them.
+- **Actors:** Active Student (primary).
+- **Preconditions:** The Student is signed in.
+- **Outcome:** The Student has the new Nickname, and all their Opinions show it.
+
+**Main scenario**
+
+1. The Student enters a Nickname.
+2. PutWiki checks the Nickname's format.
+3. PutWiki checks that no other Account has the Nickname.
+4. PutWiki checks that the Student may change their Nickname now.
+5. PutWiki saves the Nickname. All Opinions of the Student and their Public Profile show it from now on.
+
+**Extensions**
+
+- **1a.** The Student is a Former Student: PutWiki refuses.
+- **2a.** The format is wrong: PutWiki tells the Student what is wrong.
+- **3a.** Another Account has the Nickname: PutWiki tells the Student it is taken.
+- **4a.** The Student changed their Nickname less than 30 days ago: PutWiki tells them from which day they can change it. Setting the first Nickname is always possible.
+
+**Business rules:** [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-08](./business-rules.md#br-08-nickname-format), [BR-09](./business-rules.md#br-09-nickname-uniqueness), [BR-10](./business-rules.md#br-10-nickname-change-frequency), [BR-11](./business-rules.md#br-11-nickname-cannot-be-removed), [BR-12](./business-rules.md#br-12-current-nickname-is-shown).
+
+### UC-15 View Public Profile
+
+- **Goal:** The Student learns how active and how well received the author of an Opinion is.
+- **Actors:** Student (primary).
+- **Preconditions:** The Student is signed in and reads an Opinion.
+- **Outcome:** The Student has seen the author's Public Profile.
+
+**Main scenario**
+
+1. The Student chooses the author of an Opinion.
+2. PutWiki shows the author's Public Profile: their Nickname, the date their Account was created, the number of their published Opinions and the sum of their Vote balances.
+
+**Business rules:** [BR-35](./business-rules.md#br-35-what-a-public-profile-shows).
+
+### UC-16 Delete Account
+
+- **Goal:** The Student leaves PutWiki and takes their content with them.
+- **Actors:** Student (primary).
+- **Preconditions:** The Student is signed in.
+- **Outcome:** The Account, its Opinions, Votes and Ratings no longer exist, apart from reported Opinions kept until their Reports are resolved.
+
+**Main scenario**
+
+1. The Student chooses to delete their Account.
+2. PutWiki explains that the deletion erases their Opinions, Votes and Ratings and cannot be undone, and asks the Student to confirm.
+3. The Student confirms.
+4. PutWiki erases the Account with all its content.
+5. PutWiki ends the session and shows the Welcome Page.
+
+**Extensions**
+
+- **3a.** The Student does not confirm: nothing changes.
+- **4a.** A Report about one of the Student's Opinions is unresolved: PutWiki keeps that Opinion hidden from everyone except Administrators until the Report is resolved.
+
+**Business rules:** [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-36](./business-rules.md#br-36-account-deletion), [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-38](./business-rules.md#br-38-keeping-removed-opinions).
+
+---
+
+## BC5 Moderating content
+
+### UC-17 Report Opinion
+
+- **Goal:** The Student alerts Administrators to an Opinion they believe is illegal or breaks the rules.
+- **Actors:** Student (primary).
+- **Preconditions:** The Student is signed in and reads another Student's Opinion.
+- **Outcome:** The Report waits for an Administrator's decision. The Opinion stays published until then.
+
+**Main scenario**
+
+1. The Student chooses to Report an Opinion.
+2. The Student chooses a reason category and optionally describes the problem.
+3. PutWiki records the Report and confirms it to the Student.
+
+**Extensions**
+
+- **1a.** The Opinion is the Student's own, or the Student has already Reported it: PutWiki refuses and tells them why.
+
+**Business rules:** [BR-39](./business-rules.md#br-39-report-content).
+
+### UC-18 Review Report
+
+- **Goal:** An Administrator decides whether a Reported Opinion may stay.
+- **Actors:** Administrator (primary).
+- **Preconditions:** The Administrator is signed in and there is an unresolved Report.
+- **Outcome:** The Report is resolved, and every Student who Reported the Opinion sees the outcome.
+
+**Main scenario**
+
+1. The Administrator asks for unresolved Reports.
+2. PutWiki lists them, oldest first, each with the Opinion, the reason categories, the descriptions and the number of Reports about the Opinion.
+3. The Administrator chooses a Report and decides to dismiss it.
+4. PutWiki resolves all unresolved Reports about the Opinion as dismissed and records the decision.
+
+**Extensions**
+
+- **3a.** The Administrator decides the Opinion must go: they remove it ([UC-19](#uc-19-remove-opinion)).
+- **3b.** The author has deleted the Opinion meanwhile: PutWiki still shows it to the Administrator. Whatever the decision, PutWiki erases the Opinion once the Report is resolved.
+
+**Business rules:** [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-40](./business-rules.md#br-40-resolving-reports), [BR-43](./business-rules.md#br-43-acting-through-content-only).
+
+### UC-19 Remove Opinion
+
+- **Goal:** An Administrator takes down an Opinion that breaks the rules.
+- **Actors:** Administrator (primary).
+- **Preconditions:** The Administrator is signed in and reads a published Opinion, either from a Report or on a profile.
+- **Outcome:** The Opinion is visible only to its author and Administrators, its author knows why, and they cannot publish another Opinion about the same Teaching Assignment.
+
+**Main scenario**
+
+1. The Administrator chooses to remove an Opinion.
+2. The Administrator chooses the reason category.
+3. PutWiki hides the Opinion from everyone except its author and Administrators.
+4. PutWiki shows the author on their Account that the Opinion was removed and why.
+5. PutWiki resolves all unresolved Reports about the Opinion as upheld and records the decision.
+
+**Business rules:** [BR-17](./business-rules.md#br-17-removal-closes-the-teaching-assignment), [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-40](./business-rules.md#br-40-resolving-reports), [BR-41](./business-rules.md#br-41-reason-for-removal), [BR-43](./business-rules.md#br-43-acting-through-content-only).
+
+### UC-20 Impose Posting Restriction
+
+- **Goal:** An Administrator stops a Student who keeps breaking the rules from publishing.
+- **Actors:** Administrator (primary).
+- **Preconditions:** The Administrator is signed in and reads an Opinion of the Student.
+- **Outcome:** The Student cannot publish Opinions, Votes or Ratings and knows why.
+
+**Main scenario**
+
+1. The Administrator chooses to restrict the author of an Opinion.
+2. The Administrator gives the reason.
+3. PutWiki records the Posting Restriction and the decision.
+4. PutWiki shows the Student the Posting Restriction and its reason on their Account.
+
+**Extensions**
+
+- **1a.** The Student already has a Posting Restriction: PutWiki says so.
+
+**Business rules:** [BR-04](./business-rules.md#br-04-publishing-eligibility), [BR-42](./business-rules.md#br-42-posting-restriction), [BR-43](./business-rules.md#br-43-acting-through-content-only).
+
+### UC-21 Lift Posting Restriction
+
+- **Goal:** An Administrator lets a restricted Student publish again.
+- **Actors:** Administrator (primary).
+- **Preconditions:** The Administrator is signed in, and a Student has a Posting Restriction.
+- **Outcome:** The Student can publish again if they are an Active Student.
+
+**Main scenario**
+
+1. The Administrator asks for Students with a Posting Restriction.
+2. PutWiki lists the Posting Restrictions with their reasons and dates, each with the restricted Student's Nickname.
+3. The Administrator lifts one of them.
+4. PutWiki removes the Posting Restriction and records the decision.
+
+**Business rules:** [BR-42](./business-rules.md#br-42-posting-restriction), [BR-43](./business-rules.md#br-43-acting-through-content-only).
+
+---
+
+## BC6 Keeping data current
+
+### UC-22 Import Data
+
+- **Goal:** PutWiki holds current official data about Courses, Teaching Assignments and Lecturers.
+- **Actors:** Scheduler or Administrator (primary), USOS.
+- **Preconditions:** None.
+- **Outcome:** The Courses, Teaching Assignments and Lecturers of the Study Programmes in scope match official PUT sources, and each changed item records the date of its update.
+
+**Main scenario**
+
+1. The Scheduler starts a Data Import at the start of a semester.
+2. PutWiki reads from official PUT sources the Courses of the Study Programmes in scope, with their Semesters, ECTS points, Class Types, hours and course card links.
+3. PutWiki reads the Teaching Assignments of the current Academic Year and their Lecturers.
+4. PutWiki creates new Courses, Teaching Assignments and Lecturers and updates existing ones.
+5. PutWiki marks Courses and Teaching Assignments that are no longer taught as Inactive.
+6. PutWiki records a summary of the Data Import: what was created, updated and marked Inactive, and any errors.
+
+**Extensions**
+
+- **1a.** An Administrator starts the Data Import on request.
+- **1b.** The Scheduler starts the daily refresh: PutWiki updates only the Lecturers' contact data and consultation hours (steps 3–4 and 6).
+- **2a.** A source is unavailable: PutWiki stops the Data Import without changing anything and records the error. The next scheduled run retries.
+
+**Business rules:** [BR-44](./business-rules.md#br-44-course-identity-on-import), [BR-45](./business-rules.md#br-45-inactive-instead-of-deleted), [BR-46](./business-rules.md#br-46-which-lecturers-are-imported), [BR-47](./business-rules.md#br-47-hidden-lecturer-data-stays-hidden).
+
+### UC-23 Collect Grade Distributions
+
+Included in [UC-01](#uc-01-sign-in-with-usos).
+
+- **Goal:** PutWiki gets the Grade Distributions of Courses without asking any Student for their own grades.
+- **Actors:** PutWiki (primary), USOS.
+- **Preconditions:** A Student is signing in.
+- **Outcome:** PutWiki holds the Grade Distributions of the Exam Reports that the Student took part in, not linked to the Student.
+
+**Main scenario**
+
+1. PutWiki asks USOS for the Exam Reports of the classes the Student took part in.
+2. PutWiki keeps those that belong to Courses in PutWiki.
+3. For each of them PutWiki stores the Grade Distribution with its Course, Class Type and Academic Year, replacing an earlier copy of the same Exam Report.
+
+**Extensions**
+
+- **1a.** USOS does not answer: PutWiki stops without changing anything. A later sign-in of any participant collects the data.
+
+**Business rules:** [BR-48](./business-rules.md#br-48-grade-distributions-are-not-linked-to-students), [BR-49](./business-rules.md#br-49-showing-grade-distributions).
+
+> **Open question:** how several Exam Reports of the same Class Type in one Academic Year combine into one Grade Distribution. A spike on the USOS `examrep` methods will answer it.
+
+### UC-24 Hide Lecturer Data
+
+- **Goal:** A Lecturer's request to stop showing some of their data is honoured.
+- **Actors:** Administrator (primary).
+- **Preconditions:** A Lecturer asked by email to hide or correct their data.
+- **Outcome:** PutWiki no longer shows the data, even after later Data Imports.
+
+**Main scenario**
+
+1. The Administrator finds the Lecturer.
+2. The Administrator chooses which pieces of the Lecturer's data to hide.
+3. PutWiki hides them on the Lecturer Profile and records the decision.
+4. The Administrator replies to the Lecturer by email that PutWiki shows the data held by official PUT sources, so a correction made there reaches PutWiki with the next Data Import, after which the Administrator can show the data again.
+
+**Extensions**
+
+- **2a.** The Lecturer asks to show the data again: the Administrator shows it, and PutWiki records the decision.
+
+**Business rules:** [BR-47](./business-rules.md#br-47-hidden-lecturer-data-stays-hidden).
+
+---
+
+## Completeness check (CRUD-L)
+
+The matrix shows which use cases create (C), read (R), update (U), delete (D) and list (L) each business object. It is used to spot missing use cases.
+
+| Use case | Account | Opinion | Rating | Vote | Report | Posting Restriction | Course | Teaching Assignment | Lecturer | Grade Distribution |
+|---|---|---|---|---|---|---|---|---|---|---|
+| UC-01 Sign in with USOS | C R U | | | | | | | | | |
+| UC-02 Complete Onboarding | U | | | | | | | | | |
+| UC-04 Find Course | | | R | | | | L | | | |
+| UC-05 View Course Profile | | | R | | | | R | L | R | R |
+| UC-06 Browse Opinions | | L | | R | | | | R | R | |
+| UC-07 Find Lecturer | | | | | | | | | L | |
+| UC-08 View Lecturer Profile | | | R | | | | R | L | R | |
+| UC-09 Publish Opinion | R | C | | | | R | | R | | |
+| UC-10 Delete own Opinion | | D | | D | R | | | | | |
+| UC-11 Rate Teaching Assignment | R | | C U D | | | R | | R | | |
+| UC-12 Vote on Opinion | R | R | | C U D | | R | | | | |
+| UC-13 View own Account | R | L | L | | L | R | | | | |
+| UC-14 Set Nickname | U | | | | | | | | | |
+| UC-15 View Public Profile | R | R | | R | | | | | | |
+| UC-16 Delete Account | D | D | D | D | R | | | | | |
+| UC-17 Report Opinion | | R | | | C | | | | | |
+| UC-18 Review Report | | R | | | L U | | | | | |
+| UC-19 Remove Opinion | | U | | | U | | | | | |
+| UC-20 Impose Posting Restriction | R | R | | | | C | | | | |
+| UC-21 Lift Posting Restriction | | | | | | L D | | | | |
+| UC-22 Import Data | | | | | | | C U | C U | C U | |
+| UC-23 Collect Grade Distributions | | | | | | | R | | | C U |
+| UC-24 Hide Lecturer Data | | | | | | | | | U | |
+
+Gaps that are intended:
+
+- **Account:** no use case lists Accounts, because Administrators reach Students only through their Opinions. The administrator role is granted outside PutWiki.
+- **Opinion:** an Opinion is never updated by its author, because there is no editing. Removed and deleted Opinions are erased automatically after their retention period.
+- **Report:** Reports are deleted automatically together with the erased Opinion.
+- **Course, Teaching Assignment, Lecturer:** never deleted. They become Inactive instead.
+- **Grade Distribution:** never deleted. It is replaced by a newer copy of the same Exam Report.
+
+---
+
+## Future
+
+These capabilities are planned after the MVP. They get use case numbers when they are specified.
+
+- **My Courses** on the Home Page: the Student's Courses from USOS, grouped by Academic Year, with shortcuts to rate them and write Opinions.
+- **Additional Sign-in Methods**, such as a Google account, so that a Former Student can still sign in after USOS stops letting them in.
+- **Karma**: a score of a Student's contribution shown on their Public Profile.
+- **Community scales** for Courses, such as difficulty and workload, and **tags**.
+- **Material Links**: links to notes and materials useful for a Course, managed by Administrators.
+- **Administrator panel** replacing the API-only administration of the MVP.
+- **AI-based Content Check** that also catches personal attacks written without forbidden words.
+- **Second-cycle studies** with specialisations, and further Fields of Study and faculties.
+- **Lecturer data from their own websites**, read from the website address given in USOS.
