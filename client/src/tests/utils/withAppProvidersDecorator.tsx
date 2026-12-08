@@ -5,7 +5,7 @@ import { AppProviders } from './AppProviders';
  * Wraps a story in `AppProviders`.
  * Configure with `parameters.theme` and `parameters.router.initialPath`.
  */
-export const withAppProviders: Decorator = (Story, { parameters }) => (
+export const withAppProvidersDecorator: Decorator = (Story, { parameters }) => (
   <AppProviders initialPath={parameters.router?.initialPath} theme={parameters.theme}>
     <Story />
   </AppProviders>
