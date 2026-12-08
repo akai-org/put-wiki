@@ -2,7 +2,7 @@ import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { server } from '@/tests/__mocks__/node';
-import { authHandlers } from '@/tests/__mocks__/authHandlers';
+import { currentUserHandlers } from '@/tests/__mocks__/currentUserHandlers';
 import { renderWithProviders } from '@/tests/utils/renderWithProviders';
 import type { AppProvidersOptions } from '@/tests/utils/AppProviders';
 import { Header } from '..';
@@ -13,7 +13,7 @@ async function renderHeader(options: AppProvidersOptions = {}) {
 }
 
 async function renderLoggedInHeader(options: AppProvidersOptions = {}) {
-  server.use(...authHandlers.loggedIn);
+  server.use(...currentUserHandlers.loggedIn);
   const header = await renderHeader(options);
   await within(header).findByText('Witaj, Lolek');
   return header;
@@ -25,7 +25,7 @@ function getMainNav() {
 
 describe('Header', () => {
   beforeEach(() => {
-    server.use(...authHandlers.loggedOut);
+    server.use(...currentUserHandlers.loggedOut);
   });
 
   afterEach(() => {

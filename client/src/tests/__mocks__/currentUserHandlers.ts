@@ -10,7 +10,7 @@ const loggedOutResponse = () => HttpResponse.json({ message: 'Unauthorized' }, {
  * `loggedIn` / `loggedOut` force a session in tests and stories.
  * `devSession` follows the DevSessionToggle and is registered globally (logged out by default).
  */
-export const authHandlers = {
+export const currentUserHandlers = {
   loggedIn: [http.get('/users/me', loggedInResponse)],
   loggedOut: [http.get('/users/me', loggedOutResponse)],
   devSession: [

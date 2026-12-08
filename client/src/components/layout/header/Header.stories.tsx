@@ -2,7 +2,7 @@ import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor, within } from 'storybook/test';
 import Header from './Header';
 import { withAppProvidersDecorator } from '@/tests/utils/withAppProvidersDecorator';
-import { authHandlers } from '@/tests/__mocks__/authHandlers';
+import { currentUserHandlers } from '@/tests/__mocks__/currentUserHandlers';
 
 // Same gradient as MainLayout paints behind the header on every page.
 const withPageGradient: Decorator = (Story) => (
@@ -20,7 +20,7 @@ const meta = {
   parameters: {
     layout: 'fullscreen',
     theme: 'light',
-    msw: authHandlers.loggedOut,
+    msw: currentUserHandlers.loggedOut,
   },
   decorators: [withPageGradient, withAppProvidersDecorator],
 } satisfies Meta<typeof Header>;
@@ -28,7 +28,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const loggedIn = { msw: authHandlers.loggedIn };
+const loggedIn = { msw: currentUserHandlers.loggedIn };
 
 export const LoggedOut: Story = {};
 

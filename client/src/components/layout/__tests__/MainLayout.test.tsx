@@ -1,7 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { server } from '@/tests/__mocks__/node';
-import { authHandlers } from '@/tests/__mocks__/authHandlers';
+import { currentUserHandlers } from '@/tests/__mocks__/currentUserHandlers';
 import { renderWithProviders } from '@/tests/utils/renderWithProviders';
 import { MainLayout } from '../MainLayout';
 
@@ -17,7 +17,7 @@ async function renderLayoutAt(initialPath: string) {
 
 describe('MainLayout', () => {
   beforeEach(() => {
-    server.use(...authHandlers.loggedOut);
+    server.use(...currentUserHandlers.loggedOut);
   });
 
   it('renders the page content', async () => {
