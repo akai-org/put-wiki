@@ -19,8 +19,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const RadioGroup: Story = {
-  render: function RadioGroupStory() {
+export const Dropdown: Story = {
+  render: function DropdownStory() {
     const [value, setValue] = useState('light');
 
     return (
