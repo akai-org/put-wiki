@@ -1,6 +1,6 @@
 # Product Vision
 
-Low-effort learning, high-quality results.
+-
 
 ## Problem
 
