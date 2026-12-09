@@ -167,7 +167,7 @@ The Vote balance of an Opinion MUST be its number of up Votes minus its number o
 
 ### BR-35 What a Public Profile shows
 
-A Public Profile MUST show only the Nickname, the date the Account was created, the number of published Opinions and the sum of their Vote balances. It MUST NOT list the Student's Opinions or Ratings.
+A Public Profile MUST show only the Nickname, the date the Account was created, the number of published Opinions and the sum of their Vote balances. Only Opinions visible to all Students count: removed Opinions and Opinions kept under BR-37 do not. It MUST NOT list the Student's Opinions or Ratings.
 
 ## Deletion and retention
 

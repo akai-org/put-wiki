@@ -1,6 +1,6 @@
 # PutWiki
 
-PutWiki gives students of Poznan University of Technology (PUT) one trustworthy place to learn about courses and lecturers, and lets them share anonymous opinions about the classes they took. Each term below is given in English with its Polish equivalent in brackets.
+PutWiki gives students of Poznan University of Technology (PUT) one trustworthy place to learn about courses and lecturers, and lets them share opinions under a Nickname about the classes they took. Each term below is given in English with its Polish equivalent in brackets.
 
 ## Study programmes
 
@@ -23,6 +23,10 @@ _Avoid_: Programme of study, curriculum, degree course
 **Academic Year** _(rok akademicki)_:
 The yearly teaching cycle in which **Class Groups** run, e.g. 2025/2026.
 _Avoid_: School year, cycle
+
+**Term** _(semestr akademicki)_:
+The winter or summer half of an **Academic Year**, e.g. winter 2025/2026.
+_Avoid_: Semester (for this meaning), session
 
 **Semester** _(semestr)_:
 The position of a **Course** in the plan of its **Study Programme**, e.g. semester 3.
@@ -89,13 +93,13 @@ The page that presents one **Course**: its official information, its **Teaching 
 _Avoid_: Course page, course card (that is PUT's official syllabus document)
 
 **Lecturer Profile** _(profil prowadzącego)_:
-The page that presents one **Lecturer**, built from official PUT sources only, with their **Teaching Assignments**.
+The page that presents one **Lecturer**: their official information, taken only from PUT sources, their **Teaching Assignments** and what **Students** have shared about them.
 _Avoid_: Lecturer page, teacher profile
 
 ## Grades
 
 **Exam Report** _(protokół)_:
-PUT's official record of final grades for one **Class Type** of a **Course** in one semester, kept in USOS.
+PUT's official record of final grades for one **Class Type** of a **Course** in one **Term**, kept in USOS.
 _Avoid_: Protocol, grade sheet
 
 **Grade Distribution** _(rozkład ocen)_:
