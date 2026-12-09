@@ -62,7 +62,7 @@ public class UpdateNicknameCommandHandlerTest
         // Assert
         result.IsSuccess.Should().BeTrue();
         user.Nickname!.Value.Should().Be("ValidNick");
-        user.ProfileSlug!.Value.Should().Be(ProfileSlug.Create(user.Nickname, user.Id).Value);
+        user.ProfileSlug!.Value.Should().Be(ProfileSlug.Create(user.Nickname, user.Id)!.Value);
         _unitOfWorkMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 

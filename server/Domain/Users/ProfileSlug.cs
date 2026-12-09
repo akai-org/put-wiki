@@ -10,8 +10,6 @@ public sealed partial record ProfileSlug
     public const int SuffixLength = 8;
     public const int MaxLength = Nickname.MaxLength + 1 + SuffixLength;
 
-    private const string FallbackPrefix = "user";
-
     public string Value { get; }
 
     private ProfileSlug(string value)
@@ -19,7 +17,7 @@ public sealed partial record ProfileSlug
         Value = value;
     }
 
-    public static ProfileSlug Create(Nickname nickname, Guid userId)
+    public static ProfileSlug? Create(Nickname nickname, Guid userId)
     {
         ArgumentNullException.ThrowIfNull(nickname);
 
@@ -28,7 +26,7 @@ public sealed partial record ProfileSlug
 
         var prefix = Slugify(nickname.Value);
         if (string.IsNullOrEmpty(prefix))
-            prefix = FallbackPrefix;
+            return null;
 
         var suffix = userId.ToString("N")[^SuffixLength..];
 

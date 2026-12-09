@@ -21,27 +21,24 @@ namespace Infrastructure.Migrations
                 """
                 UPDATE users
                 SET profile_slug =
-                    COALESCE(
-                        NULLIF(
-                            btrim(
-                                regexp_replace(
-                                    btrim(
-                                        regexp_replace(
-                                            translate(lower(nickname::text), 'ąćęłńóśźżĄĆĘŁŃÓŚŹŻ', 'acelnoszzacelnoszz'),
-                                            '[^a-z0-9\s_-]',
-                                            '',
-                                            'g'
-                                        )
-                                    ),
-                                    '[\s_-]+',
-                                    '-',
-                                    'g'
+                    NULLIF(
+                        btrim(
+                            regexp_replace(
+                                btrim(
+                                    regexp_replace(
+                                        translate(lower(nickname::text), 'ąćęłńóśźżĄĆĘŁŃÓŚŹŻ', 'acelnoszzacelnoszz'),
+                                        '[^a-z0-9\s_-]',
+                                        '',
+                                        'g'
+                                    )
                                 ),
-                                '-'
+                                '[\s_-]+',
+                                '-',
+                                'g'
                             ),
-                            ''
+                            '-'
                         ),
-                        'user'
+                        ''
                     ) || '-' || right(replace(id::text, '-', ''), 8)
                 WHERE nickname IS NOT NULL AND profile_slug IS NULL;
                 """);
