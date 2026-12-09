@@ -12,7 +12,7 @@ namespace Presentation.Common;
 
 [ApiController]
 [Route("api/[controller]")]
-public class BaseApiController : ControllerBase
+public abstract class BaseApiController : ControllerBase
 {
     protected IActionResult HandleResult<T>(Result<T> result)
     {
