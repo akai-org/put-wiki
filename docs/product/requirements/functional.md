@@ -242,22 +242,21 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Main scenario**
 
 1. The Student chooses to write an Opinion about a Teaching Assignment.
-2. PutWiki checks that the Student may publish and has a Nickname.
+2. PutWiki checks that the Student may publish, has a Nickname, and has neither another Opinion about this Teaching Assignment nor a Removal for it.
 3. The Student writes the Opinion and submits it.
-4. PutWiki checks that the Student has no other Opinion about this Teaching Assignment and no Removal for it.
-5. PutWiki runs the Content Check.
-6. PutWiki checks with USOS that the Student took part in the Teaching Assignment, unless they already have a Rating of it.
-7. PutWiki publishes the Opinion with the Student's Nickname and the publication date.
+4. PutWiki runs the Content Check.
+5. PutWiki checks with USOS that the Student took part in the Teaching Assignment, unless they already have a Rating of it.
+6. PutWiki publishes the Opinion with the Student's Nickname and the publication date.
 
 **Extensions**
 
 - **2a.** The Student is a Former Student or has a Posting Restriction: PutWiki refuses and tells them why.
 - **2b.** The Student has no Nickname: PutWiki asks them to set one ([UC-14](#uc-14-set-nickname)) and then continues.
-- **4a.** The Student already has an Opinion about this Teaching Assignment: PutWiki tells them so. They can delete it ([UC-10](#uc-10-delete-own-opinion)) and write a new one.
-- **4b.** An Opinion of the Student about this Teaching Assignment was removed: PutWiki rejects the Opinion and tells them why.
-- **5a.** The Opinion fails the Content Check: PutWiki rejects it and tells the Student which rule it broke. The Student can correct it and submit it again (step 3).
-- **6a.** USOS does not confirm that the Student took part: PutWiki rejects the Opinion and tells them why.
-- **6b.** USOS does not answer: PutWiki rejects the Opinion, keeps its text for the Student and asks them to try again later.
+- **2c.** The Student already has an Opinion about this Teaching Assignment: PutWiki tells them so. They can delete it ([UC-10](#uc-10-delete-own-opinion)) and write a new one.
+- **2d.** An Opinion of the Student about this Teaching Assignment was removed: PutWiki refuses and tells them why.
+- **4a.** The Opinion fails the Content Check: PutWiki rejects it and tells the Student which rule it broke. The Student can correct it and submit it again (step 3).
+- **5a.** USOS does not confirm that the Student took part: PutWiki rejects the Opinion and tells them why.
+- **5b.** USOS does not answer: PutWiki rejects the Opinion, keeps its text for the Student and asks them to try again later.
 
 **Business rules:** [BR-04](./business-rules.md#br-04-publishing-eligibility), [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-13](./business-rules.md#br-13-nickname-required-for-opinions), [BR-14](./business-rules.md#br-14-participation-check), [BR-15](./business-rules.md#br-15-unverifiable-participation), [BR-16](./business-rules.md#br-16-one-opinion-per-teaching-assignment), [BR-17](./business-rules.md#br-17-removal-closes-the-teaching-assignment), [BR-19](./business-rules.md#br-19-what-an-opinion-shows), [BR-20](./business-rules.md#br-20-opinions-about-inactive-teaching-assignments), [BR-22](./business-rules.md#br-22-opinion-length), [BR-23](./business-rules.md#br-23-no-links), [BR-24](./business-rules.md#br-24-no-forbidden-words), [BR-25](./business-rules.md#br-25-no-duplicates), [BR-26](./business-rules.md#br-26-daily-limit), [BR-27](./business-rules.md#br-27-reason-for-rejection).
 
@@ -526,7 +525,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 **Main scenario**
 
-1. The Scheduler starts a Data Import at the start of a semester.
+1. The Scheduler starts a Data Import at the start of a Term.
 2. PutWiki reads from official PUT sources the Courses of the Study Programmes in scope, with their Semesters, ECTS points, Class Types, hours and course card links.
 3. PutWiki reads the Teaching Assignments of the current Academic Year and their Lecturers.
 4. PutWiki creates new Courses, Teaching Assignments and Lecturers and updates existing ones.

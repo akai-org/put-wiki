@@ -24,11 +24,11 @@ The figures below are based on these assumptions. If an assumption stops holding
 
 ## Functional suitability
 
-### NFR-01 Teaching Assignments are ready for the semester
+### NFR-01 Teaching Assignments are ready for the Term
 
-The Teaching Assignments of the current semester MUST be in PutWiki at the latest 7 days after the semester starts.
+The Teaching Assignments of the current Term MUST be in PutWiki at the latest 7 days after the Term starts.
 
-- **Verification:** the Data Import summary on the 7th day of the semester.
+- **Verification:** the Data Import summary on the 7th day of the Term.
 - **Priority:** Must.
 
 ### NFR-02 Lecturer data is fresh
@@ -162,14 +162,14 @@ PutWiki MUST NOT show users technical error details such as exception messages o
 
 PutWiki MUST back up its database every day and keep each backup for 14 days, with a copy stored outside the Raspberry Pi. At most the data of the last 24 hours MAY be lost (RPO), and PutWiki MUST be restored within 24 hours of a failure (RTO).
 
-- **Verification:** a restore of the latest backup to a separate environment, at least once before the public launch and then every semester.
+- **Verification:** a restore of the latest backup to a separate environment, at least once before the public launch and then every Term.
 - **Priority:** Must.
 
 ## Security
 
 ### NFR-20 No identifying data
 
-PutWiki MUST NOT store a person's name, surname, student number, email address or USOS identifier in readable form. Application logs MUST NOT contain any data that links an Account to a person.
+PutWiki MUST NOT store a Student's name, surname, student number, email address or USOS identifier in readable form. Application logs MUST NOT contain any data that links an Account to a person.
 
 - **Verification:** review of the database schema and of log output during sign-in.
 - **Priority:** Must.
