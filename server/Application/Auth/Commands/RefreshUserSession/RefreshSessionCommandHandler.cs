@@ -14,14 +14,14 @@ public class RefreshSessionCommandHandler(
 {
     public async Task<Result<SessionTokens>> ExecuteAsync(RefreshSessionCommand cmd, CancellationToken ct)
     {
-        var newPair = await userSessionService.RefreshSession(cmd.RefreshToken);
-        if (newPair is null)
+        var tokens = await userSessionService.RefreshSession(cmd.RefreshToken);
+        if (tokens is null)
         {
             return Result.Fail(new UnauthorizedError("Cannot refresh user's session"));
         }
 
         await unitOfWork.SaveChangesAsync(ct);
 
-        return Result.Ok(newPair);
+        return Result.Ok(tokens);
     }
 }
