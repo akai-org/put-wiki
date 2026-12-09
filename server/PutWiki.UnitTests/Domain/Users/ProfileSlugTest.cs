@@ -28,6 +28,7 @@ public class ProfileSlugTest
         var slug = ProfileSlug.Create(nickname, SampleUserId);
 
         // Assert
+        slug.Should().NotBeNull();
         slug.Value.Should().Be(expectedSlug);
         ProfileSlug.Parse(slug.Value).IsSuccess.Should().BeTrue();
     }
@@ -37,7 +38,7 @@ public class ProfileSlugTest
     [InlineData("α-β")]
     [InlineData("α_β")]
     [InlineData("日本語")]
-    public void Create_WhenSlugifiedNicknameIsEmpty_ShouldUseFallbackPrefix(string rawNickname)
+    public void Create_WhenSlugifiedNicknameIsEmpty_ShouldReturnNull(string rawNickname)
     {
         // Arrange
         var nickname = Nickname.Create(rawNickname).Value;
@@ -46,8 +47,7 @@ public class ProfileSlugTest
         var slug = ProfileSlug.Create(nickname, SampleUserId);
 
         // Assert
-        slug.Value.Should().Be("user-a1b2c3d4");
-        ProfileSlug.Parse(slug.Value).IsSuccess.Should().BeTrue();
+        slug.Should().BeNull();
     }
 
     [Fact]
@@ -60,6 +60,7 @@ public class ProfileSlugTest
         var slug = ProfileSlug.Create(nickname, SampleUserId);
 
         // Assert
+        slug.Should().NotBeNull();
         slug.Value.Should().Be("abc-a1b2c3d4");
     }
 
@@ -73,6 +74,7 @@ public class ProfileSlugTest
         var slug = ProfileSlug.Create(nickname, SampleUserId);
 
         // Assert
+        slug.Should().NotBeNull();
         slug.Value.Length.Should().Be(ProfileSlug.MaxLength);
         ProfileSlug.Parse(slug.Value).IsSuccess.Should().BeTrue();
     }
@@ -90,6 +92,8 @@ public class ProfileSlugTest
         var slug2 = ProfileSlug.Create(nickname, userId2);
 
         // Assert
+        slug1.Should().NotBeNull();
+        slug2.Should().NotBeNull();
         slug1.Value.Should().Be("jan-kowalski-11111111");
         slug2.Value.Should().Be("jan-kowalski-22222222");
         slug1.Should().NotBe(slug2);
@@ -126,7 +130,7 @@ public class ProfileSlugTest
         var slug = ProfileSlug.Create(nickname, SampleUserId);
 
         // Act
-        var result = slug.ToString();
+        var result = slug!.ToString();
 
         // Assert
         result.Should().Be("jan-kowalski-a1b2c3d4");
