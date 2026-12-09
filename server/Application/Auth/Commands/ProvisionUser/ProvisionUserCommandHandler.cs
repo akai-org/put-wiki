@@ -61,11 +61,11 @@ public partial class ProvisionUserCommandHandler(
     }
 
     [LoggerMessage(LogLevel.Warning, "Provisioning aborted: USOS authentication failed. Error: {error}")]
-    partial void LogProvisioningAbortedUsosAuthenticationFailed(string error);
+    private partial void LogProvisioningAbortedUsosAuthenticationFailed(string error);
 
     [LoggerMessage(LogLevel.Information, "Provisioned new user with id: {userId}")]
-    partial void LogProvisionedNewUser(Guid userId);
+    private partial void LogProvisionedNewUser(Guid userId);
 
     [LoggerMessage(LogLevel.Information, "User with id: {userId} has logged in")]
-    partial void LogUserLoggedIn(Guid userId);
+    private partial void LogUserLoggedIn(Guid userId);
 }

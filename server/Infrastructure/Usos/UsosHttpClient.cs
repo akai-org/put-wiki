@@ -126,5 +126,5 @@ public partial class UsosHttpClient(
     }
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "USOS HTTP request failed. Url: {url} Status: {statusCode} BodyPreview: {bodyPreview}")]
-    public partial void LogUsosHttpRequestFailed(string url, int statusCode, string bodyPreview, Exception? ex = null);
+    private partial void LogUsosHttpRequestFailed(string url, int statusCode, string bodyPreview, Exception? ex = null);
 }
