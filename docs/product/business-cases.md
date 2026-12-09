@@ -77,7 +77,7 @@ Conventions:
 
 **Goal:** A Student passes on what the classes they took part in were really like, so that others can benefit.
 **Primary actor:** Active Student. **Supporting actor:** USOS.
-**Trigger:** The Student has taken part in classes of a Course, during or after the semester.
+**Trigger:** The Student has taken part in classes of a Course, during or after the Term.
 
 1. The Student opens the Course Profile of a Course they took part in.
 2. The Student rates the Teaching Assignment they took part in. **[UC-11 Rate Teaching Assignment](./requirements/functional.md#uc-11-rate-teaching-assignment)**
@@ -132,9 +132,9 @@ Conventions:
 
 **Goal:** Official information about Courses, Teaching Assignments and Lecturers stays accurate without anyone maintaining it by hand.
 **Primary actors:** Scheduler, Administrator. **Supporting actor:** USOS.
-**Trigger:** A new semester starts, a scheduled refresh is due, a Student signs in, or a Lecturer asks for a correction.
+**Trigger:** A new Term starts, a scheduled refresh is due, a Student signs in, or a Lecturer asks for a correction.
 
-1. _(system)_ At the start of each semester PutWiki runs a Data Import of Courses, Teaching Assignments and Lecturers. An Administrator can also run it on request. **[UC-22 Import Data](./requirements/functional.md#uc-22-import-data)**
+1. _(system)_ At the start of each Term PutWiki runs a Data Import of Courses, Teaching Assignments and Lecturers. An Administrator can also run it on request. **[UC-22 Import Data](./requirements/functional.md#uc-22-import-data)**
 2. _(system)_ Courses and Teaching Assignments that are not taught in the current Academic Year become Inactive. They are never deleted, and their Opinions stay visible.
 3. _(system)_ PutWiki refreshes Lecturers' contact data and consultation hours at least daily. This is part of [UC-22](./requirements/functional.md#uc-22-import-data).
 4. _(system)_ Each time a Student signs in, PutWiki collects the Grade Distributions of the Courses they took part in. **[UC-23 Collect Grade Distributions](./requirements/functional.md#uc-23-collect-grade-distributions)**
