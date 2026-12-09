@@ -1,27 +1,27 @@
 ﻿using System;
-using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
 
 using Application.Abstractions;
 using Application.Auth;
+using Application.Auth.Commands.ProvisionUser;
 using Application.Features.AcademicTeachers.Queries;
-using Application.Features.Users.Commands.ProvisionUser;
 
 using Domain.AcademicTeachers;
 using Domain.Users;
 
 using Infrastructure.Auth;
-using Infrastructure.Auth.Configuration;
-using Infrastructure.Clients;
-using Infrastructure.Repositories;
-using Infrastructure.Services;
+using Infrastructure.Features.AcademicTeachers;
+using Infrastructure.Features.Users;
+using Infrastructure.Usos;
 
-using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
 
 namespace Infrastructure.Extensions;
 
@@ -36,7 +36,8 @@ public static partial class InfrastructureConfiguration
         );
         services.AddScoped<IUnitOfWork>(provider => provider.GetRequiredService<AppDbContext>());
 
-        services.AddHttpClient<IUsosHttpClient, UsosHttpClient>();
+        services.AddMemoryCache();
+        services.AddHttpClient<UsosHttpClient>();
 
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddSingleton<IUsosIdHasher, HmacUsosIdHasher>();
@@ -56,55 +57,48 @@ public static partial class InfrastructureConfiguration
     {
         services.AddOptions<JwtSettings>()
             .Bind(configuration.GetSection(JwtSettings.SectionName))
-            .Validate(settings =>
-            {
-                var validator = new JwtTokensSettingsValidator();
-                var validationResult = validator.Validate(settings);
-                if (!validationResult.IsValid)
-                {
-                    throw new OptionsValidationException(
-                        "JwtSettings",
-                        typeof(JwtSettings),
-                        validationResult.Errors.Select(e => e.ErrorMessage)
-                    );
-                }
-                return true;
-            })
+            .ValidateDataAnnotations()
             .ValidateOnStart();
 
-        services.AddScoped<IUserSessionService, JwtUserSessionService>();
+        services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
+            .Configure<IOptions<JwtSettings>>((options, jwtOptions) =>
+            {
+                var settings = jwtOptions.Value;
 
-        services.AddHttpContextAccessor();
-        services.AddScoped<IUserContext, UserContext>();
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidIssuer = settings.Issuer,
+
+                    ValidateAudience = true,
+                    ValidAudience = settings.Audience,
+
+                    ValidateIssuerSigningKey = true,
+                    IssuerSigningKey = new SymmetricSecurityKey(
+                        Encoding.UTF8.GetBytes(settings.SecretKey)),
+
+                    ValidateLifetime = true,
+                    ClockSkew = TimeSpan.Zero
+                };
+            });
+
+        services.AddScoped<IUserSessionService, JwtUserSessionService>();
     }
 
     private static void AddUsosOAuth(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddOptions<UsosOAuthSettings>()
             .Bind(configuration.GetSection(UsosOAuthSettings.SectionName))
-            .Validate(settings =>
-            {
-                var validator = new UsosOAuthSettingsValidator();
-                var validationResult = validator.Validate(settings);
-                if (!validationResult.IsValid)
-                {
-                    throw new OptionsValidationException(
-                        "UsosOAuthSettings",
-                        typeof(UsosOAuthSettings),
-                        validationResult.Errors.Select(e => e.ErrorMessage)
-                    );
-                }
-                return true;
-            })
+            .ValidateDataAnnotations()
             .ValidateOnStart();
 
         services.AddScoped<IUsosOAuthService, UsosOAuthService>();
     }
 
     // NOTE: don't use this method in PRODUCTION enviroment to apply migrations during app startup.
-    public static async Task<IApplicationBuilder> ApplyDatabaseMigrationsAsync(this IApplicationBuilder app)
+    public static async Task ApplyDatabaseMigrationsAsync(this IServiceProvider services)
     {
-        using var scope = app.ApplicationServices.CreateScope();
+        using var scope = services.CreateScope();
 
         try
         {
@@ -118,10 +112,8 @@ public static partial class InfrastructureConfiguration
             LogAnErrorOccurredWhileMigratingTheDatabase(logger, ex);
             throw;
         }
-
-        return app;
     }
 
     [LoggerMessage(Level = LogLevel.Critical, Message = "An error occurred while migrating the database.")]
-    static partial void LogAnErrorOccurredWhileMigratingTheDatabase(ILogger logger, Exception ex);
+    private static partial void LogAnErrorOccurredWhileMigratingTheDatabase(ILogger logger, Exception ex);
 }
