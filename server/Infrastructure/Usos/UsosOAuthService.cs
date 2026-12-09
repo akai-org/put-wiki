@@ -172,8 +172,8 @@ public partial class UsosOAuthService(
     private sealed record UsosUserResponse([property: JsonPropertyName("id")] string? Id);
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "USOS callback received unknown/expired request token.")]
-    public partial void LogUnknownOrExpiredRequestToken(Exception? ex = null);
+    private partial void LogUnknownOrExpiredRequestToken(Exception? ex = null);
 
     [LoggerMessage(Level = LogLevel.Error, Message = "Failed to deserialize USOS user response.")]
-    public partial void LogUserResponseDeserializationFailed(Exception? ex);
+    private partial void LogUserResponseDeserializationFailed(Exception? ex);
 }

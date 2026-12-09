@@ -115,5 +115,5 @@ public static partial class InfrastructureConfiguration
     }
 
     [LoggerMessage(Level = LogLevel.Critical, Message = "An error occurred while migrating the database.")]
-    static partial void LogAnErrorOccurredWhileMigratingTheDatabase(ILogger logger, Exception ex);
+    private static partial void LogAnErrorOccurredWhileMigratingTheDatabase(ILogger logger, Exception ex);
 }

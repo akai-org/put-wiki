@@ -120,5 +120,5 @@ public sealed partial class JwtUserSessionService(
     }
 
     [LoggerMessage(LogLevel.Warning, "Tried to refresh session of user with ID: {userId} with refresh token that is already revoked")]
-    partial void LogRefreshTokenTheftOccured(string userId);
+    private partial void LogRefreshTokenTheftOccured(string userId);
 }

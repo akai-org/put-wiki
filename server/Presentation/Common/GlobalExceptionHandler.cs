@@ -34,5 +34,5 @@ public partial class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logg
     }
 
     [LoggerMessage(LogLevel.Critical, "An unhandled exception occurred.")]
-    partial void LogAnUnhandledExceptionOccured(Exception ex);
+    private partial void LogAnUnhandledExceptionOccured(Exception ex);
 }
