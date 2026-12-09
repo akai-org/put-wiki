@@ -54,7 +54,7 @@ const openMobileMenu: Story['play'] = async ({ canvas, canvasElement, userEvent 
   const dialog = await within(canvasElement.ownerDocument.body).findByRole('dialog', {
     name: 'Menu nawigacyjne',
   });
-  // The sheet fades in from opacity 0, so wait for the animation instead of checking the first frame.
+  // The menu unfolds out of the bar, so wait for the animation instead of checking the first frame.
   await waitFor(() => expect(within(dialog).getByRole('button', { name: 'Wygląd' })).toBeVisible());
 };
 
@@ -66,4 +66,23 @@ export const Mobile: Story = {
 export const MobileLoggedIn: Story = {
   ...Mobile,
   parameters: loggedIn,
+};
+
+export const MobileClosed: Story = {
+  globals: Mobile.globals,
+  play: async (context) => {
+    await openMobileMenu(context);
+    const body = within(context.canvasElement.ownerDocument.body);
+
+    await context.userEvent.click(body.getByRole('button', { name: 'Zamknij menu' }));
+    // Still there, collapsing: the closing animation plays instead of the menu vanishing.
+    await expect(body.getByRole('dialog', { hidden: true })).toHaveAttribute(
+      'data-state',
+      'closed'
+    );
+    await waitFor(() => expect(body.queryByRole('dialog')).not.toBeInTheDocument());
+
+    // The bar must be back the moment the collapsing menu is gone, with no blank gap.
+    await expect(context.canvas.getByRole('banner')).toBeVisible();
+  },
 };

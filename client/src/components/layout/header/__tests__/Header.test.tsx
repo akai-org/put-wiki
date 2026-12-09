@@ -202,5 +202,18 @@ describe('Header', () => {
 
       await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     });
+
+    it('hides the bar while the menu covers it and brings it back once the menu is gone', async () => {
+      const user = userEvent.setup();
+      const header = await renderHeader();
+
+      await user.click(screen.getByRole('button', { name: 'Otwórz menu' }));
+      const dialog = await screen.findByRole('dialog', { name: 'Menu nawigacyjne' });
+      expect(header).toHaveClass('invisible');
+
+      await user.click(within(dialog).getByRole('button', { name: 'Zamknij menu' }));
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+      expect(header).not.toHaveClass('invisible');
+    });
   });
 });
