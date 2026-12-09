@@ -28,7 +28,7 @@ export const Route = createFileRoute('/profiles/$slug')({
 function UserPublicProfilePage() {
   const { slug: nicknameSlug } = Route.useParams();
   const { data } = useSuspenseQuery(userPublicProfileQueries.bySlug(nicknameSlug));
-  const { nickname, joinedDate, userStatus, karma, opinions, reactions } = data;
+  const { nickname, joinedAt, userStatus, karma, opinions, reactions } = data;
 
   return (
     <Container>
@@ -43,7 +43,7 @@ function UserPublicProfilePage() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <UserPublicProfileStatus joinedDate={joinedDate} userStatus={userStatus} />
+            <UserPublicProfileStatus joinedAt={joinedAt} userStatus={userStatus} />
           </CardContent>
           <CardContent>
             <UserPublicProfileStats karma={karma} opinions={opinions} reactions={reactions} />

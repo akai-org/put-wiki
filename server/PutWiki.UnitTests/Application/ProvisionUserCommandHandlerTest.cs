@@ -154,7 +154,7 @@ public class ProvisionUserCommandHandlerTest
         _idHasherMock.Verify(x => x.Hash(rawUsosId), Times.Once);
         _userRepositoryMock.Verify(x => x.GetByHashedUsosIdAsync(hashedUsosId, It.IsAny<CancellationToken>()), Times.Once);
 
-        _userRepositoryMock.Verify(x => x.Add(It.Is<User>(u => u.HashedUsosId == hashedUsosId && u.JoinedDate == fakeDate)), Times.Once);
+        _userRepositoryMock.Verify(x => x.Add(It.Is<User>(u => u.HashedUsosId == hashedUsosId && u.JoinedAt == fakeDate)), Times.Once);
         _iUnitOfWorkMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 }

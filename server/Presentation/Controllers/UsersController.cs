@@ -1,8 +1,8 @@
-using System;
 using System.Threading;
 using System.Threading.Tasks;
 
 using Application.Features.Users.Commands.UpdateNickname;
+using Application.Features.Users.Queries.GetPrivateUserProfile;
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -11,8 +11,22 @@ using Microsoft.AspNetCore.Mvc;
 namespace Presentation.Controllers;
 
 public class UsersController(
-    UpdateNicknameCommandHandler updateNicknameCommandHandler) : BaseApiController
+    UpdateNicknameCommandHandler updateNicknameCommandHandler,
+    GetPrivateUserProfileQueryHandler getPrivateUserProfileQueryHandler) : BaseApiController
 {
+    [Authorize]
+    [HttpGet("me")]
+    [ProducesResponseType(typeof(PrivateUserProfileResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetMyProfile(CancellationToken ct)
+    {
+        var query = new GetPrivateUserProfileQuery();
+        var result = await getPrivateUserProfileQueryHandler.ExecuteAsync(query, ct);
+
+        return HandleResult(result);
+    }
+
     [Authorize]
     [HttpPatch("me/nickname")]
     [ProducesResponseType(StatusCodes.Status200OK)]
