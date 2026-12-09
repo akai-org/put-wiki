@@ -40,6 +40,7 @@ server/
 │   ├── Features/<Feature>/    # commands and queries (handlers, DTOs, interfaces)
 │   ├── Auth/                  # login & session use cases and their interfaces
 │   ├── Abstractions/          # interfaces shared by features (IUnitOfWork, IUserContext)
+│   ├── Errors/                # high-level error types returned in Result (NotFoundError, ValidationError, etc)
 │   └── Extensions/            # layer DI registration
 ├── Infrastructure/
 │   ├── Features/<Feature>/    # repositories, query services, EF Core configurations
@@ -57,7 +58,7 @@ server/
 └── PutWiki.UnitTests/
 ```
 
-A feature is a business area (e.g. `Users`, `Lecturers`), not a single thing like user's capability of updating nickname. It has its own folder with the same name in each layer (e.g. `Domain/Users/`, `Application/Features/Users/`, …). Inside a feature there are many use cases:
+A feature is a business area (e.g. `Users`, `AcademicTeachers`), not a single thing like user's capability of updating nickname. It has its own folder with the same name in each layer (e.g. `Domain/Users/`, `Application/Features/Users/`, …). Inside a feature there are many use cases:
 - Commands which change data
 - Queries which only read data
 
