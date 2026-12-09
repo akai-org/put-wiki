@@ -42,7 +42,7 @@ public static class OAuth1Helper
     {
         var signingKey = $"{UrlEncode(consumerSecret)}&{UrlEncode(tokenSecret ?? string.Empty)}";
 
-#pragma warning disable CA5350 // Do Not Use Weak Cryptographic Algorithms
+#pragma warning disable CA5350 // HMAC-SHA1 is required by OAuth 1.0a used by USOS API
 #pragma warning disable S4790
         using var hmac = new HMACSHA1(Encoding.ASCII.GetBytes(signingKey));
 #pragma warning restore S4790
