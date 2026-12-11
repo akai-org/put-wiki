@@ -67,10 +67,11 @@ Conventions:
 - **3a.** The Visitor does not allow access at USOS: PutWiki shows the Welcome Page and creates nothing.
 - **4a.** USOS is unavailable: PutWiki shows the Welcome Page with information that signing in is not possible at the moment.
 - **5a.** The person has no Account and USOS does not report them as currently studying at PUT: PutWiki creates no Account, tells them why and shows the Welcome Page.
+- **5b.** A Posting Restriction from the person's deleted Account is still kept: PutWiki gives it to the new Account.
 - **6a.** USOS no longer reports the Student as currently studying at PUT: PutWiki signs them in as a Former Student.
 - **6b.** Refreshing Participation or Grade Distributions fails: PutWiki continues signing the Student in with the data it already holds.
 
-**Business rules:** [BR-01](./business-rules.md#br-01-visitor-access), [BR-02](./business-rules.md#br-02-account-creation), [BR-03](./business-rules.md#br-03-student-status-refresh), [BR-07](./business-rules.md#br-07-onboarding), [BR-53](./business-rules.md#br-53-participation-refresh).
+**Business rules:** [BR-01](./business-rules.md#br-01-visitor-access), [BR-02](./business-rules.md#br-02-account-creation), [BR-03](./business-rules.md#br-03-student-status-refresh), [BR-07](./business-rules.md#br-07-onboarding), [BR-53](./business-rules.md#br-53-participation-refresh), [BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account).
 
 ### UC-02 Complete Onboarding
 
@@ -336,7 +337,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 1. The Student opens their Account.
 2. PutWiki shows their Nickname, or that none is set, the date the Account was created and their Student Status.
-3. PutWiki shows their Posting Restriction with its reason, if they have one.
+3. PutWiki shows their Posting Restriction with its reason and end date, if they have one.
 4. PutWiki shows their Opinions, including removed ones with the reason category of the Removal.
 5. PutWiki shows their Ratings.
 6. PutWiki shows the outcome of the Reports they sent.
@@ -393,7 +394,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **Goal:** The Student leaves PutWiki and takes their content with them.
 - **Actors:** Student (primary).
 - **Preconditions:** The Student is signed in.
-- **Outcome:** The Account, its Opinions, Votes and Ratings no longer exist, apart from reported Opinions kept until their Reports are resolved.
+- **Outcome:** The Account, its Opinions, Votes and Ratings no longer exist, apart from reported Opinions kept until their Reports are resolved and a Posting Restriction kept for a new Account.
 
 **Main scenario**
 
@@ -405,10 +406,12 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 **Extensions**
 
+- **2a.** The Student has a Posting Restriction: PutWiki also explains that the Posting Restriction stays until its end date and applies to a new Account they create.
 - **3a.** The Student does not confirm: nothing changes.
 - **4a.** A Report about one of the Student's Opinions is unresolved: PutWiki keeps that Opinion hidden from everyone except Administrators until the Report is resolved.
+- **4b.** The Student has a Posting Restriction: PutWiki keeps it, linked only to the Student's pseudonymous identity.
 
-**Business rules:** [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-36](./business-rules.md#br-36-account-deletion), [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-38](./business-rules.md#br-38-keeping-removed-opinions).
+**Business rules:** [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-36](./business-rules.md#br-36-account-deletion), [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account).
 
 ---
 
@@ -418,7 +421,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 - **Goal:** The Student alerts Administrators to an Opinion they believe is illegal or breaks the rules.
 - **Actors:** Student (primary).
-- **Preconditions:** The Student is signed in and reads another Student's Opinion. Their Student Status and any Posting Restriction do not matter: reporting is not publishing.
+- **Preconditions:** The Student is signed in and reads another Student's Opinion. Their Student Status and any Posting Restriction do not matter: Reporting is not Publishing.
 - **Outcome:** The Report waits for an Administrator's decision. The Opinion stays published until then.
 
 **Main scenario**
@@ -459,7 +462,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **Goal:** An Administrator takes down an Opinion that breaks the rules.
 - **Actors:** Administrator (primary).
 - **Preconditions:** The Administrator is signed in and reads a published Opinion, either from a Report or on a profile.
-- **Outcome:** The Opinion is visible only to its author and Administrators, its author knows why, and they cannot publish another Opinion about the same Teaching Assignment.
+- **Outcome:** The Opinion is visible only to its author and Administrators, its author knows why, and they cannot Publish another Opinion about the same Teaching Assignment.
 
 **Main scenario**
 
@@ -477,36 +480,37 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 ### UC-20 Impose Posting Restriction
 
-- **Goal:** An Administrator stops a Student who keeps breaking the rules from publishing.
+- **Goal:** An Administrator stops a Student who keeps breaking the rules from Publishing.
 - **Actors:** Administrator (primary).
 - **Preconditions:** The Administrator is signed in and reads an Opinion of the Student.
-- **Outcome:** The Student cannot publish Opinions, Votes or Ratings and knows why.
+- **Outcome:** The Student cannot Publish until the end date of the Posting Restriction and knows why.
 
 **Main scenario**
 
 1. The Administrator chooses to restrict the author of an Opinion.
-2. The Administrator gives the reason.
+2. The Administrator gives the reason and the end date.
 3. PutWiki records the Posting Restriction and the decision.
-4. PutWiki shows the Student the Posting Restriction and its reason on their Account.
+4. PutWiki shows the Student the Posting Restriction, its reason and its end date on their Account.
 
 **Extensions**
 
 - **1a.** The Student already has a Posting Restriction: PutWiki says so.
 - **1b.** The author of the Opinion is the Administrator: PutWiki refuses.
+- **2a.** The end date is more than 6 months ahead: PutWiki refuses and tells the Administrator the latest possible date.
 
 **Business rules:** [BR-04](./business-rules.md#br-04-publishing-eligibility), [BR-42](./business-rules.md#br-42-posting-restriction), [BR-43](./business-rules.md#br-43-acting-through-content-only), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation).
 
 ### UC-21 Lift Posting Restriction
 
-- **Goal:** An Administrator lets a restricted Student publish again.
+- **Goal:** An Administrator lets a restricted Student Publish again before the end date of their Posting Restriction.
 - **Actors:** Administrator (primary).
 - **Preconditions:** The Administrator is signed in, and a Student has a Posting Restriction.
-- **Outcome:** The Student can publish again if they are an Active Student.
+- **Outcome:** The Student can Publish again if they are an Active Student.
 
 **Main scenario**
 
 1. The Administrator asks for Students with a Posting Restriction.
-2. PutWiki lists the Posting Restrictions with their reasons and dates, each with the restricted Student's Nickname.
+2. PutWiki lists the Posting Restrictions with their reasons, the dates they were imposed and their end dates, each with the restricted Student's Nickname, or a note that their Account was deleted.
 3. The Administrator lifts one of them.
 4. PutWiki removes the Posting Restriction and records the decision.
 
@@ -599,7 +603,7 @@ The matrix shows which use cases create (C), read (R), update (U), delete (D) an
 
 | Use case | Account | Participation | Opinion | Rating | Vote | Report | Posting Restriction | Course | Teaching Assignment | Lecturer | Grade Distribution |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| UC-01 Sign in with USOS | C R | | | | | | | | | | |
+| UC-01 Sign in with USOS | C R | | | | | | U | | | | |
 | UC-02 Complete Onboarding | U | | | | | | | | | | |
 | UC-04 Find Course | | | | R | | | | L | | | |
 | UC-05 View Course Profile | | | | R | | | | R | L | R | R |
@@ -613,7 +617,7 @@ The matrix shows which use cases create (C), read (R), update (U), delete (D) an
 | UC-13 View own Account | R | | L | L | | L | R | | | | |
 | UC-14 Set Nickname | U | | | | | | | | | | |
 | UC-15 View Public Profile | R | | R | | R | | | | | | |
-| UC-16 Delete Account | D | D | D | D | D | R | | | | | |
+| UC-16 Delete Account | D | D | D | D | D | R | U | | | | |
 | UC-17 Report Opinion | | | R | | | C | | | | | |
 | UC-18 Review Report | | | R | | | L U | | | | | |
 | UC-19 Remove Opinion | | | U | | | U | | | | | |
@@ -629,6 +633,7 @@ Gaps that are intended:
 - **Participation:** never listed, updated or deleted on its own. A Student keeps the right to write about classes they took part in, so their Participation lives as long as their Account.
 - **Opinion:** an Opinion is never updated by its author, because there is no editing. Removed and deleted Opinions are erased automatically after their retention period.
 - **Report:** Reports are deleted automatically together with the erased Opinion.
+- **Posting Restriction:** it also ends automatically on its end date.
 - **Course, Teaching Assignment, Lecturer:** never deleted. They become Inactive instead.
 - **Grade Distribution:** never deleted. It is replaced by a newer copy of the same Exam Report.
 

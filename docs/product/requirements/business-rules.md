@@ -31,7 +31,7 @@ When a Student signs in, PutWiki MUST set their Student Status to Active Student
 
 ### BR-04 Publishing eligibility
 
-PutWiki MUST let a Student publish only while they are an Active Student without a Posting Restriction.
+PutWiki MUST let a Student Publish only while they are an Active Student without a Posting Restriction.
 
 ### BR-05 Former Student is read-only
 
@@ -73,7 +73,7 @@ Wherever PutWiki shows the author of an Opinion, it MUST show the author's curre
 
 ### BR-13 Nickname required for Opinions
 
-If a Student without a Nickname tries to publish an Opinion, then PutWiki MUST ask them to set a Nickname first.
+If a Student without a Nickname tries to Publish an Opinion, then PutWiki MUST ask them to set a Nickname first.
 
 ## Opinions
 
@@ -83,7 +83,7 @@ PutWiki MUST accept an Opinion or a Rating about a Teaching Assignment only from
 
 ### BR-15 Missing Participation
 
-If a Student without Participation in a Teaching Assignment tries to publish an Opinion or give a Rating about it, then PutWiki MUST refuse and tell them that signing in again through USOS refreshes their Participation.
+If a Student without Participation in a Teaching Assignment tries to Publish an Opinion or a Rating about it, then PutWiki MUST refuse and tell them that signing in again through USOS refreshes their Participation.
 
 ### BR-53 Participation refresh
 
@@ -111,7 +111,7 @@ PutWiki MUST accept Opinions and Ratings about an Inactive Teaching Assignment u
 
 ### BR-21 Deleting an own Opinion
 
-When an author deletes their Opinion, PutWiki MUST delete its Votes and MUST let the author publish a new Opinion about the same Teaching Assignment.
+When an author deletes their Opinion, PutWiki MUST delete its Votes and MUST let the author Publish a new Opinion about the same Teaching Assignment.
 
 ## Content Check
 
@@ -133,7 +133,7 @@ An Opinion MUST NOT have the same text as another Opinion of the same author.
 
 ### BR-26 Daily limit
 
-If a Student has published 10 Opinions within the last 24 hours, then PutWiki MUST reject their next Opinion until the oldest of them is more than 24 hours old.
+If a Student has Published 10 Opinions within the last 24 hours, then PutWiki MUST reject their next Opinion until the oldest of them is more than 24 hours old.
 
 ### BR-27 Reason for rejection
 
@@ -181,7 +181,7 @@ A Public Profile MUST show only the Nickname, the date the Account was created, 
 
 ### BR-36 Account deletion
 
-When a Student deletes their Account, PutWiki MUST immediately erase the Account with all its Opinions, Votes and Ratings, except for Opinions kept under BR-37.
+When a Student deletes their Account, PutWiki MUST immediately erase the Account with all its Opinions, Votes and Ratings, except for Opinions kept under BR-37 and a Posting Restriction kept under BR-56.
 
 ### BR-37 Keeping reported content
 
@@ -190,6 +190,10 @@ If an Opinion is deleted by its author, or together with their Account, while a 
 ### BR-38 Keeping removed Opinions
 
 PutWiki MUST keep a removed Opinion visible only to its author and to Administrators for 6 months after the Removal, and MUST erase it afterwards, or earlier if its author deletes their Account.
+
+### BR-56 Posting Restriction outlives the Account
+
+When a Student with a Posting Restriction deletes their Account, PutWiki MUST keep the Posting Restriction, linked only to the pseudonymous identity derived from their USOS identifier, until it ends or an Administrator lifts it. If the same person creates a new Account meanwhile, PutWiki MUST give the Posting Restriction to the new Account.
 
 ## Moderation
 
@@ -207,7 +211,7 @@ A Removal MUST have one reason category from BR-39. PutWiki MUST show the author
 
 ### BR-42 Posting Restriction
 
-A Posting Restriction MUST have a reason that PutWiki shows to the restricted Student. It MUST last until an Administrator lifts it.
+A Posting Restriction MUST have a reason and an end date at most 6 months after it is imposed, and PutWiki MUST show both to the restricted Student. It MUST end on its end date, or earlier if an Administrator lifts it. Deleting the Account MUST NOT end it (BR-56).
 
 ### BR-43 Acting through content only
 
