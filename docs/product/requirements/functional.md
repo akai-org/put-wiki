@@ -385,7 +385,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Main scenario**
 
 1. The Student chooses the author of an Opinion.
-2. PutWiki shows the author's Public Profile: their Nickname, the date their Account was created, the number of their published Opinions and the sum of their Vote balances.
+2. PutWiki shows the author's Public Profile: their Nickname, the month and year their Account was created, the number of their published Opinions and the sum of their Vote balances.
 
 **Business rules:** [BR-35](./business-rules.md#br-35-what-a-public-profile-shows).
 
