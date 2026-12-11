@@ -235,9 +235,13 @@ PutWiki MUST NOT let an Administrator decide on Reports about their own Opinion,
 
 When a Data Import finds a Course with the same USOS course code as an existing Course, PutWiki MUST update the existing Course instead of creating a new one. PutWiki MUST treat USOS course codes and programme codes as whole identifiers and MUST NOT derive anything from their parts.
 
+### BR-62 Lecturer and Teaching Assignment identity on import
+
+When a Data Import finds a Lecturer with the same USOS identifier as an existing Lecturer, PutWiki MUST update the existing Lecturer instead of creating a new one, even if their name or Academic Title changed. PutWiki MUST NOT recognise a Lecturer by their name, because two Lecturers can share one. PutWiki MUST recognise a Teaching Assignment only by its Lecturer, Course and Class Type, so that the Class Groups of every Term belong to the same Teaching Assignment.
+
 ### BR-45 Inactive instead of deleted
 
-When a Data Import no longer finds a Course or a Teaching Assignment in the current Academic Year, PutWiki MUST mark it Inactive and MUST NOT delete it. PutWiki MUST mark a Lecturer Inactive when all their Teaching Assignments are Inactive. When a Data Import finds an Inactive item taught again, PutWiki MUST mark it active again.
+When a Data Import finds that a Teaching Assignment had no Class Group in the current Term or in the Term before it, PutWiki MUST mark it Inactive and MUST NOT delete it. The current Term is the latest Term that has started. PutWiki MUST mark a Course or a Lecturer Inactive when all their Teaching Assignments are Inactive. When a Data Import finds an Inactive item taught again, PutWiki MUST mark it active again.
 
 ### BR-46 Which Lecturers are imported
 
@@ -250,6 +254,10 @@ While a Lecturer is Inactive, PutWiki MUST NOT show their contact data or consul
 ### BR-59 Exams and internships
 
 When a Data Import finds exams or internships of a Course, PutWiki MUST NOT create Teaching Assignments for them.
+
+### BR-63 Excluded Courses
+
+PutWiki MUST NOT import a Course that the configuration lists as excluded. A Course is excluded when its Class Groups gather Lecturers who do not teach the Students together, such as diploma thesis preparation, where one Class Group has every thesis supervisor as a Lecturer.
 
 ### BR-47 Hidden Lecturer data stays hidden
 
