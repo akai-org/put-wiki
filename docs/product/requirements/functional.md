@@ -244,7 +244,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Main scenario**
 
 1. The Student chooses to write an Opinion about a Teaching Assignment.
-2. PutWiki checks that the Student is an Active Student without a Posting Restriction, has a Nickname and Participation in the Teaching Assignment, and has neither another Opinion about it nor a removed Opinion about it that PutWiki still keeps.
+2. PutWiki checks that the Student is an Active Student without a Posting Restriction, has a Nickname and Participation in the Teaching Assignment, has neither another Opinion about it nor a removed Opinion about it that PutWiki still keeps, and has not reached the daily limit of Opinions.
 3. The Student writes the Opinion and submits it.
 4. PutWiki runs the Content Check.
 5. PutWiki publishes the Opinion with the Student's Nickname and the publication date.
@@ -256,6 +256,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **2c.** The Student already has an Opinion about this Teaching Assignment: PutWiki tells them so. They can delete it ([UC-10](#uc-10-delete-own-opinion)) and write a new one.
 - **2d.** PutWiki still keeps a removed Opinion of the Student about this Teaching Assignment: PutWiki refuses and tells them why and until when.
 - **2e.** The Student has no Participation in the Teaching Assignment: PutWiki refuses and tells them that, if they took part, signing in again through USOS refreshes their Participation.
+- **2f.** The Student has Published 10 Opinions within the last 24 hours: PutWiki refuses and tells them when they can Publish an Opinion again.
 - **4a.** The Opinion fails the Content Check: PutWiki rejects it and tells the Student which rule it broke. The Student can correct it and submit it again (step 3).
 
 **Business rules:** [BR-04](./business-rules.md#br-04-publishing-eligibility), [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-13](./business-rules.md#br-13-nickname-required-for-opinions), [BR-14](./business-rules.md#br-14-participation-check), [BR-15](./business-rules.md#br-15-missing-participation), [BR-16](./business-rules.md#br-16-one-opinion-per-teaching-assignment), [BR-17](./business-rules.md#br-17-removal-closes-the-teaching-assignment), [BR-19](./business-rules.md#br-19-what-an-opinion-shows), [BR-20](./business-rules.md#br-20-opinions-about-inactive-teaching-assignments), [BR-22](./business-rules.md#br-22-opinion-length), [BR-23](./business-rules.md#br-23-no-links), [BR-24](./business-rules.md#br-24-no-forbidden-words), [BR-25](./business-rules.md#br-25-no-duplicates), [BR-26](./business-rules.md#br-26-daily-limit), [BR-27](./business-rules.md#br-27-reason-for-rejection).
