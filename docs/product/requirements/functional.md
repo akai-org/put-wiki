@@ -575,6 +575,8 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 **Business rules:** [BR-44](./business-rules.md#br-44-course-identity-on-import), [BR-45](./business-rules.md#br-45-inactive-instead-of-deleted), [BR-46](./business-rules.md#br-46-which-lecturers-are-imported), [BR-47](./business-rules.md#br-47-hidden-lecturer-data-stays-hidden), [BR-54](./business-rules.md#br-54-independent-roles), [BR-58](./business-rules.md#br-58-inactive-lecturer-data), [BR-59](./business-rules.md#br-59-exams-and-internships), [BR-62](./business-rules.md#br-62-lecturer-and-teaching-assignment-identity-on-import), [BR-63](./business-rules.md#br-63-excluded-courses).
 
+> **Open question:** how the Data Import learns which Courses belong to a Study Programme in step 2. The USOS API offers no list of the Courses of a Study Programme, and BR-44 forbids deriving the Study Programme from the parts of a course code. A spike on the USOS API and other official PUT sources will answer it.
+
 ### UC-23 Refresh Student Data
 
 Included in [UC-01](#uc-01-sign-in-with-usos).
