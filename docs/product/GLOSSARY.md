@@ -99,11 +99,11 @@ _Avoid_: Lecturer page, teacher profile
 ## Grades
 
 **Exam Report** _(protokół)_:
-PUT's official record of final grades for one **Class Type** of a **Course** in one **Term**, kept in USOS.
+PUT's official record of final grades for one **Class Type** of a **Course** in one **Term**, kept in USOS. Its type says whether it records an exam, a graded credit or a pass/fail credit; the **Exam Report** of an exam belongs to the lecture.
 _Avoid_: Protocol, grade sheet
 
 **Grade Distribution** _(rozkład ocen)_:
-The share of each final grade in the **Exam Reports** of one **Class Type** of a **Course** in one **Academic Year**, as computed by USOS.
+The share of each final grade in one **Exam Report**, in whole percent, as published by USOS.
 _Avoid_: Grade statistics, grade histogram
 
 **Pass Rate** _(zdawalność)_:
