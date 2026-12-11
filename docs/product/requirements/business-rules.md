@@ -43,7 +43,7 @@ PutWiki MUST NOT let anyone obtain the administrator role through PutWiki. The p
 
 ### BR-54 Independent roles
 
-PutWiki MUST let an Administrator review Reports, remove Opinions, impose and lift Posting Restrictions, start Data Imports and hide or show Lecturer data regardless of their Student Status and of any Posting Restriction. What an Administrator may do as a Student MUST depend only on the rules for Students, never on the administrator role.
+PutWiki MUST let an Administrator review Reports, remove and restore Opinions, impose and lift Posting Restrictions, start Data Imports and hide or show Lecturer data regardless of their Student Status and of any Posting Restriction. What an Administrator may do as a Student MUST depend only on the rules for Students, never on the administrator role.
 
 ### BR-07 Onboarding
 
@@ -95,7 +95,7 @@ PutWiki MUST NOT let a Student have more than one published Opinion about the sa
 
 ### BR-17 Removal closes the Teaching Assignment
 
-If an Administrator has removed a Student's Opinion about a Teaching Assignment, then PutWiki MUST reject any further Opinion of that Student about that Teaching Assignment.
+While PutWiki keeps a Student's removed Opinion about a Teaching Assignment (BR-38), PutWiki MUST reject any further Opinion of that Student about that Teaching Assignment.
 
 ### BR-18 No editing
 
@@ -189,7 +189,7 @@ If an Opinion is deleted by its author, or together with their Account, while a 
 
 ### BR-38 Keeping removed Opinions
 
-PutWiki MUST keep a removed Opinion visible only to its author and to Administrators for 6 months after the Removal, and MUST erase it afterwards, or earlier if its author deletes their Account.
+PutWiki MUST keep a removed Opinion visible only to its author and to Administrators for 6 months after the Removal, and MUST erase it afterwards, or earlier if its author deletes their Account. This does not apply to an Opinion its author deleted before the Removal: PutWiki MUST erase it as BR-37 states.
 
 ### BR-56 Posting Restriction outlives the Account
 
@@ -211,7 +211,11 @@ When an Administrator decides on a Report, PutWiki MUST apply the decision to al
 
 ### BR-41 Reason for Removal
 
-A Removal MUST have one reason category from BR-39. PutWiki MUST show the author of the removed Opinion the reason category.
+A Removal MUST have one reason category from BR-39. PutWiki MUST show the author of the removed Opinion the reason category and the contact email address through which they can ask for the Removal to be reviewed.
+
+### BR-61 Restoring a removed Opinion
+
+When an Administrator restores a removed Opinion, PutWiki MUST publish it again with its Votes, MUST end its Removal and MUST show its author that it was restored. The Reports about it MUST stay resolved with their outcome unchanged. PutWiki MUST NOT restore an Opinion it no longer keeps under BR-38.
 
 ### BR-42 Posting Restriction
 
@@ -223,7 +227,7 @@ PutWiki MUST let an Administrator reach a Student only through that Student's Op
 
 ### BR-55 No self-moderation
 
-PutWiki MUST NOT let an Administrator decide on Reports about their own Opinion, remove their own Opinion, or impose or lift a Posting Restriction on themselves.
+PutWiki MUST NOT let an Administrator decide on Reports about their own Opinion, remove or restore their own Opinion, or impose or lift a Posting Restriction on themselves.
 
 ## Data
 
