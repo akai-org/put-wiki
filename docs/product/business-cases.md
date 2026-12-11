@@ -42,7 +42,7 @@ Conventions:
 
 1. The Visitor reads on the Welcome Page what PutWiki offers and how it treats their data.
 2. The Visitor signs in through USOS. On their first sign-in PutWiki creates an Account, provided USOS reports them as an Active Student. **[UC-01 Sign in with USOS](./requirements/functional.md#uc-01-sign-in-with-usos)**
-3. _(system)_ On every sign-in PutWiki refreshes the Student's Student Status and Participation and collects the Grade Distributions of the Courses they took part in. **[UC-23 Refresh Student Data](./requirements/functional.md#uc-23-refresh-student-data)**
+3. _(system)_ On every sign-in PutWiki refreshes the Student's Student Status and Participation. **[UC-23 Refresh Student Data](./requirements/functional.md#uc-23-refresh-student-data)**
 4. After their first sign-in the Student goes through Onboarding, where they can set their Nickname or skip it. **[UC-02 Complete Onboarding](./requirements/functional.md#uc-02-complete-onboarding), [UC-14 Set Nickname](./requirements/functional.md#uc-14-set-nickname)**
 5. The Student lands on the Home Page and continues with BC2 or BC3.
 6. The Student signs out when they are done. **[UC-03 Sign out](./requirements/functional.md#uc-03-sign-out)**
@@ -65,7 +65,7 @@ Conventions:
 **Trigger:** The Student wants to know more about a Course or a Lecturer.
 
 1. The Student finds the Course in the Course Catalogue by its name, optionally narrowing the results by Field of Study, Study Level, Study Mode and Term. **[UC-04 Find Course](./requirements/functional.md#uc-04-find-course)**
-2. The Student opens the Course Profile. It shows the Course's official information, its Teaching Assignments, their Ratings, the Course's Grade Distribution and Pass Rate, and a link to its official page in USOS. **[UC-05 View Course Profile](./requirements/functional.md#uc-05-view-course-profile)**
+2. The Student opens the Course Profile. It shows the Course's official information, its Teaching Assignments, their Ratings, the Grade Distribution and Pass Rate of each of its Exam Reports, by Class Type and Academic Year, and a link to its official page in USOS. **[UC-05 View Course Profile](./requirements/functional.md#uc-05-view-course-profile)**
 3. The Student reads the Opinions, filtering them by Class Type or Lecturer and sorting them by date or by Votes. **[UC-06 Browse Opinions](./requirements/functional.md#uc-06-browse-opinions)**
 4. The Student follows a Lecturer to their Lecturer Profile, or finds a Lecturer directly in the Lecturer Catalogue. **[UC-07 Find Lecturer](./requirements/functional.md#uc-07-find-lecturer), [UC-08 View Lecturer Profile](./requirements/functional.md#uc-08-view-lecturer-profile)**
 5. For anything binding, the Student follows the links to official PUT pages.
@@ -136,9 +136,9 @@ Conventions:
 **Primary actors:** Scheduler, Administrator. **Supporting actor:** USOS.
 **Trigger:** The daily Data Import is due, a Student signs in, or a Lecturer asks for a correction.
 
-1. _(system)_ Every day PutWiki runs a Data Import of Courses, Teaching Assignments and Lecturers, including Lecturers' contact data and consultation hours. The first Data Import of a Study Programme also reads the previous Academic Year. An Administrator can also run it on request. **[UC-22 Import Data](./requirements/functional.md#uc-22-import-data)**
+1. _(system)_ Every day PutWiki runs a Data Import of Courses, Teaching Assignments and Lecturers, including Lecturers' contact data and consultation hours and the Grade Distributions of Exam Reports. The first Data Import of a Study Programme also reads the previous Academic Year. An Administrator can also run it on request. **[UC-22 Import Data](./requirements/functional.md#uc-22-import-data)**
 2. _(system)_ Teaching Assignments that had no Class Group in the current or the previous Term become Inactive, and so do Courses and Lecturers all of whose Teaching Assignments are Inactive. They are never deleted, and their Opinions stay visible.
-3. _(system)_ Each time a Student signs in, PutWiki collects the Grade Distributions of the Courses they took part in. **[UC-23 Refresh Student Data](./requirements/functional.md#uc-23-refresh-student-data)**
+3. _(system)_ Each time a Student signs in, PutWiki refreshes their Student Status and Participation. **[UC-23 Refresh Student Data](./requirements/functional.md#uc-23-refresh-student-data)**
 4. When a Lecturer asks by email to hide or correct their data, an Administrator hides it and explains that corrections must be made in the official PUT sources, from which the next Data Import takes them. **[UC-24 Hide Lecturer Data](./requirements/functional.md#uc-24-hide-lecturer-data)**
 
 **Outcome:** Course Profiles and Lecturer Profiles show current official data, each with the date of the last Data Import that checked it.

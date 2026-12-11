@@ -70,7 +70,7 @@ Conventions:
 - **5a.** The person has no Account and USOS does not report them as currently studying at PUT: PutWiki creates no Account, tells them why and shows the Welcome Page.
 - **5b.** A Posting Restriction from the person's deleted Account is still kept: PutWiki gives it to the new Account.
 - **6a.** USOS no longer reports the Student as currently studying at PUT: PutWiki signs them in as a Former Student.
-- **6b.** Refreshing Participation or Grade Distributions fails: PutWiki continues signing the Student in with the data it already holds.
+- **6b.** Refreshing Participation fails: PutWiki continues signing the Student in with the data it already holds.
 
 **Business rules:** [BR-01](./business-rules.md#br-01-visitor-access), [BR-02](./business-rules.md#br-02-account-creation), [BR-03](./business-rules.md#br-03-student-status-refresh), [BR-07](./business-rules.md#br-07-onboarding), [BR-53](./business-rules.md#br-53-participation-refresh), [BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account).
 
@@ -146,7 +146,7 @@ Conventions:
 2. PutWiki shows the Course's name, USOS course code, Study Programme, the Term it is taught in (winter, summer or both), ECTS points, Class Types with their hours, and whether the Course is Inactive.
 3. PutWiki shows the Course's Teaching Assignments, each with its Class Type, Lecturer and average Rating, and marks the Inactive ones.
 4. PutWiki shows the Course's average Rating.
-5. PutWiki shows the Grade Distribution and Pass Rate of each Class Type for the latest Academic Year.
+5. PutWiki shows the Grade Distributions of the latest Academic Year, one for each Exam Report, each with its Class Type, the type of the Exam Report, its Term and its Pass Rate.
 6. PutWiki shows a link to the Course's official page in USOS and the date of the last Data Import that checked the official data.
 7. PutWiki shows the Course's Opinions ([UC-06](#uc-06-browse-opinions)).
 
@@ -154,11 +154,10 @@ Conventions:
 
 - **3a.** The Student chooses a Lecturer: PutWiki shows their Lecturer Profile ([UC-08](#uc-08-view-lecturer-profile)).
 - **3b.** The Student rates a Teaching Assignment ([UC-11](#uc-11-rate-teaching-assignment)) or writes an Opinion about it ([UC-09](#uc-09-publish-opinion)).
-- **5a.** No Grade Distribution has been collected for a Class Type: PutWiki says that it is not available yet.
+- **5a.** USOS has published no Grade Distribution for a Class Type: PutWiki says that it is not available yet.
 - **5b.** The Student chooses an earlier Academic Year: PutWiki shows the Grade Distributions and Pass Rates of that year.
-- **5c.** A Grade Distribution covers fewer than 5 grades: PutWiki says that there are not enough grades.
 
-**Business rules:** [BR-29](./business-rules.md#br-29-rating-threshold), [BR-30](./business-rules.md#br-30-course-average), [BR-49](./business-rules.md#br-49-showing-grade-distributions), [BR-50](./business-rules.md#br-50-pass-rate), [BR-57](./business-rules.md#br-57-grade-distribution-threshold).
+**Business rules:** [BR-29](./business-rules.md#br-29-rating-threshold), [BR-30](./business-rules.md#br-30-course-average), [BR-49](./business-rules.md#br-49-showing-grade-distributions), [BR-50](./business-rules.md#br-50-pass-rate).
 
 ### UC-06 Browse Opinions
 
@@ -552,10 +551,10 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 ### UC-22 Import Data
 
-- **Goal:** PutWiki holds current official data about Courses, Teaching Assignments and Lecturers.
+- **Goal:** PutWiki holds current official data about Courses, Teaching Assignments, Lecturers and Grade Distributions.
 - **Actors:** Scheduler or Administrator (primary), USOS.
 - **Preconditions:** None.
-- **Outcome:** The Courses, Teaching Assignments and Lecturers of the Study Programmes in scope match official PUT sources, and each item the Data Import checked records the date of this Data Import, whether or not it changed.
+- **Outcome:** The Courses, Teaching Assignments, Lecturers and Grade Distributions of the Study Programmes in scope match official PUT sources, and each item the Data Import checked records the date of this Data Import, whether or not it changed.
 
 **Main scenario**
 
@@ -563,17 +562,18 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 2. PutWiki reads from official PUT sources the Courses of the Study Programmes in scope, except the excluded ones, with the Terms they are taught in, ECTS points, Class Types, hours and links to their official pages in USOS.
 3. PutWiki reads the Class Groups of the current and the previous Term with their Lecturers, leaving out exams and internships, and from them the Teaching Assignments.
 4. PutWiki creates new Courses, Teaching Assignments and Lecturers and updates existing ones.
-5. PutWiki marks Teaching Assignments without a Class Group in either of those Terms as Inactive, together with Courses and Lecturers all of whose Teaching Assignments are Inactive, and marks those taught again as active.
-6. PutWiki records a summary of the Data Import: what was created, updated and marked Inactive, and any errors.
+5. PutWiki reads the Exam Reports of the Courses in the same Terms and stores the Grade Distribution of each, replacing an earlier copy of the same Exam Report.
+6. PutWiki marks Teaching Assignments without a Class Group in either of those Terms as Inactive, together with Courses and Lecturers all of whose Teaching Assignments are Inactive, and marks those taught again as active.
+7. PutWiki records a summary of the Data Import: what was created, updated and marked Inactive, and any errors.
 
 **Extensions**
 
 - **1a.** An Administrator starts the Data Import on request.
-- **1b.** A Study Programme is imported for the first time: in step 3 PutWiki reads the Class Groups of every Term of the current and the previous Academic Year.
+- **1b.** A Study Programme is imported for the first time: in steps 3 and 5 PutWiki reads the Class Groups and Exam Reports of every Term of the current and the previous Academic Year.
 - **2a.** A source is unavailable: PutWiki stops the Data Import without changing anything and records the error. The next day's Data Import retries.
-- **6a.** An Administrator asks for the summaries of recent Data Imports: PutWiki lists them, newest first.
+- **7a.** An Administrator asks for the summaries of recent Data Imports: PutWiki lists them, newest first.
 
-**Business rules:** [BR-44](./business-rules.md#br-44-course-identity-on-import), [BR-45](./business-rules.md#br-45-inactive-instead-of-deleted), [BR-46](./business-rules.md#br-46-which-lecturers-are-imported), [BR-47](./business-rules.md#br-47-hidden-lecturer-data-stays-hidden), [BR-54](./business-rules.md#br-54-independent-roles), [BR-58](./business-rules.md#br-58-inactive-lecturer-data), [BR-59](./business-rules.md#br-59-exams-and-internships), [BR-62](./business-rules.md#br-62-lecturer-and-teaching-assignment-identity-on-import), [BR-63](./business-rules.md#br-63-excluded-courses).
+**Business rules:** [BR-44](./business-rules.md#br-44-course-identity-on-import), [BR-45](./business-rules.md#br-45-inactive-instead-of-deleted), [BR-46](./business-rules.md#br-46-which-lecturers-are-imported), [BR-47](./business-rules.md#br-47-hidden-lecturer-data-stays-hidden), [BR-49](./business-rules.md#br-49-showing-grade-distributions), [BR-54](./business-rules.md#br-54-independent-roles), [BR-58](./business-rules.md#br-58-inactive-lecturer-data), [BR-59](./business-rules.md#br-59-exams-and-internships), [BR-62](./business-rules.md#br-62-lecturer-and-teaching-assignment-identity-on-import), [BR-63](./business-rules.md#br-63-excluded-courses).
 
 > **Open question:** how the Data Import learns which Courses belong to a Study Programme in step 2. The USOS API offers no list of the Courses of a Study Programme, and BR-44 forbids deriving the Study Programme from the parts of a course code. A spike on the USOS API and other official PUT sources will answer it.
 
@@ -581,28 +581,22 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 Included in [UC-01](#uc-01-sign-in-with-usos).
 
-- **Goal:** PutWiki knows the Student's current Student Status and Participation without asking USOS again later, and gets the Grade Distributions of Courses without asking any Student for their own grades.
+- **Goal:** PutWiki knows the Student's current Student Status and Participation without asking USOS again later.
 - **Actors:** PutWiki (primary), USOS.
 - **Preconditions:** A Student is signing in.
-- **Outcome:** PutWiki holds the Student's current Student Status and Participation, and the Grade Distributions of the Exam Reports that the Student took part in, not linked to the Student.
+- **Outcome:** PutWiki holds the Student's current Student Status and Participation.
 
 **Main scenario**
 
 1. PutWiki sets the Student's Student Status from what USOS reported at sign-in.
 2. PutWiki asks USOS for the Class Groups the Student took part in.
 3. PutWiki records the Student's Participation in the Teaching Assignments of those Class Groups that are in PutWiki.
-4. PutWiki asks USOS for the Exam Reports of the classes the Student took part in.
-5. PutWiki keeps those that belong to Courses in PutWiki.
-6. For each of them PutWiki stores the Grade Distribution with its Course, Class Type and Academic Year, replacing an earlier copy of the same Exam Report.
 
 **Extensions**
 
-- **2a.** USOS does not answer: PutWiki keeps the Participation it already holds and continues with step 4.
-- **4a.** USOS does not answer: PutWiki stops without changing any Grade Distribution. A later sign-in of any participant collects them.
+- **2a.** USOS does not answer: PutWiki keeps the Participation it already holds.
 
-**Business rules:** [BR-03](./business-rules.md#br-03-student-status-refresh), [BR-48](./business-rules.md#br-48-grade-distributions-are-not-linked-to-students), [BR-49](./business-rules.md#br-49-showing-grade-distributions), [BR-53](./business-rules.md#br-53-participation-refresh).
-
-> **Open question:** how several Exam Reports of the same Class Type in one Academic Year combine into one Grade Distribution, and under which Class Type the Exam Reports of exams are shown, since exams are not a Class Type. A spike on the USOS `examrep` methods will answer it.
+**Business rules:** [BR-03](./business-rules.md#br-03-student-status-refresh), [BR-53](./business-rules.md#br-53-participation-refresh).
 
 ### UC-24 Hide Lecturer Data
 
