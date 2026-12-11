@@ -147,7 +147,7 @@ Conventions:
 3. PutWiki shows the Course's Teaching Assignments, each with its Class Type, Lecturer and average Rating, and marks the Inactive ones.
 4. PutWiki shows the Course's average Rating.
 5. PutWiki shows the Grade Distribution and Pass Rate of each Class Type for the latest Academic Year.
-6. PutWiki shows a link to the Course's official page in USOS and the date of the last update of the official data.
+6. PutWiki shows a link to the Course's official page in USOS and the date of the last Data Import that checked the official data.
 7. PutWiki shows the Course's Opinions ([UC-06](#uc-06-browse-opinions)).
 
 **Extensions**
@@ -220,7 +220,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 2. PutWiki shows the Lecturer's name, Academic Titles, photo and short description.
 3. PutWiki shows the Lecturer's email address, phone number, consultation hours and links to their official PUT pages.
 4. PutWiki shows the Lecturer's Teaching Assignments grouped by Course, each with its average Rating, and marks the Inactive ones.
-5. PutWiki shows the date of the last update of the official data.
+5. PutWiki shows the date of the last Data Import that checked the official data.
 6. PutWiki shows the Opinions about the Lecturer's Teaching Assignments ([UC-06](#uc-06-browse-opinions)).
 
 **Extensions**
@@ -555,11 +555,11 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **Goal:** PutWiki holds current official data about Courses, Teaching Assignments and Lecturers.
 - **Actors:** Scheduler or Administrator (primary), USOS.
 - **Preconditions:** None.
-- **Outcome:** The Courses, Teaching Assignments and Lecturers of the Study Programmes in scope match official PUT sources, and each changed item records the date of its update.
+- **Outcome:** The Courses, Teaching Assignments and Lecturers of the Study Programmes in scope match official PUT sources, and each item the Data Import checked records the date of this Data Import, whether or not it changed.
 
 **Main scenario**
 
-1. The Scheduler starts a Data Import at the start of a Term.
+1. The Scheduler starts a Data Import, once a day.
 2. PutWiki reads from official PUT sources the Courses of the Study Programmes in scope, with the Terms they are taught in, ECTS points, Class Types, hours and links to their official pages in USOS.
 3. PutWiki reads the Teaching Assignments of the current Academic Year and their Lecturers, leaving out exams and internships.
 4. PutWiki creates new Courses, Teaching Assignments and Lecturers and updates existing ones.
@@ -569,8 +569,9 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Extensions**
 
 - **1a.** An Administrator starts the Data Import on request.
-- **1b.** The Scheduler starts the daily refresh: PutWiki updates only the Lecturers' contact data and consultation hours (steps 3–4 and 6).
-- **2a.** A source is unavailable: PutWiki stops the Data Import without changing anything and records the error. The next scheduled run retries.
+- **1b.** A Study Programme is imported for the first time: in step 3 PutWiki reads the Teaching Assignments of the current and the previous Academic Year.
+- **2a.** A source is unavailable: PutWiki stops the Data Import without changing anything and records the error. The next day's Data Import retries.
+- **6a.** An Administrator asks for the summaries of recent Data Imports: PutWiki lists them, newest first.
 
 **Business rules:** [BR-44](./business-rules.md#br-44-course-identity-on-import), [BR-45](./business-rules.md#br-45-inactive-instead-of-deleted), [BR-46](./business-rules.md#br-46-which-lecturers-are-imported), [BR-47](./business-rules.md#br-47-hidden-lecturer-data-stays-hidden), [BR-54](./business-rules.md#br-54-independent-roles), [BR-58](./business-rules.md#br-58-inactive-lecturer-data), [BR-59](./business-rules.md#br-59-exams-and-internships).
 
