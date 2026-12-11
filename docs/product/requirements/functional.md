@@ -241,7 +241,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Main scenario**
 
 1. The Student chooses to write an Opinion about a Teaching Assignment.
-2. PutWiki checks that the Student may publish, has a Nickname and Participation in the Teaching Assignment, and has neither another Opinion about it nor a Removal for it.
+2. PutWiki checks that the Student is an Active Student without a Posting Restriction, has a Nickname and Participation in the Teaching Assignment, and has neither another Opinion about it nor a Removal for it.
 3. The Student writes the Opinion and submits it.
 4. PutWiki runs the Content Check.
 5. PutWiki publishes the Opinion with the Student's Nickname and the publication date.
@@ -288,7 +288,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Main scenario**
 
 1. The Student chooses a number of stars for a Teaching Assignment.
-2. PutWiki checks that the Student may publish and has Participation in the Teaching Assignment.
+2. PutWiki checks that the Student is an Active Student without a Posting Restriction and has Participation in the Teaching Assignment.
 3. PutWiki saves the Rating, replacing the Student's earlier Rating of the Teaching Assignment if there is one.
 
 **Extensions**
@@ -309,7 +309,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Main scenario**
 
 1. The Student Votes up or down on an Opinion.
-2. PutWiki checks that the Student may publish and is not the author of the Opinion.
+2. PutWiki checks that the Student is an Active Student without a Posting Restriction and is not the author of the Opinion.
 3. PutWiki saves the Vote, replacing the Student's earlier Vote on the Opinion if there is one.
 4. PutWiki shows the updated Vote balance.
 
@@ -360,7 +360,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Main scenario**
 
 1. The Student enters a Nickname.
-2. PutWiki checks the Nickname's format.
+2. PutWiki checks the Nickname's format and that it contains no forbidden words.
 3. PutWiki checks that no other Account has the Nickname.
 4. PutWiki checks that the Student may change their Nickname now.
 5. PutWiki saves the Nickname. All Opinions of the Student and their Public Profile show it from now on.
@@ -368,11 +368,11 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Extensions**
 
 - **1a.** The Student is a Former Student: PutWiki refuses.
-- **2a.** The format is wrong: PutWiki tells the Student what is wrong.
+- **2a.** The format is wrong or the Nickname contains a forbidden word: PutWiki tells the Student what is wrong.
 - **3a.** Another Account has the Nickname: PutWiki tells the Student it is taken.
 - **4a.** The Student changed their Nickname less than 30 days ago: PutWiki tells them from which day they can change it. Setting the first Nickname is always possible.
 
-**Business rules:** [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-08](./business-rules.md#br-08-nickname-format), [BR-09](./business-rules.md#br-09-nickname-uniqueness), [BR-10](./business-rules.md#br-10-nickname-change-frequency), [BR-11](./business-rules.md#br-11-nickname-cannot-be-removed), [BR-12](./business-rules.md#br-12-current-nickname-is-shown).
+**Business rules:** [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-08](./business-rules.md#br-08-nickname-format), [BR-09](./business-rules.md#br-09-nickname-uniqueness), [BR-10](./business-rules.md#br-10-nickname-change-frequency), [BR-11](./business-rules.md#br-11-nickname-cannot-be-removed), [BR-12](./business-rules.md#br-12-current-nickname-is-shown), [BR-24](./business-rules.md#br-24-no-forbidden-words).
 
 ### UC-15 View Public Profile
 
@@ -418,7 +418,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 - **Goal:** The Student alerts Administrators to an Opinion they believe is illegal or breaks the rules.
 - **Actors:** Student (primary).
-- **Preconditions:** The Student is signed in and reads another Student's Opinion.
+- **Preconditions:** The Student is signed in and reads another Student's Opinion. Their Student Status and any Posting Restriction do not matter: reporting is not publishing.
 - **Outcome:** The Report waits for an Administrator's decision. The Opinion stays published until then.
 
 **Main scenario**
@@ -431,7 +431,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 - **1a.** The Opinion is the Student's own, or the Student has already Reported it: PutWiki refuses and tells them why.
 
-**Business rules:** [BR-39](./business-rules.md#br-39-report-content).
+**Business rules:** [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-39](./business-rules.md#br-39-report-content).
 
 ### UC-18 Review Report
 

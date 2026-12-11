@@ -31,11 +31,11 @@ When a Student signs in, PutWiki MUST set their Student Status to Active Student
 
 ### BR-04 Publishing eligibility
 
-PutWiki MUST let a Student publish an Opinion, cast or change a Vote, or give or change a Rating only while they are an Active Student without a Posting Restriction.
+PutWiki MUST let a Student publish only while they are an Active Student without a Posting Restriction.
 
 ### BR-05 Former Student is read-only
 
-While a Student is a Former Student, PutWiki MUST NOT let them change anything in PutWiki, except deleting their own Opinions, withdrawing their own Votes and Ratings, and deleting their Account.
+While a Student is a Former Student, PutWiki MUST NOT let them change anything in PutWiki, except deleting their own Opinions, withdrawing their own Votes and Ratings, Reporting Opinions and deleting their Account.
 
 ### BR-06 Administrator role
 
@@ -49,7 +49,7 @@ When a Student signs in for the first time, PutWiki MUST show them Onboarding. T
 
 ### BR-08 Nickname format
 
-A Nickname MUST be 3 to 30 characters long after trimming surrounding spaces. It MUST start and end with a letter or a digit, MUST contain only letters, digits, spaces, hyphens and underscores, and MUST NOT contain two spaces in a row.
+A Nickname MUST be 3 to 30 characters long after trimming surrounding spaces. It MUST start and end with a letter or a digit, MUST contain only letters, digits, spaces, hyphens and underscores, and MUST NOT contain two spaces in a row. It MUST NOT contain words from the list of forbidden words used by the Content Check ([BR-24](#br-24-no-forbidden-words)).
 
 ### BR-09 Nickname uniqueness
 
