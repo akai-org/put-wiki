@@ -37,6 +37,7 @@ Conventions:
 | [UC-19 Remove Opinion](#uc-19-remove-opinion) | BC5 | Administrator |
 | [UC-20 Impose Posting Restriction](#uc-20-impose-posting-restriction) | BC5 | Administrator |
 | [UC-21 Lift Posting Restriction](#uc-21-lift-posting-restriction) | BC5 | Administrator |
+| [UC-25 Restore Opinion](#uc-25-restore-opinion) | BC5 | Administrator |
 | [UC-22 Import Data](#uc-22-import-data) | BC6 | Scheduler, Administrator |
 | [UC-23 Refresh Student Data](#uc-23-refresh-student-data) | BC6 | PutWiki (included in UC-01) |
 | [UC-24 Hide Lecturer Data](#uc-24-hide-lecturer-data) | BC6 | Administrator |
@@ -244,7 +245,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Main scenario**
 
 1. The Student chooses to write an Opinion about a Teaching Assignment.
-2. PutWiki checks that the Student is an Active Student without a Posting Restriction, has a Nickname and Participation in the Teaching Assignment, and has neither another Opinion about it nor a Removal for it.
+2. PutWiki checks that the Student is an Active Student without a Posting Restriction, has a Nickname and Participation in the Teaching Assignment, and has neither another Opinion about it nor a removed Opinion about it that PutWiki still keeps.
 3. The Student writes the Opinion and submits it.
 4. PutWiki runs the Content Check.
 5. PutWiki publishes the Opinion with the Student's Nickname and the publication date.
@@ -254,7 +255,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **2a.** The Student is a Former Student or has a Posting Restriction: PutWiki refuses and tells them why.
 - **2b.** The Student has no Nickname: PutWiki asks them to set one ([UC-14](#uc-14-set-nickname)) and then continues.
 - **2c.** The Student already has an Opinion about this Teaching Assignment: PutWiki tells them so. They can delete it ([UC-10](#uc-10-delete-own-opinion)) and write a new one.
-- **2d.** An Opinion of the Student about this Teaching Assignment was removed: PutWiki refuses and tells them why.
+- **2d.** PutWiki still keeps a removed Opinion of the Student about this Teaching Assignment: PutWiki refuses and tells them why and until when.
 - **2e.** The Student has no Participation in the Teaching Assignment: PutWiki refuses and tells them that, if they took part, signing in again through USOS refreshes their Participation.
 - **4a.** The Opinion fails the Content Check: PutWiki rejects it and tells the Student which rule it broke. The Student can correct it and submit it again (step 3).
 
@@ -340,7 +341,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 1. The Student opens their Account.
 2. PutWiki shows their Nickname, or that none is set, the date the Account was created and their Student Status.
 3. PutWiki shows their Posting Restriction with its reason and end date, if they have one.
-4. PutWiki shows their Opinions, including removed ones with the reason category of the Removal.
+4. PutWiki shows their Opinions, including removed ones with the reason category of the Removal and the contact email address for asking for a review, and marks restored ones.
 5. PutWiki shows their Ratings.
 6. PutWiki shows the outcome of the Reports they sent.
 
@@ -351,7 +352,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **5a.** The Student withdraws a Rating ([UC-11](#uc-11-rate-teaching-assignment)).
 - **6a.** The Student deletes their Account ([UC-16](#uc-16-delete-account)).
 
-**Business rules:** [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-40](./business-rules.md#br-40-resolving-reports), [BR-41](./business-rules.md#br-41-reason-for-removal), [BR-42](./business-rules.md#br-42-posting-restriction).
+**Business rules:** [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-40](./business-rules.md#br-40-resolving-reports), [BR-41](./business-rules.md#br-41-reason-for-removal), [BR-42](./business-rules.md#br-42-posting-restriction), [BR-61](./business-rules.md#br-61-restoring-a-removed-opinion).
 
 ### UC-14 Set Nickname
 
@@ -464,20 +465,21 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 - **Goal:** An Administrator takes down an Opinion that breaks the rules.
 - **Actors:** Administrator (primary).
-- **Preconditions:** The Administrator is signed in and reads a published Opinion, either from a Report or on a profile.
-- **Outcome:** The Opinion is visible only to its author and Administrators, its author knows why, and they cannot Publish another Opinion about the same Teaching Assignment.
+- **Preconditions:** The Administrator is signed in and reads an Opinion, either from a Report or published on a profile.
+- **Outcome:** The Opinion is visible only to its author and Administrators, its author knows why and how to ask for a review, and they cannot Publish another Opinion about the same Teaching Assignment while the removed Opinion is kept.
 
 **Main scenario**
 
 1. The Administrator chooses to remove an Opinion.
 2. The Administrator chooses the reason category.
 3. PutWiki hides the Opinion from everyone except its author and Administrators.
-4. PutWiki shows the author on their Account that the Opinion was removed and why.
+4. PutWiki shows the author on their Account that the Opinion was removed, why, and the contact email address for asking for a review.
 5. PutWiki resolves all unresolved Reports about the Opinion as upheld and records the decision.
 
 **Extensions**
 
 - **1a.** The Opinion is the Administrator's own: PutWiki refuses. Another Administrator must decide.
+- **1b.** The author had deleted the Opinion before the Removal: PutWiki erases it once the Reports are resolved instead of keeping it ([BR-37](./business-rules.md#br-37-keeping-reported-content)).
 
 **Business rules:** [BR-17](./business-rules.md#br-17-removal-closes-the-teaching-assignment), [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-40](./business-rules.md#br-40-resolving-reports), [BR-41](./business-rules.md#br-41-reason-for-removal), [BR-43](./business-rules.md#br-43-acting-through-content-only), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation).
 
@@ -522,6 +524,27 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **3a.** The Posting Restriction is the Administrator's own: PutWiki refuses. Another Administrator must lift it.
 
 **Business rules:** [BR-42](./business-rules.md#br-42-posting-restriction), [BR-43](./business-rules.md#br-43-acting-through-content-only), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation).
+
+### UC-25 Restore Opinion
+
+- **Goal:** An Administrator undoes a Removal that turned out to be wrong.
+- **Actors:** Administrator (primary).
+- **Preconditions:** The Administrator is signed in, and PutWiki still keeps a removed Opinion, usually one whose author asked by email for the Removal to be reviewed.
+- **Outcome:** The Opinion is published again with its Votes, and its author sees that it was restored.
+
+**Main scenario**
+
+1. The Administrator asks for the removed Opinions that PutWiki still keeps.
+2. PutWiki lists them, latest Removal first, each with its text, its Teaching Assignment, the reason category and the date of the Removal.
+3. The Administrator chooses one and restores it.
+4. PutWiki publishes the Opinion again with its Votes, ends the Removal and records the decision.
+5. PutWiki shows the author on their Account that the Opinion was restored.
+
+**Extensions**
+
+- **3a.** The Opinion is the Administrator's own: PutWiki refuses. Another Administrator must decide.
+
+**Business rules:** [BR-17](./business-rules.md#br-17-removal-closes-the-teaching-assignment), [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-43](./business-rules.md#br-43-acting-through-content-only), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation), [BR-61](./business-rules.md#br-61-restoring-a-removed-opinion).
 
 ---
 
