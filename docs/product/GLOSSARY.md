@@ -25,7 +25,7 @@ The yearly teaching cycle in which **Class Groups** run, e.g. 2025/2026.
 _Avoid_: School year, cycle
 
 **Term** _(semestr akademicki)_:
-The winter or summer half of an **Academic Year**, e.g. winter 2025/2026.
+The winter or summer half of an **Academic Year**, e.g. winter 2025/2026. USOS identifies it by the year in which the **Academic Year** starts and a letter: `2025Z` is winter 2025/2026 and `2025L` is summer 2025/2026, not summer 2025.
 _Avoid_: Semester (for this meaning), session
 
 **Semester** _(semestr)_:
@@ -43,7 +43,7 @@ A kind of classes in which a **Course** is taught: lecture, laboratory, tutorial
 _Avoid_: Course type, subject type, course form
 
 **Class Group** _(grupa zajęciowa)_:
-A group of students taking one **Class Type** of a **Course** in one **Academic Year**, taught by one **Lecturer**.
+A group of students taking one **Class Type** of a **Course** in one **Term**, taught by one or more **Lecturers**.
 _Avoid_: Group, section
 
 **Lecturer** _(prowadzący)_:
@@ -120,6 +120,10 @@ _Avoid_: Guest, anonymous user
 A person's identity in PutWiki, created on their first sign-in through USOS, which is allowed only to an **Active Student**. It never holds data that identifies the person.
 _Avoid_: User, student account, private profile
 
+**Pseudonymous Identity** _(tożsamość pseudonimowa)_:
+The identity PutWiki derives from a person's USOS identifier without storing the identifier itself. It is the same for every **Account** the person ever has, so a **Posting Restriction** stays with it after the **Account** is deleted.
+_Avoid_: USOS ID, hashed ID, user ID
+
 **Student** _(student)_:
 A person whose **Account** has the student role: either an **Active Student** or a **Former Student**.
 _Avoid_: User, member
@@ -165,6 +169,10 @@ _Avoid_: Review, comment, rating
 **Vote** _(głos)_:
 A **Student**'s up or down judgement of another **Student**'s **Opinion**; one per **Student** per **Opinion**.
 _Avoid_: Like, reaction, upvote (as a noun for both directions)
+
+**Vote Balance** _(bilans głosów)_:
+The number of up **Votes** on an **Opinion** minus the number of its down **Votes**.
+_Avoid_: Score, karma, likes
 
 **Rating** _(ocena)_:
 A **Student**'s score from 1 to 5 stars for one **Teaching Assignment** they took part in; one per **Student** per **Teaching Assignment**, independent of any **Opinion**.

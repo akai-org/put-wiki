@@ -172,7 +172,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 1. PutWiki shows the Opinions about the Teaching Assignments on the profile, newest first.
 2. The Student narrows the Opinions to one Class Type or one Lecturer.
-3. The Student sorts the Opinions by publication date or by Vote balance.
+3. The Student sorts the Opinions by publication date or by Vote Balance.
 4. The Student reads an Opinion and the Vote they cast on it, if any.
 
 **Extensions**
@@ -307,14 +307,14 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **Goal:** The Student shows whether they found another Student's Opinion useful.
 - **Actors:** Active Student (primary).
 - **Preconditions:** The Student is signed in and reads an Opinion.
-- **Outcome:** The Student's Vote is counted in the Opinion's Vote balance.
+- **Outcome:** The Student's Vote is counted in the Opinion's Vote Balance.
 
 **Main scenario**
 
 1. The Student Votes up or down on an Opinion.
 2. PutWiki checks that the Student is an Active Student without a Posting Restriction and is not the author of the Opinion.
 3. PutWiki saves the Vote, replacing the Student's earlier Vote on the Opinion if there is one.
-4. PutWiki shows the updated Vote balance.
+4. PutWiki shows the updated Vote Balance.
 
 **Extensions**
 
@@ -387,7 +387,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Main scenario**
 
 1. The Student chooses the author of an Opinion.
-2. PutWiki shows the author's Public Profile: their Nickname, the month and year their Account was created, the number of their published Opinions and the sum of their Vote balances.
+2. PutWiki shows the author's Public Profile: their Nickname, the month and year their Account was created, the number of their published Opinions and the sum of their Vote Balances.
 
 **Business rules:** [BR-35](./business-rules.md#br-35-what-a-public-profile-shows).
 
@@ -411,7 +411,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **2a.** The Student has a Posting Restriction: PutWiki also explains that the Posting Restriction stays until its end date and applies to a new Account they create.
 - **3a.** The Student does not confirm: nothing changes.
 - **4a.** A Report about one of the Student's Opinions is unresolved: PutWiki keeps that Opinion hidden from everyone except Administrators until the Report is resolved.
-- **4b.** The Student has a Posting Restriction: PutWiki keeps it, linked only to the Student's pseudonymous identity.
+- **4b.** The Student has a Posting Restriction: PutWiki keeps it, linked only to the Student's Pseudonymous Identity.
 - **4c.** A Report the Student sent is unresolved: PutWiki keeps it, no longer linked to any Account, until it is resolved.
 
 **Business rules:** [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-36](./business-rules.md#br-36-account-deletion), [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account), [BR-60](./business-rules.md#br-60-keeping-reports).
