@@ -46,7 +46,7 @@ These principles settle scope questions that the requirements do not answer dire
 
 PutWiki is meant for all PUT students. It starts small and grows one Study Programme at a time.
 
-The MVP covers the **Informatyka** Field of Study at the Faculty of Computing and Telecommunications, **first-cycle**, in both **full-time and part-time** Study Modes. Further Fields of Study, other faculties and second-cycle studies, which add specialisations, follow after the MVP. The model is therefore generic: a new Study Programme is added with data, not with code changes.
+The MVP covers the **Informatyka** Field of Study at the Faculty of Computing and Telecommunications, **first-cycle**, in both **full-time and part-time** Study Modes, i.e. the Study Programmes `S1Inf1` and `N1Inf1`. Further Fields of Study, other faculties and second-cycle studies, which add specialisations, follow after the MVP. The model is therefore generic: a new Study Programme is added by listing its USOS programme code in the configuration, not with code changes.
 
 In the MVP Administrators work only through the API, without a user interface. An Administrator panel follows after the MVP.
 

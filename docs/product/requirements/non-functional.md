@@ -236,7 +236,7 @@ All changes MUST follow the [code style](../../workflow/code-style.md) and [git 
 
 ### NFR-29 New Study Programmes without code changes
 
-Adding a Study Programme, including one of another Field of Study or faculty, MUST NOT require changes to the code, only to configuration and imported data.
+Adding a Study Programme, including one of another Field of Study or faculty, MUST NOT require changes to the code, only adding its USOS programme code to the configuration. PutWiki MUST take a Study Programme's Field of Study, Study Level and Study Mode from USOS, not from its programme code.
 
 - **Verification:** adding a second Study Programme in a test environment.
 - **Priority:** Must.

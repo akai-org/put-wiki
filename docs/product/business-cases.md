@@ -64,8 +64,8 @@ Conventions:
 **Primary actor:** Student (Active or Former).
 **Trigger:** The Student wants to know more about a Course or a Lecturer.
 
-1. The Student finds the Course in the Course Catalogue by its name, optionally narrowing the results by Field of Study, Study Level, Study Mode and Semester. **[UC-04 Find Course](./requirements/functional.md#uc-04-find-course)**
-2. The Student opens the Course Profile. It shows the Course's official information, its Teaching Assignments, their Ratings, the Course's Grade Distribution and Pass Rate, and a link to the official course card. **[UC-05 View Course Profile](./requirements/functional.md#uc-05-view-course-profile)**
+1. The Student finds the Course in the Course Catalogue by its name, optionally narrowing the results by Field of Study, Study Level, Study Mode and Term. **[UC-04 Find Course](./requirements/functional.md#uc-04-find-course)**
+2. The Student opens the Course Profile. It shows the Course's official information, its Teaching Assignments, their Ratings, the Course's Grade Distribution and Pass Rate, and a link to its official page in USOS. **[UC-05 View Course Profile](./requirements/functional.md#uc-05-view-course-profile)**
 3. The Student reads the Opinions, filtering them by Class Type or Lecturer and sorting them by date or by Votes. **[UC-06 Browse Opinions](./requirements/functional.md#uc-06-browse-opinions)**
 4. The Student follows a Lecturer to their Lecturer Profile, or finds a Lecturer directly in the Lecturer Catalogue. **[UC-07 Find Lecturer](./requirements/functional.md#uc-07-find-lecturer), [UC-08 View Lecturer Profile](./requirements/functional.md#uc-08-view-lecturer-profile)**
 5. For anything binding, the Student follows the links to official PUT pages.
@@ -137,7 +137,7 @@ Conventions:
 **Trigger:** A new Term starts, a scheduled refresh is due, a Student signs in, or a Lecturer asks for a correction.
 
 1. _(system)_ At the start of each Term PutWiki runs a Data Import of Courses, Teaching Assignments and Lecturers. An Administrator can also run it on request. **[UC-22 Import Data](./requirements/functional.md#uc-22-import-data)**
-2. _(system)_ Courses and Teaching Assignments that are not taught in the current Academic Year become Inactive. They are never deleted, and their Opinions stay visible.
+2. _(system)_ Courses and Teaching Assignments that are not taught in the current Academic Year become Inactive, and so do Lecturers who no longer teach any of them. They are never deleted, and their Opinions stay visible.
 3. _(system)_ PutWiki refreshes Lecturers' contact data and consultation hours at least daily. This is part of [UC-22](./requirements/functional.md#uc-22-import-data).
 4. _(system)_ Each time a Student signs in, PutWiki collects the Grade Distributions of the Courses they took part in. **[UC-23 Refresh Student Data](./requirements/functional.md#uc-23-refresh-student-data)**
 5. When a Lecturer asks by email to hide or correct their data, an Administrator hides it and explains that corrections must be made in the official PUT sources, from which the next Data Import takes them. **[UC-24 Hide Lecturer Data](./requirements/functional.md#uc-24-hide-lecturer-data)**
