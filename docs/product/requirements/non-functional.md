@@ -102,9 +102,9 @@ PutWiki MUST offer a light and a dark colour scheme, following the device settin
 
 ### NFR-11 Confirming destructive actions
 
-PutWiki MUST ask for confirmation before every action that the user cannot undo, such as deleting an Opinion or an Account, a Removal or a Posting Restriction, and MUST let the user cancel it. Withdrawing a Vote or a Rating needs no confirmation, because the Student can cast it again.
+PutWiki MUST ask a Student for confirmation before every action they cannot undo, such as deleting an Opinion or their Account, and MUST let them cancel it. Withdrawing a Vote or a Rating needs no confirmation, because the Student can cast it again. Administrator actions need no confirmation in the MVP, because Administrators work only through the API and know the consequences.
 
-- **Verification:** review of [UC-10](./functional.md#uc-10-delete-own-opinion), [UC-16](./functional.md#uc-16-delete-account), [UC-19](./functional.md#uc-19-remove-opinion) and [UC-20](./functional.md#uc-20-impose-posting-restriction) in the running application.
+- **Verification:** review of [UC-10](./functional.md#uc-10-delete-own-opinion) and [UC-16](./functional.md#uc-16-delete-account) in the running application.
 - **Priority:** Must.
 
 ### NFR-12 Ease of first use
