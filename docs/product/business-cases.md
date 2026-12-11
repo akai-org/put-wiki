@@ -52,7 +52,7 @@ Conventions:
 **Variations:**
 
 - A person whom USOS does not report as an Active Student and who has no Account gets no Account and is told why.
-- A Former Student who already has an Account signs in and can read, delete their own content and Report Opinions, but cannot publish.
+- A Former Student who already has an Account signs in and can read, delete their own content and Report Opinions, but cannot Publish.
 - If USOS is unavailable, nobody can sign in. The Welcome Page says so.
 - A session ends at the latest 30 days after sign-in. The Student signs in through USOS again, which refreshes their data.
 
@@ -90,8 +90,8 @@ Conventions:
 
 **Variations:**
 
-- A Student without a Nickname must set one before publishing an Opinion. **[UC-14 Set Nickname](./requirements/functional.md#uc-14-set-nickname)**
-- A Former Student or a Student with a Posting Restriction cannot publish and is told why.
+- A Student without a Nickname must set one before Publishing an Opinion. **[UC-14 Set Nickname](./requirements/functional.md#uc-14-set-nickname)**
+- A Former Student or a Student with a Posting Restriction cannot Publish and is told why.
 - A Student without Participation in the Teaching Assignment cannot write an Opinion or give a Rating about it and is told why. If they took part but PutWiki does not know it yet, signing in through USOS again refreshes their Participation.
 - An Opinion that fails the Content Check is not published. The Student sees the reason and can correct the Opinion.
 
@@ -103,7 +103,7 @@ Conventions:
 **Primary actor:** Student (Active or Former).
 **Trigger:** The Student wants to review or change something about their Account.
 
-1. The Student opens their Account. It shows their Opinions, any Removal of them with its reason, any Posting Restriction with its reason, and the outcome of Reports they sent. **[UC-13 View own Account](./requirements/functional.md#uc-13-view-own-account)**
+1. The Student opens their Account. It shows their Opinions, any Removal of them with its reason, any Posting Restriction with its reason and end date, and the outcome of Reports they sent. **[UC-13 View own Account](./requirements/functional.md#uc-13-view-own-account)**
 2. The Student changes their Nickname, at most once every 30 days. **[UC-14 Set Nickname](./requirements/functional.md#uc-14-set-nickname)**
 3. The Student looks at another Student's Public Profile, reached from one of their Opinions. **[UC-15 View Public Profile](./requirements/functional.md#uc-15-view-public-profile)**
 4. The Student deletes their Account, which also erases their Opinions, Votes and Ratings. **[UC-16 Delete Account](./requirements/functional.md#uc-16-delete-account)**
@@ -122,7 +122,7 @@ Conventions:
 2. A Student who believes a published Opinion is illegal or breaks the rules Reports it. **[UC-17 Report Opinion](./requirements/functional.md#uc-17-report-opinion)**
 3. An Administrator reviews the Report and either dismisses it or takes the Opinion down. The Student who sent the Report sees the outcome. **[UC-18 Review Report](./requirements/functional.md#uc-18-review-report), [UC-19 Remove Opinion](./requirements/functional.md#uc-19-remove-opinion)**
 4. The author of a removed Opinion sees on their Account that it was removed and why.
-5. When a Student keeps breaking the rules, an Administrator imposes a Posting Restriction on them and lifts it later. **[UC-20 Impose Posting Restriction](./requirements/functional.md#uc-20-impose-posting-restriction), [UC-21 Lift Posting Restriction](./requirements/functional.md#uc-21-lift-posting-restriction)**
+5. When a Student keeps breaking the rules, an Administrator imposes a Posting Restriction on them for up to 6 months and can lift it earlier. Deleting the Account does not end the Posting Restriction. **[UC-20 Impose Posting Restriction](./requirements/functional.md#uc-20-impose-posting-restriction), [UC-21 Lift Posting Restriction](./requirements/functional.md#uc-21-lift-posting-restriction)**
 
 **Outcome:** Content that breaks the rules is taken down, and the people involved know what happened and why.
 

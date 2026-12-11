@@ -109,7 +109,7 @@ PutWiki MUST ask a Student for confirmation before every action they cannot undo
 
 ### NFR-12 Ease of first use
 
-At least 4 of 5 Students who have never used PutWiki MUST publish their first Opinion within 3 minutes of signing in, without instructions.
+At least 4 of 5 Students who have never used PutWiki MUST Publish their first Opinion within 3 minutes of signing in, without instructions.
 
 - **Verification:** a usability test with 5 Informatyka students before the public launch.
 - **Priority:** Should.
@@ -146,7 +146,7 @@ A deployment MUST make PutWiki unavailable for at most 5 minutes and show the ma
 
 ### NFR-17 USOS unavailable
 
-While USOS is unavailable, signing in MUST be impossible and the Welcome Page MUST say so. Signed-in Students MUST still be able to read all data PutWiki stores and to publish Opinions, Ratings and Votes, because Participation is checked against the data collected at sign-in ([BR-14](./business-rules.md#br-14-participation-check)).
+While USOS is unavailable, signing in MUST be impossible and the Welcome Page MUST say so. Signed-in Students MUST still be able to read all data PutWiki stores and to Publish Opinions, Ratings and Votes, because Participation is checked against the data collected at sign-in ([BR-14](./business-rules.md#br-14-participation-check)).
 
 - **Verification:** an automated test with USOS replaced by a failing stub.
 - **Priority:** Must.
@@ -197,7 +197,7 @@ PutWiki MUST be reachable only over HTTPS. Session tokens MUST be kept only in H
 
 ### NFR-24 Request limits
 
-PutWiki MUST limit how often one Account can publish and how often one IP address can start signing in, so that a single client cannot flood it. The publishing limits are in [BR-26](./business-rules.md#br-26-daily-limit).
+PutWiki MUST limit how often one Account can Publish and how often one IP address can start signing in, so that a single client cannot flood it. The limits on Publishing Opinions are in [BR-26](./business-rules.md#br-26-daily-limit).
 
 - **Verification:** automated tests that exceed each limit.
 - **Priority:** Must.
@@ -252,7 +252,7 @@ Adding a Sign-in Method other than USOS MUST NOT require changing existing Accou
 
 ### NFR-31 Privacy information
 
-Before a Visitor signs in for the first time, the Welcome Page MUST tell them: who the data controller is and how to contact them, which data PutWiki processes and why, that Students are pseudonymous rather than anonymous, how long data is kept, and their rights under the GDPR.
+Before a Visitor signs in for the first time, the Welcome Page MUST tell them: who the data controller is and how to contact them, which data PutWiki processes and why, that Students are pseudonymous rather than anonymous, how long data is kept, including that a Posting Restriction outlives a deleted Account for up to 6 months, and their rights under the GDPR.
 
 - **Verification:** review of the Welcome Page against GDPR articles 13 and 14.
 - **Priority:** Must.
@@ -260,7 +260,7 @@ Before a Visitor signs in for the first time, the Welcome Page MUST tell them: w
 
 ### NFR-32 Erasure
 
-When a Student deletes their Account, PutWiki MUST erase their data from the database immediately ([BR-36](./business-rules.md#br-36-account-deletion), with the exceptions in [BR-37](./business-rules.md#br-37-keeping-reported-content)), and the backups that still contain it MUST expire within 14 days.
+When a Student deletes their Account, PutWiki MUST erase their data from the database immediately ([BR-36](./business-rules.md#br-36-account-deletion), with the exceptions in [BR-37](./business-rules.md#br-37-keeping-reported-content) and [BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account)), and the backups that still contain it MUST expire within 14 days.
 
 - **Verification:** an automated test of [UC-16](./functional.md#uc-16-delete-account), and the backup retention set in NFR-19.
 - **Priority:** Must.
