@@ -181,7 +181,7 @@ A Public Profile MUST show only the Nickname, the month and year the Account was
 
 ### BR-36 Account deletion
 
-When a Student deletes their Account, PutWiki MUST immediately erase the Account with all its Opinions, Votes and Ratings, except for Opinions kept under BR-37 and a Posting Restriction kept under BR-56.
+When a Student deletes their Account, PutWiki MUST immediately erase the Account with all its Opinions, Votes, Ratings and Reports, except for Opinions kept under BR-37, Reports kept under BR-60 and a Posting Restriction kept under BR-56.
 
 ### BR-37 Keeping reported content
 
@@ -194,6 +194,10 @@ PutWiki MUST keep a removed Opinion visible only to its author and to Administra
 ### BR-56 Posting Restriction outlives the Account
 
 When a Student with a Posting Restriction deletes their Account, PutWiki MUST keep the Posting Restriction, linked only to the pseudonymous identity derived from their USOS identifier, until it ends or an Administrator lifts it. If the same person creates a new Account meanwhile, PutWiki MUST give the Posting Restriction to the new Account.
+
+### BR-60 Keeping Reports
+
+When PutWiki erases an Opinion, it MUST erase all Reports about it. When a Student deletes their Account, PutWiki MUST keep their unresolved Reports, no longer linked to any Account, until they are resolved, and MUST then erase them.
 
 ## Moderation
 

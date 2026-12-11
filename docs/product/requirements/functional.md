@@ -396,7 +396,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **Goal:** The Student leaves PutWiki and takes their content with them.
 - **Actors:** Student (primary).
 - **Preconditions:** The Student is signed in.
-- **Outcome:** The Account, its Opinions, Votes and Ratings no longer exist, apart from reported Opinions kept until their Reports are resolved and a Posting Restriction kept for a new Account.
+- **Outcome:** The Account, its Opinions, Votes, Ratings and Reports no longer exist, apart from reported Opinions and unresolved Reports kept until they are resolved, and a Posting Restriction kept for a new Account.
 
 **Main scenario**
 
@@ -412,8 +412,9 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **3a.** The Student does not confirm: nothing changes.
 - **4a.** A Report about one of the Student's Opinions is unresolved: PutWiki keeps that Opinion hidden from everyone except Administrators until the Report is resolved.
 - **4b.** The Student has a Posting Restriction: PutWiki keeps it, linked only to the Student's pseudonymous identity.
+- **4c.** A Report the Student sent is unresolved: PutWiki keeps it, no longer linked to any Account, until it is resolved.
 
-**Business rules:** [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-36](./business-rules.md#br-36-account-deletion), [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account).
+**Business rules:** [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-36](./business-rules.md#br-36-account-deletion), [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account), [BR-60](./business-rules.md#br-60-keeping-reports).
 
 ---
 
@@ -596,48 +597,6 @@ Included in [UC-01](#uc-01-sign-in-with-usos).
 - **2a.** The Lecturer asks to show the data again: the Administrator shows it, and PutWiki records the decision.
 
 **Business rules:** [BR-47](./business-rules.md#br-47-hidden-lecturer-data-stays-hidden), [BR-54](./business-rules.md#br-54-independent-roles).
-
----
-
-## Completeness check (CRUD-L)
-
-The matrix shows which use cases create (C), read (R), update (U), delete (D) and list (L) each business object. It is used to spot missing use cases.
-
-| Use case | Account | Participation | Opinion | Rating | Vote | Report | Posting Restriction | Course | Teaching Assignment | Lecturer | Grade Distribution |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| UC-01 Sign in with USOS | C R | | | | | | U | | | | |
-| UC-02 Complete Onboarding | U | | | | | | | | | | |
-| UC-04 Find Course | | | | R | | | | L | | | |
-| UC-05 View Course Profile | | | | R | | | | R | L | R | R |
-| UC-06 Browse Opinions | | | L | | R | | | | R | R | |
-| UC-07 Find Lecturer | | | | | | | | | | L | |
-| UC-08 View Lecturer Profile | | | | R | | | | R | L | R | |
-| UC-09 Publish Opinion | R | R | C | | | | R | | R | | |
-| UC-10 Delete own Opinion | | | D | | D | R | | | | | |
-| UC-11 Rate Teaching Assignment | R | R | | C U D | | | R | | R | | |
-| UC-12 Vote on Opinion | R | | R | | C U D | | R | | | | |
-| UC-13 View own Account | R | | L | L | | L | R | | | | |
-| UC-14 Set Nickname | U | | | | | | | | | | |
-| UC-15 View Public Profile | R | | R | | R | | | | | | |
-| UC-16 Delete Account | D | D | D | D | D | R | U | | | | |
-| UC-17 Report Opinion | | | R | | | C | | | | | |
-| UC-18 Review Report | | | R | | | L U | | | | | |
-| UC-19 Remove Opinion | | | U | | | U | | | | | |
-| UC-20 Impose Posting Restriction | R | | R | | | | C | | | | |
-| UC-21 Lift Posting Restriction | | | | | | | L D | | | | |
-| UC-22 Import Data | | | | | | | | C U | C U | C U | |
-| UC-23 Refresh Student Data | U | C | | | | | | R | R | | C U |
-| UC-24 Hide Lecturer Data | | | | | | | | | | U | |
-
-Gaps that are intended:
-
-- **Account:** no use case lists Accounts, because Administrators reach Students only through their Opinions. The administrator role is granted outside PutWiki.
-- **Participation:** never listed, updated or deleted on its own. A Student keeps the right to write about classes they took part in, so their Participation lives as long as their Account.
-- **Opinion:** an Opinion is never updated by its author, because there is no editing. Removed and deleted Opinions are erased automatically after their retention period.
-- **Report:** Reports are deleted automatically together with the erased Opinion.
-- **Posting Restriction:** it also ends automatically on its end date.
-- **Course, Teaching Assignment, Lecturer:** never deleted. They become Inactive instead.
-- **Grade Distribution:** never deleted. It is replaced by a newer copy of the same Exam Report.
 
 ---
 
