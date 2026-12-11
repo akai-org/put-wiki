@@ -120,8 +120,8 @@ Conventions:
 **Main scenario**
 
 1. The Student enters a Course name, or part of it, in the search on the Home Page or in the Course Catalogue.
-2. PutWiki shows in the Course Catalogue the matching Courses with their Study Programme, Semester, average Rating and number of Opinions.
-3. The Student narrows the results by Field of Study, Study Level, Study Mode or Semester.
+2. PutWiki shows in the Course Catalogue the matching Courses with their Study Programme, the Term they are taught in (winter, summer or both), average Rating and number of Opinions.
+3. The Student narrows the results by Field of Study, Study Level, Study Mode or Term.
 4. The Student sorts the results by name, average Rating or number of Opinions.
 5. The Student chooses a Course and PutWiki shows its Course Profile ([UC-05](#uc-05-view-course-profile)).
 
@@ -130,7 +130,7 @@ Conventions:
 - **1a.** The Student enters no name: PutWiki shows all Courses.
 - **2a.** No Course matches: PutWiki says so and keeps the search for the Student to change.
 
-**Business rules:** [BR-29](./business-rules.md#br-29-rating-threshold), [BR-30](./business-rules.md#br-30-course-average), [BR-51](./business-rules.md#br-51-matching-names), [BR-52](./business-rules.md#br-52-inactive-courses-in-the-catalogue).
+**Business rules:** [BR-29](./business-rules.md#br-29-rating-threshold), [BR-30](./business-rules.md#br-30-course-average), [BR-51](./business-rules.md#br-51-matching-names), [BR-52](./business-rules.md#br-52-inactive-items-in-the-catalogues).
 
 ### UC-05 View Course Profile
 
@@ -142,11 +142,11 @@ Conventions:
 **Main scenario**
 
 1. The Student opens a Course Profile.
-2. PutWiki shows the Course's name, programme code and course code, Study Programme, Semester, ECTS points, Class Types with their hours, and whether the Course is Inactive.
+2. PutWiki shows the Course's name, USOS course code, Study Programme, the Term it is taught in (winter, summer or both), ECTS points, Class Types with their hours, and whether the Course is Inactive.
 3. PutWiki shows the Course's Teaching Assignments, each with its Class Type, Lecturer and average Rating, and marks the Inactive ones.
 4. PutWiki shows the Course's average Rating.
 5. PutWiki shows the Grade Distribution and Pass Rate of each Class Type for the latest Academic Year.
-6. PutWiki shows a link to the official course card and the date of the last update of the official data.
+6. PutWiki shows a link to the Course's official page in USOS and the date of the last update of the official data.
 7. PutWiki shows the Course's Opinions ([UC-06](#uc-06-browse-opinions)).
 
 **Extensions**
@@ -155,8 +155,9 @@ Conventions:
 - **3b.** The Student rates a Teaching Assignment ([UC-11](#uc-11-rate-teaching-assignment)) or writes an Opinion about it ([UC-09](#uc-09-publish-opinion)).
 - **5a.** No Grade Distribution has been collected for a Class Type: PutWiki says that it is not available yet.
 - **5b.** The Student chooses an earlier Academic Year: PutWiki shows the Grade Distributions and Pass Rates of that year.
+- **5c.** A Grade Distribution covers fewer than 5 grades: PutWiki says that there are not enough grades.
 
-**Business rules:** [BR-29](./business-rules.md#br-29-rating-threshold), [BR-30](./business-rules.md#br-30-course-average), [BR-49](./business-rules.md#br-49-showing-grade-distributions), [BR-50](./business-rules.md#br-50-pass-rate).
+**Business rules:** [BR-29](./business-rules.md#br-29-rating-threshold), [BR-30](./business-rules.md#br-30-course-average), [BR-49](./business-rules.md#br-49-showing-grade-distributions), [BR-50](./business-rules.md#br-50-pass-rate), [BR-57](./business-rules.md#br-57-grade-distribution-threshold).
 
 ### UC-06 Browse Opinions
 
@@ -193,7 +194,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Main scenario**
 
 1. The Student enters a Lecturer's name, or part of it, in the search on the Home Page or in the Lecturer Catalogue.
-2. PutWiki shows in the Lecturer Catalogue the matching Lecturers with their Academic Titles.
+2. PutWiki shows in the Lecturer Catalogue the matching Lecturers with their Academic Titles, and marks the Inactive ones.
 3. The Student narrows the results by the Field of Study, Study Level or Study Mode of the Study Programmes the Lecturers teach in.
 4. The Student sorts the results by surname.
 5. The Student chooses a Lecturer and PutWiki shows their Lecturer Profile ([UC-08](#uc-08-view-lecturer-profile)).
@@ -203,7 +204,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **1a.** The Student enters no name: PutWiki shows all Lecturers.
 - **2a.** No Lecturer matches: PutWiki says so and keeps the search for the Student to change.
 
-**Business rules:** [BR-51](./business-rules.md#br-51-matching-names).
+**Business rules:** [BR-51](./business-rules.md#br-51-matching-names), [BR-52](./business-rules.md#br-52-inactive-items-in-the-catalogues).
 
 ### UC-08 View Lecturer Profile
 
@@ -224,9 +225,10 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Extensions**
 
 - **2–3a.** An Administrator has hidden a piece of the Lecturer's data ([UC-24](#uc-24-hide-lecturer-data)): PutWiki leaves it out.
+- **3b.** The Lecturer is Inactive: PutWiki leaves out their contact data and consultation hours and marks the Lecturer as Inactive.
 - **4a.** The Student chooses a Course: PutWiki shows its Course Profile ([UC-05](#uc-05-view-course-profile)).
 
-**Business rules:** [BR-29](./business-rules.md#br-29-rating-threshold), [BR-47](./business-rules.md#br-47-hidden-lecturer-data-stays-hidden).
+**Business rules:** [BR-29](./business-rules.md#br-29-rating-threshold), [BR-47](./business-rules.md#br-47-hidden-lecturer-data-stays-hidden), [BR-58](./business-rules.md#br-58-inactive-lecturer-data).
 
 ---
 
@@ -534,10 +536,10 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Main scenario**
 
 1. The Scheduler starts a Data Import at the start of a Term.
-2. PutWiki reads from official PUT sources the Courses of the Study Programmes in scope, with their Semesters, ECTS points, Class Types, hours and course card links.
-3. PutWiki reads the Teaching Assignments of the current Academic Year and their Lecturers.
+2. PutWiki reads from official PUT sources the Courses of the Study Programmes in scope, with the Terms they are taught in, ECTS points, Class Types, hours and links to their official pages in USOS.
+3. PutWiki reads the Teaching Assignments of the current Academic Year and their Lecturers, leaving out exams and internships.
 4. PutWiki creates new Courses, Teaching Assignments and Lecturers and updates existing ones.
-5. PutWiki marks Courses and Teaching Assignments that are no longer taught as Inactive.
+5. PutWiki marks Courses, Teaching Assignments and Lecturers that are no longer taught as Inactive, and those taught again as active.
 6. PutWiki records a summary of the Data Import: what was created, updated and marked Inactive, and any errors.
 
 **Extensions**
@@ -546,7 +548,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **1b.** The Scheduler starts the daily refresh: PutWiki updates only the Lecturers' contact data and consultation hours (steps 3–4 and 6).
 - **2a.** A source is unavailable: PutWiki stops the Data Import without changing anything and records the error. The next scheduled run retries.
 
-**Business rules:** [BR-44](./business-rules.md#br-44-course-identity-on-import), [BR-45](./business-rules.md#br-45-inactive-instead-of-deleted), [BR-46](./business-rules.md#br-46-which-lecturers-are-imported), [BR-47](./business-rules.md#br-47-hidden-lecturer-data-stays-hidden), [BR-54](./business-rules.md#br-54-independent-roles).
+**Business rules:** [BR-44](./business-rules.md#br-44-course-identity-on-import), [BR-45](./business-rules.md#br-45-inactive-instead-of-deleted), [BR-46](./business-rules.md#br-46-which-lecturers-are-imported), [BR-47](./business-rules.md#br-47-hidden-lecturer-data-stays-hidden), [BR-54](./business-rules.md#br-54-independent-roles), [BR-58](./business-rules.md#br-58-inactive-lecturer-data), [BR-59](./business-rules.md#br-59-exams-and-internships).
 
 ### UC-23 Refresh Student Data
 
@@ -573,7 +575,7 @@ Included in [UC-01](#uc-01-sign-in-with-usos).
 
 **Business rules:** [BR-03](./business-rules.md#br-03-student-status-refresh), [BR-48](./business-rules.md#br-48-grade-distributions-are-not-linked-to-students), [BR-49](./business-rules.md#br-49-showing-grade-distributions), [BR-53](./business-rules.md#br-53-participation-refresh).
 
-> **Open question:** how several Exam Reports of the same Class Type in one Academic Year combine into one Grade Distribution. A spike on the USOS `examrep` methods will answer it.
+> **Open question:** how several Exam Reports of the same Class Type in one Academic Year combine into one Grade Distribution, and under which Class Type the Exam Reports of exams are shown, since exams are not a Class Type. A spike on the USOS `examrep` methods will answer it.
 
 ### UC-24 Hide Lecturer Data
 
@@ -652,3 +654,4 @@ These capabilities are planned after the MVP. They get use case numbers when the
 - **AI-based Content Check** that also catches personal attacks written without forbidden words.
 - **Second-cycle studies** with specialisations, and further Fields of Study and faculties.
 - **Lecturer data from their own websites**, read from the website address given in USOS.
+- **Semester** of each Course in the plan of its Study Programme, once an official source for it is found. The MVP shows only whether a Course is taught in the winter or summer Term.
