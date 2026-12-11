@@ -41,6 +41,10 @@ While a Student is a Former Student, PutWiki MUST NOT let them change anything i
 
 PutWiki MUST NOT let anyone obtain the administrator role through PutWiki. The project team grants it outside PutWiki.
 
+### BR-54 Independent roles
+
+PutWiki MUST let an Administrator review Reports, remove Opinions, impose and lift Posting Restrictions, start Data Imports and hide or show Lecturer data regardless of their Student Status and of any Posting Restriction. What an Administrator may do as a Student MUST depend only on the rules for Students, never on the administrator role.
+
 ### BR-07 Onboarding
 
 When a Student signs in for the first time, PutWiki MUST show them Onboarding. The Student MAY skip it at any step. PutWiki MUST NOT show Onboarding to the same Account again.
@@ -208,6 +212,10 @@ A Posting Restriction MUST have a reason that PutWiki shows to the restricted St
 ### BR-43 Acting through content only
 
 PutWiki MUST let an Administrator reach a Student only through that Student's Opinions. PutWiki MUST NOT offer a way to find an Account by data about the person.
+
+### BR-55 No self-moderation
+
+PutWiki MUST NOT let an Administrator decide on Reports about their own Opinion, remove their own Opinion, or impose or lift a Posting Restriction on themselves.
 
 ## Data
 

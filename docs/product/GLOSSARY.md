@@ -145,7 +145,7 @@ A way a person proves they own an **Account**. USOS is the only one an **Account
 _Avoid_: Login provider, identity provider
 
 **Administrator** _(administrator)_:
-A person whose **Account** has the administrator role, which is granted manually and allows moderation.
+A person whose **Account** has the administrator role, which is granted manually and allows moderation. The role is independent of the person's **Student Status** and of any **Posting Restriction**.
 _Avoid_: Moderator, admin user, editor
 
 **Public Profile** _(profil publiczny)_:

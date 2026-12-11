@@ -48,6 +48,8 @@ PutWiki is meant for all PUT students. It starts small and grows one Study Progr
 
 The MVP covers the **Informatyka** Field of Study at the Faculty of Computing and Telecommunications, **first-cycle**, in both **full-time and part-time** Study Modes. Further Fields of Study, other faculties and second-cycle studies, which add specialisations, follow after the MVP. The model is therefore generic: a new Study Programme is added with data, not with code changes.
 
+In the MVP Administrators work only through the API, without a user interface. An Administrator panel follows after the MVP.
+
 What PutWiki does is described as [business cases](./business-cases.md):
 
 | Business case | What it gives |
