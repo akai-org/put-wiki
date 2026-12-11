@@ -52,7 +52,7 @@ Conventions:
 **Variations:**
 
 - A person whom USOS does not report as an Active Student and who has no Account gets no Account and is told why.
-- A Former Student who already has an Account signs in and can read and delete their own content, but cannot publish.
+- A Former Student who already has an Account signs in and can read, delete their own content and Report Opinions, but cannot publish.
 - If USOS is unavailable, nobody can sign in. The Welcome Page says so.
 - A session ends at the latest 30 days after sign-in. The Student signs in through USOS again, which refreshes their data.
 
@@ -91,7 +91,8 @@ Conventions:
 **Variations:**
 
 - A Student without a Nickname must set one before publishing an Opinion. **[UC-14 Set Nickname](./requirements/functional.md#uc-14-set-nickname)**
-- A Student without Participation in the Teaching Assignment, with a Posting Restriction or who is a Former Student cannot publish and is told why. A Student who took part but whose Participation PutWiki does not know yet signs in through USOS again, which refreshes it.
+- A Former Student or a Student with a Posting Restriction cannot publish and is told why.
+- A Student without Participation in the Teaching Assignment cannot write an Opinion or give a Rating about it and is told why. If they took part but PutWiki does not know it yet, signing in through USOS again refreshes their Participation.
 - An Opinion that fails the Content Check is not published. The Student sees the reason and can correct the Opinion.
 
 ---
