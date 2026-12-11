@@ -560,20 +560,20 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Main scenario**
 
 1. The Scheduler starts a Data Import, once a day.
-2. PutWiki reads from official PUT sources the Courses of the Study Programmes in scope, with the Terms they are taught in, ECTS points, Class Types, hours and links to their official pages in USOS.
-3. PutWiki reads the Teaching Assignments of the current Academic Year and their Lecturers, leaving out exams and internships.
+2. PutWiki reads from official PUT sources the Courses of the Study Programmes in scope, except the excluded ones, with the Terms they are taught in, ECTS points, Class Types, hours and links to their official pages in USOS.
+3. PutWiki reads the Class Groups of the current and the previous Term with their Lecturers, leaving out exams and internships, and from them the Teaching Assignments.
 4. PutWiki creates new Courses, Teaching Assignments and Lecturers and updates existing ones.
-5. PutWiki marks Courses, Teaching Assignments and Lecturers that are no longer taught as Inactive, and those taught again as active.
+5. PutWiki marks Teaching Assignments without a Class Group in either of those Terms as Inactive, together with Courses and Lecturers all of whose Teaching Assignments are Inactive, and marks those taught again as active.
 6. PutWiki records a summary of the Data Import: what was created, updated and marked Inactive, and any errors.
 
 **Extensions**
 
 - **1a.** An Administrator starts the Data Import on request.
-- **1b.** A Study Programme is imported for the first time: in step 3 PutWiki reads the Teaching Assignments of the current and the previous Academic Year.
+- **1b.** A Study Programme is imported for the first time: in step 3 PutWiki reads the Class Groups of every Term of the current and the previous Academic Year.
 - **2a.** A source is unavailable: PutWiki stops the Data Import without changing anything and records the error. The next day's Data Import retries.
 - **6a.** An Administrator asks for the summaries of recent Data Imports: PutWiki lists them, newest first.
 
-**Business rules:** [BR-44](./business-rules.md#br-44-course-identity-on-import), [BR-45](./business-rules.md#br-45-inactive-instead-of-deleted), [BR-46](./business-rules.md#br-46-which-lecturers-are-imported), [BR-47](./business-rules.md#br-47-hidden-lecturer-data-stays-hidden), [BR-54](./business-rules.md#br-54-independent-roles), [BR-58](./business-rules.md#br-58-inactive-lecturer-data), [BR-59](./business-rules.md#br-59-exams-and-internships).
+**Business rules:** [BR-44](./business-rules.md#br-44-course-identity-on-import), [BR-45](./business-rules.md#br-45-inactive-instead-of-deleted), [BR-46](./business-rules.md#br-46-which-lecturers-are-imported), [BR-47](./business-rules.md#br-47-hidden-lecturer-data-stays-hidden), [BR-54](./business-rules.md#br-54-independent-roles), [BR-58](./business-rules.md#br-58-inactive-lecturer-data), [BR-59](./business-rules.md#br-59-exams-and-internships), [BR-62](./business-rules.md#br-62-lecturer-and-teaching-assignment-identity-on-import), [BR-63](./business-rules.md#br-63-excluded-courses).
 
 ### UC-23 Refresh Student Data
 
