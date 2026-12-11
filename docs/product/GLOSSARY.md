@@ -185,7 +185,7 @@ A **Student**'s notice to **Administrators** that an **Opinion** may be illegal 
 _Avoid_: Flag, complaint, notice
 
 **Removal** _(usunięcie przez administratora)_:
-An **Administrator**'s decision to take down an **Opinion**; its author sees that it was removed and why.
+An **Administrator**'s decision to take down an **Opinion**; its author sees that it was removed and why. An **Administrator** can undo it while the **Opinion** is kept, which restores the **Opinion**.
 _Avoid_: Moderation, ban, deletion (deletion is what an author does to their own **Opinion**)
 
 **Posting Restriction** _(blokada publikowania)_:
