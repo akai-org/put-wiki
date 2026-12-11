@@ -260,7 +260,7 @@ Before a Visitor signs in for the first time, the Welcome Page MUST tell them: w
 
 ### NFR-32 Erasure
 
-When a Student deletes their Account, PutWiki MUST erase their data from the database immediately ([BR-36](./business-rules.md#br-36-account-deletion), with the exceptions in [BR-37](./business-rules.md#br-37-keeping-reported-content) and [BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account)), and the backups that still contain it MUST expire within 14 days.
+When a Student deletes their Account, PutWiki MUST erase their data from the database immediately ([BR-36](./business-rules.md#br-36-account-deletion), with the exceptions in [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account) and [BR-60](./business-rules.md#br-60-keeping-reports)), and the backups that still contain it MUST expire within 14 days.
 
 - **Verification:** an automated test of [UC-16](./functional.md#uc-16-delete-account), and the backup retention set in NFR-19.
 - **Priority:** Must.
