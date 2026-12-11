@@ -27,7 +27,7 @@ When a person without an Account signs in through USOS, PutWiki MUST create an A
 
 ### BR-03 Student Status refresh
 
-When a Student signs in, PutWiki MUST set their Student Status to Active Student if USOS reports them as currently studying at PUT, and to Former Student otherwise.
+When a Student signs in, PutWiki MUST set their Student Status to Active Student if USOS reports them as currently studying at PUT, and to Former Student otherwise. PutWiki MUST end every session at the latest 30 days after the sign-in that started it, so that Student Status and Participation are refreshed at least that often.
 
 ### BR-04 Publishing eligibility
 
@@ -75,11 +75,15 @@ If a Student without a Nickname tries to publish an Opinion, then PutWiki MUST a
 
 ### BR-14 Participation check
 
-When a Student who has neither an Opinion nor a Rating about a Teaching Assignment publishes an Opinion or gives a Rating about it, PutWiki MUST check with USOS that the Student was in a Class Group of that Teaching Assignment, in any Academic Year. Later Opinions and Rating changes about it MUST NOT be checked again while the Student still has one of them.
+PutWiki MUST accept an Opinion or a Rating about a Teaching Assignment only from a Student who has Participation in it.
 
-### BR-15 Unverifiable participation
+### BR-15 Missing Participation
 
-If PutWiki cannot get an answer from USOS for the participation check, then PutWiki MUST reject the Opinion or Rating and ask the Student to try again later. PutWiki MUST NOT publish anything without the check.
+If a Student without Participation in a Teaching Assignment tries to publish an Opinion or give a Rating about it, then PutWiki MUST refuse and tell them that signing in again through USOS refreshes their Participation.
+
+### BR-53 Participation refresh
+
+When a Student signs in, PutWiki MUST record their Participation in every Teaching Assignment of the Class Groups that USOS reports for them. PutWiki MUST keep Participation that USOS no longer reports, and MUST NOT store the Class Group or the Academic Year of a Participation.
 
 ### BR-16 One Opinion per Teaching Assignment
 
