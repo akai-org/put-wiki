@@ -38,7 +38,7 @@ Conventions:
 | [UC-20 Impose Posting Restriction](#uc-20-impose-posting-restriction) | BC5 | Administrator |
 | [UC-21 Lift Posting Restriction](#uc-21-lift-posting-restriction) | BC5 | Administrator |
 | [UC-22 Import Data](#uc-22-import-data) | BC6 | Scheduler, Administrator |
-| [UC-23 Collect Grade Distributions](#uc-23-collect-grade-distributions) | BC6 | PutWiki (included in UC-01) |
+| [UC-23 Refresh Student Data](#uc-23-refresh-student-data) | BC6 | PutWiki (included in UC-01) |
 | [UC-24 Hide Lecturer Data](#uc-24-hide-lecturer-data) | BC6 | Administrator |
 
 ---
@@ -50,7 +50,7 @@ Conventions:
 - **Goal:** The person gets into PutWiki under their own Account.
 - **Actors:** Visitor (primary), USOS.
 - **Preconditions:** None.
-- **Outcome:** The person is signed in as a Student, and their Account exists and has a current Student Status.
+- **Outcome:** The person is signed in as a Student, and their Account exists and has a current Student Status and Participation.
 
 **Main scenario**
 
@@ -59,9 +59,8 @@ Conventions:
 3. The Visitor signs in at USOS and allows PutWiki to access their data.
 4. USOS returns the person's identity and student status to PutWiki.
 5. PutWiki finds the person's Account, or creates it if they sign in for the first time.
-6. PutWiki refreshes the Student's Student Status.
-7. PutWiki collects Grade Distributions ([UC-23](#uc-23-collect-grade-distributions)).
-8. PutWiki signs the Student in and shows Onboarding after the first sign-in ([UC-02](#uc-02-complete-onboarding)), or the Home Page otherwise.
+6. PutWiki refreshes the Student's data ([UC-23](#uc-23-refresh-student-data)).
+7. PutWiki signs the Student in and shows Onboarding after the first sign-in ([UC-02](#uc-02-complete-onboarding)), or the Home Page otherwise.
 
 **Extensions**
 
@@ -69,9 +68,9 @@ Conventions:
 - **4a.** USOS is unavailable: PutWiki shows the Welcome Page with information that signing in is not possible at the moment.
 - **5a.** The person has no Account and USOS does not report them as currently studying at PUT: PutWiki creates no Account, tells them why and shows the Welcome Page.
 - **6a.** USOS no longer reports the Student as currently studying at PUT: PutWiki signs them in as a Former Student.
-- **7a.** Collecting Grade Distributions fails: PutWiki continues signing the Student in.
+- **6b.** Refreshing Participation or Grade Distributions fails: PutWiki continues signing the Student in with the data it already holds.
 
-**Business rules:** [BR-01](./business-rules.md#br-01-visitor-access), [BR-02](./business-rules.md#br-02-account-creation), [BR-03](./business-rules.md#br-03-student-status-refresh), [BR-07](./business-rules.md#br-07-onboarding).
+**Business rules:** [BR-01](./business-rules.md#br-01-visitor-access), [BR-02](./business-rules.md#br-02-account-creation), [BR-03](./business-rules.md#br-03-student-status-refresh), [BR-07](./business-rules.md#br-07-onboarding), [BR-53](./business-rules.md#br-53-participation-refresh).
 
 ### UC-02 Complete Onboarding
 
@@ -235,18 +234,17 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 ### UC-09 Publish Opinion
 
 - **Goal:** The Student shares what the classes of a Teaching Assignment were like.
-- **Actors:** Active Student (primary), USOS.
+- **Actors:** Active Student (primary).
 - **Preconditions:** The Student is signed in.
 - **Outcome:** The Opinion is published on the Course Profile and on the Lecturer Profile.
 
 **Main scenario**
 
 1. The Student chooses to write an Opinion about a Teaching Assignment.
-2. PutWiki checks that the Student may publish, has a Nickname, and has neither another Opinion about this Teaching Assignment nor a Removal for it.
+2. PutWiki checks that the Student may publish, has a Nickname and Participation in the Teaching Assignment, and has neither another Opinion about it nor a Removal for it.
 3. The Student writes the Opinion and submits it.
 4. PutWiki runs the Content Check.
-5. PutWiki checks with USOS that the Student took part in the Teaching Assignment, unless they already have a Rating of it.
-6. PutWiki publishes the Opinion with the Student's Nickname and the publication date.
+5. PutWiki publishes the Opinion with the Student's Nickname and the publication date.
 
 **Extensions**
 
@@ -254,11 +252,10 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **2b.** The Student has no Nickname: PutWiki asks them to set one ([UC-14](#uc-14-set-nickname)) and then continues.
 - **2c.** The Student already has an Opinion about this Teaching Assignment: PutWiki tells them so. They can delete it ([UC-10](#uc-10-delete-own-opinion)) and write a new one.
 - **2d.** An Opinion of the Student about this Teaching Assignment was removed: PutWiki refuses and tells them why.
+- **2e.** The Student has no Participation in the Teaching Assignment: PutWiki refuses and tells them that, if they took part, signing in again through USOS refreshes their Participation.
 - **4a.** The Opinion fails the Content Check: PutWiki rejects it and tells the Student which rule it broke. The Student can correct it and submit it again (step 3).
-- **5a.** USOS does not confirm that the Student took part: PutWiki rejects the Opinion and tells them why.
-- **5b.** USOS does not answer: PutWiki rejects the Opinion, keeps its text for the Student and asks them to try again later.
 
-**Business rules:** [BR-04](./business-rules.md#br-04-publishing-eligibility), [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-13](./business-rules.md#br-13-nickname-required-for-opinions), [BR-14](./business-rules.md#br-14-participation-check), [BR-15](./business-rules.md#br-15-unverifiable-participation), [BR-16](./business-rules.md#br-16-one-opinion-per-teaching-assignment), [BR-17](./business-rules.md#br-17-removal-closes-the-teaching-assignment), [BR-19](./business-rules.md#br-19-what-an-opinion-shows), [BR-20](./business-rules.md#br-20-opinions-about-inactive-teaching-assignments), [BR-22](./business-rules.md#br-22-opinion-length), [BR-23](./business-rules.md#br-23-no-links), [BR-24](./business-rules.md#br-24-no-forbidden-words), [BR-25](./business-rules.md#br-25-no-duplicates), [BR-26](./business-rules.md#br-26-daily-limit), [BR-27](./business-rules.md#br-27-reason-for-rejection).
+**Business rules:** [BR-04](./business-rules.md#br-04-publishing-eligibility), [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-13](./business-rules.md#br-13-nickname-required-for-opinions), [BR-14](./business-rules.md#br-14-participation-check), [BR-15](./business-rules.md#br-15-missing-participation), [BR-16](./business-rules.md#br-16-one-opinion-per-teaching-assignment), [BR-17](./business-rules.md#br-17-removal-closes-the-teaching-assignment), [BR-19](./business-rules.md#br-19-what-an-opinion-shows), [BR-20](./business-rules.md#br-20-opinions-about-inactive-teaching-assignments), [BR-22](./business-rules.md#br-22-opinion-length), [BR-23](./business-rules.md#br-23-no-links), [BR-24](./business-rules.md#br-24-no-forbidden-words), [BR-25](./business-rules.md#br-25-no-duplicates), [BR-26](./business-rules.md#br-26-daily-limit), [BR-27](./business-rules.md#br-27-reason-for-rejection).
 
 ### UC-10 Delete own Opinion
 
@@ -284,25 +281,23 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 ### UC-11 Rate Teaching Assignment
 
 - **Goal:** The Student scores a Teaching Assignment they took part in.
-- **Actors:** Active Student (primary), USOS.
+- **Actors:** Active Student (primary).
 - **Preconditions:** The Student is signed in.
 - **Outcome:** The Student's Rating is counted in the averages of the Teaching Assignment and its Course.
 
 **Main scenario**
 
 1. The Student chooses a number of stars for a Teaching Assignment.
-2. PutWiki checks that the Student may publish.
-3. PutWiki checks with USOS that the Student took part in the Teaching Assignment, unless they already have a Rating of it or an Opinion about it.
-4. PutWiki saves the Rating, replacing the Student's earlier Rating of the Teaching Assignment if there is one.
+2. PutWiki checks that the Student may publish and has Participation in the Teaching Assignment.
+3. PutWiki saves the Rating, replacing the Student's earlier Rating of the Teaching Assignment if there is one.
 
 **Extensions**
 
 - **1a.** The Student withdraws their Rating: PutWiki deletes it. A Former Student can do this too.
 - **2a.** The Student is a Former Student or has a Posting Restriction: PutWiki refuses and tells them why.
-- **3a.** USOS does not confirm that the Student took part: PutWiki rejects the Rating and tells them why.
-- **3b.** USOS does not answer: PutWiki rejects the Rating and asks the Student to try again later.
+- **2b.** The Student has no Participation in the Teaching Assignment: PutWiki refuses and tells them that, if they took part, signing in again through USOS refreshes their Participation.
 
-**Business rules:** [BR-04](./business-rules.md#br-04-publishing-eligibility), [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-14](./business-rules.md#br-14-participation-check), [BR-15](./business-rules.md#br-15-unverifiable-participation), [BR-20](./business-rules.md#br-20-opinions-about-inactive-teaching-assignments), [BR-28](./business-rules.md#br-28-rating-scale), [BR-29](./business-rules.md#br-29-rating-threshold), [BR-30](./business-rules.md#br-30-course-average).
+**Business rules:** [BR-04](./business-rules.md#br-04-publishing-eligibility), [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-14](./business-rules.md#br-14-participation-check), [BR-15](./business-rules.md#br-15-missing-participation), [BR-20](./business-rules.md#br-20-opinions-about-inactive-teaching-assignments), [BR-28](./business-rules.md#br-28-rating-scale), [BR-29](./business-rules.md#br-29-rating-threshold), [BR-30](./business-rules.md#br-30-course-average).
 
 ### UC-12 Vote on Opinion
 
@@ -540,26 +535,30 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 **Business rules:** [BR-44](./business-rules.md#br-44-course-identity-on-import), [BR-45](./business-rules.md#br-45-inactive-instead-of-deleted), [BR-46](./business-rules.md#br-46-which-lecturers-are-imported), [BR-47](./business-rules.md#br-47-hidden-lecturer-data-stays-hidden).
 
-### UC-23 Collect Grade Distributions
+### UC-23 Refresh Student Data
 
 Included in [UC-01](#uc-01-sign-in-with-usos).
 
-- **Goal:** PutWiki gets the Grade Distributions of Courses without asking any Student for their own grades.
+- **Goal:** PutWiki knows the Student's current Student Status and Participation without asking USOS again later, and gets the Grade Distributions of Courses without asking any Student for their own grades.
 - **Actors:** PutWiki (primary), USOS.
 - **Preconditions:** A Student is signing in.
-- **Outcome:** PutWiki holds the Grade Distributions of the Exam Reports that the Student took part in, not linked to the Student.
+- **Outcome:** PutWiki holds the Student's current Student Status and Participation, and the Grade Distributions of the Exam Reports that the Student took part in, not linked to the Student.
 
 **Main scenario**
 
-1. PutWiki asks USOS for the Exam Reports of the classes the Student took part in.
-2. PutWiki keeps those that belong to Courses in PutWiki.
-3. For each of them PutWiki stores the Grade Distribution with its Course, Class Type and Academic Year, replacing an earlier copy of the same Exam Report.
+1. PutWiki sets the Student's Student Status from what USOS reported at sign-in.
+2. PutWiki asks USOS for the Class Groups the Student took part in.
+3. PutWiki records the Student's Participation in the Teaching Assignments of those Class Groups that are in PutWiki.
+4. PutWiki asks USOS for the Exam Reports of the classes the Student took part in.
+5. PutWiki keeps those that belong to Courses in PutWiki.
+6. For each of them PutWiki stores the Grade Distribution with its Course, Class Type and Academic Year, replacing an earlier copy of the same Exam Report.
 
 **Extensions**
 
-- **1a.** USOS does not answer: PutWiki stops without changing anything. A later sign-in of any participant collects the data.
+- **2a.** USOS does not answer: PutWiki keeps the Participation it already holds and continues with step 4.
+- **4a.** USOS does not answer: PutWiki stops without changing any Grade Distribution. A later sign-in of any participant collects them.
 
-**Business rules:** [BR-48](./business-rules.md#br-48-grade-distributions-are-not-linked-to-students), [BR-49](./business-rules.md#br-49-showing-grade-distributions).
+**Business rules:** [BR-03](./business-rules.md#br-03-student-status-refresh), [BR-48](./business-rules.md#br-48-grade-distributions-are-not-linked-to-students), [BR-49](./business-rules.md#br-49-showing-grade-distributions), [BR-53](./business-rules.md#br-53-participation-refresh).
 
 > **Open question:** how several Exam Reports of the same Class Type in one Academic Year combine into one Grade Distribution. A spike on the USOS `examrep` methods will answer it.
 
@@ -589,35 +588,36 @@ Included in [UC-01](#uc-01-sign-in-with-usos).
 
 The matrix shows which use cases create (C), read (R), update (U), delete (D) and list (L) each business object. It is used to spot missing use cases.
 
-| Use case | Account | Opinion | Rating | Vote | Report | Posting Restriction | Course | Teaching Assignment | Lecturer | Grade Distribution |
-|---|---|---|---|---|---|---|---|---|---|---|
-| UC-01 Sign in with USOS | C R U | | | | | | | | | |
-| UC-02 Complete Onboarding | U | | | | | | | | | |
-| UC-04 Find Course | | | R | | | | L | | | |
-| UC-05 View Course Profile | | | R | | | | R | L | R | R |
-| UC-06 Browse Opinions | | L | | R | | | | R | R | |
-| UC-07 Find Lecturer | | | | | | | | | L | |
-| UC-08 View Lecturer Profile | | | R | | | | R | L | R | |
-| UC-09 Publish Opinion | R | C | | | | R | | R | | |
-| UC-10 Delete own Opinion | | D | | D | R | | | | | |
-| UC-11 Rate Teaching Assignment | R | | C U D | | | R | | R | | |
-| UC-12 Vote on Opinion | R | R | | C U D | | R | | | | |
-| UC-13 View own Account | R | L | L | | L | R | | | | |
-| UC-14 Set Nickname | U | | | | | | | | | |
-| UC-15 View Public Profile | R | R | | R | | | | | | |
-| UC-16 Delete Account | D | D | D | D | R | | | | | |
-| UC-17 Report Opinion | | R | | | C | | | | | |
-| UC-18 Review Report | | R | | | L U | | | | | |
-| UC-19 Remove Opinion | | U | | | U | | | | | |
-| UC-20 Impose Posting Restriction | R | R | | | | C | | | | |
-| UC-21 Lift Posting Restriction | | | | | | L D | | | | |
-| UC-22 Import Data | | | | | | | C U | C U | C U | |
-| UC-23 Collect Grade Distributions | | | | | | | R | | | C U |
-| UC-24 Hide Lecturer Data | | | | | | | | | U | |
+| Use case | Account | Participation | Opinion | Rating | Vote | Report | Posting Restriction | Course | Teaching Assignment | Lecturer | Grade Distribution |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| UC-01 Sign in with USOS | C R | | | | | | | | | | |
+| UC-02 Complete Onboarding | U | | | | | | | | | | |
+| UC-04 Find Course | | | | R | | | | L | | | |
+| UC-05 View Course Profile | | | | R | | | | R | L | R | R |
+| UC-06 Browse Opinions | | | L | | R | | | | R | R | |
+| UC-07 Find Lecturer | | | | | | | | | | L | |
+| UC-08 View Lecturer Profile | | | | R | | | | R | L | R | |
+| UC-09 Publish Opinion | R | R | C | | | | R | | R | | |
+| UC-10 Delete own Opinion | | | D | | D | R | | | | | |
+| UC-11 Rate Teaching Assignment | R | R | | C U D | | | R | | R | | |
+| UC-12 Vote on Opinion | R | | R | | C U D | | R | | | | |
+| UC-13 View own Account | R | | L | L | | L | R | | | | |
+| UC-14 Set Nickname | U | | | | | | | | | | |
+| UC-15 View Public Profile | R | | R | | R | | | | | | |
+| UC-16 Delete Account | D | D | D | D | D | R | | | | | |
+| UC-17 Report Opinion | | | R | | | C | | | | | |
+| UC-18 Review Report | | | R | | | L U | | | | | |
+| UC-19 Remove Opinion | | | U | | | U | | | | | |
+| UC-20 Impose Posting Restriction | R | | R | | | | C | | | | |
+| UC-21 Lift Posting Restriction | | | | | | | L D | | | | |
+| UC-22 Import Data | | | | | | | | C U | C U | C U | |
+| UC-23 Refresh Student Data | U | C | | | | | | R | R | | C U |
+| UC-24 Hide Lecturer Data | | | | | | | | | | U | |
 
 Gaps that are intended:
 
 - **Account:** no use case lists Accounts, because Administrators reach Students only through their Opinions. The administrator role is granted outside PutWiki.
+- **Participation:** never listed, updated or deleted on its own. A Student keeps the right to write about classes they took part in, so their Participation lives as long as their Account.
 - **Opinion:** an Opinion is never updated by its author, because there is no editing. Removed and deleted Opinions are erased automatically after their retention period.
 - **Report:** Reports are deleted automatically together with the erased Opinion.
 - **Course, Teaching Assignment, Lecturer:** never deleted. They become Inactive instead.

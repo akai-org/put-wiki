@@ -8,7 +8,7 @@ This is the entry point to PutWiki's product documentation. Read it top-down: ea
 | [Glossary](./GLOSSARY.md) | What each domain term means, its Polish equivalent and which words to avoid. |
 | [Business cases](./business-cases.md) | How people achieve their goals with PutWiki (BC1–BC6). |
 | [Functional requirements](./requirements/functional.md) | What PutWiki does, as use cases (UC-01–UC-24), plus a completeness check and post-MVP plans. |
-| [Business rules](./requirements/business-rules.md) | The constraints every use case respects (BR-01–BR-52). |
+| [Business rules](./requirements/business-rules.md) | The constraints every use case respects (BR-01–BR-53). |
 | [Non-functional requirements](./requirements/non-functional.md) | How well PutWiki must work: performance, reliability, security, privacy and more (NFR-01–NFR-33). |
 
 ## Identifiers
