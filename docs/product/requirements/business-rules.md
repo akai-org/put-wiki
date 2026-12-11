@@ -225,15 +225,23 @@ PutWiki MUST NOT let an Administrator decide on Reports about their own Opinion,
 
 ### BR-44 Course identity on import
 
-When a Data Import finds a Course with the same programme code and course code as an existing Course, PutWiki MUST update the existing Course instead of creating a new one.
+When a Data Import finds a Course with the same USOS course code as an existing Course, PutWiki MUST update the existing Course instead of creating a new one. PutWiki MUST treat USOS course codes and programme codes as whole identifiers and MUST NOT derive anything from their parts.
 
 ### BR-45 Inactive instead of deleted
 
-When a Data Import no longer finds a Course or a Teaching Assignment in the current Academic Year, PutWiki MUST mark it Inactive and MUST NOT delete it.
+When a Data Import no longer finds a Course or a Teaching Assignment in the current Academic Year, PutWiki MUST mark it Inactive and MUST NOT delete it. PutWiki MUST mark a Lecturer Inactive when all their Teaching Assignments are Inactive. When a Data Import finds an Inactive item taught again, PutWiki MUST mark it active again.
 
 ### BR-46 Which Lecturers are imported
 
 PutWiki MUST import only Lecturers who have at least one Teaching Assignment.
+
+### BR-58 Inactive Lecturer data
+
+While a Lecturer is Inactive, PutWiki MUST NOT show their contact data or consultation hours.
+
+### BR-59 Exams and internships
+
+When a Data Import finds exams or internships of a Course, PutWiki MUST NOT create Teaching Assignments for them.
 
 ### BR-47 Hidden Lecturer data stays hidden
 
@@ -247,6 +255,10 @@ PutWiki MUST NOT store which Student a Grade Distribution was collected through.
 
 PutWiki MUST show Grade Distributions and Pass Rates separately for each Class Type of a Course and each Academic Year, starting with the latest Academic Year. PutWiki MUST NOT merge Grade Distributions of different Academic Years.
 
+### BR-57 Grade Distribution threshold
+
+PutWiki MUST NOT show a Grade Distribution or its Pass Rate if it covers fewer than 5 grades. Until then it MUST show only that there are not enough grades.
+
 ### BR-50 Pass Rate
 
 The Pass Rate MUST be the share of grades in a Grade Distribution that USOS's grading scale marks as passing.
@@ -257,6 +269,6 @@ The Pass Rate MUST be the share of grades in a Grade Distribution that USOS's gr
 
 When a Student searches the Course Catalogue or the Lecturer Catalogue, PutWiki MUST match names regardless of letter case and Polish diacritics, so that "lodz" finds "Łódź".
 
-### BR-52 Inactive Courses in the catalogue
+### BR-52 Inactive items in the catalogues
 
-PutWiki MUST include Inactive Courses in the Course Catalogue and MUST mark them as Inactive.
+PutWiki MUST include Inactive Courses in the Course Catalogue and Inactive Lecturers in the Lecturer Catalogue, and MUST mark them as Inactive.
