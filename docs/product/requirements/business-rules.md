@@ -93,6 +93,10 @@ When a Student signs in, PutWiki MUST record their Participation in every Teachi
 
 PutWiki MUST NOT let a Student have more than one published Opinion about the same Teaching Assignment.
 
+### BR-26 Daily limit
+
+If a Student has Published 10 Opinions within the last 24 hours, then PutWiki MUST reject their next Opinion until the oldest of them is more than 24 hours old, and MUST tell them when they can Publish an Opinion again. Opinions their author has deleted MUST NOT count towards the limit; removed Opinions MUST count.
+
 ### BR-17 Removal closes the Teaching Assignment
 
 While PutWiki keeps a Student's removed Opinion about a Teaching Assignment (BR-38), PutWiki MUST reject any further Opinion of that Student about that Teaching Assignment.
@@ -130,10 +134,6 @@ An Opinion MUST NOT contain words from the list of forbidden words maintained by
 ### BR-25 No duplicates
 
 An Opinion MUST NOT have the same text as another Opinion of the same author.
-
-### BR-26 Daily limit
-
-If a Student has Published 10 Opinions within the last 24 hours, then PutWiki MUST reject their next Opinion until the oldest of them is more than 24 hours old.
 
 ### BR-27 Reason for rejection
 
