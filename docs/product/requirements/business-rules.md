@@ -221,9 +221,9 @@ When an Administrator restores a removed Opinion, PutWiki MUST publish it again 
 
 A Posting Restriction MUST have a reason and an end date at most 6 months after it is imposed, and PutWiki MUST show both to the restricted Student. It MUST end on its end date, or earlier if an Administrator lifts it. Deleting the Account MUST NOT end it (BR-56).
 
-### BR-43 Acting through content only
+### BR-43 No lookup by personal data
 
-PutWiki MUST let an Administrator reach a Student only through that Student's Opinions. PutWiki MUST NOT offer a way to find an Account by data about the person.
+PutWiki MUST let an Administrator reach a Student only through that Student's Opinions or their Posting Restriction. PutWiki MUST NOT offer a way to find an Account by data about the person.
 
 ### BR-55 No self-moderation
 
