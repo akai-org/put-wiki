@@ -17,7 +17,7 @@ Whether studies are full-time (stacjonarne) or part-time (niestacjonarne).
 _Avoid_: Study type, study form
 
 **Study Programme** _(program studiów)_:
-A **Field of Study** offered at one **Study Level** in one **Study Mode**, e.g. full-time first-cycle Informatyka. Identified by a programme code such as `S1Inf1`.
+A **Field of Study** offered at one **Study Level** in one **Study Mode**, e.g. full-time first-cycle Informatyka. Identified by its USOS programme code, e.g. `S1Inf1`, taken as a whole: its parts carry no meaning for PutWiki.
 _Avoid_: Programme of study, curriculum, degree course
 
 **Academic Year** _(rok akademicki)_:
@@ -35,11 +35,11 @@ _Avoid_: Term (for this meaning)
 ## Courses and teaching
 
 **Course** _(przedmiot)_:
-A subject as defined in one **Study Programme**, identified by the programme code and the course code, e.g. `S1Inf1>ELEK`. It stays the same **Course** across **Academic Years**, but two **Study Programmes** never share one: `S1Inf1>ANAM` and `N1Inf1>ANAM` are different **Courses**.
+A subject as defined in one **Study Programme**, identified by its USOS course code taken as a whole, e.g. `S1Inf1>ELEK`. It stays the same **Course** across **Academic Years**, but two **Study Programmes** never share one: `S1Inf1>ANAM` and `N1Inf1>ANAM` are different **Courses**.
 _Avoid_: Subject, module
 
 **Class Type** _(forma zajęć)_:
-A kind of classes in which a **Course** is taught: lecture, laboratory, tutorial (ćwiczenia), project or seminar.
+A kind of classes in which a **Course** is taught: lecture, laboratory, tutorial (ćwiczenia), project or seminar. Exams and internships are not **Class Types**, so they have no **Teaching Assignments**.
 _Avoid_: Course type, subject type, course form
 
 **Class Group** _(grupa zajęciowa)_:
@@ -59,7 +59,7 @@ A **Lecturer** teaching one **Class Type** of one **Course**, whatever the **Aca
 _Avoid_: Course type, class, lecturer's course
 
 **Inactive** _(nieprowadzony)_:
-The state of a **Course** or **Teaching Assignment** that is not taught in the current **Academic Year**. It is kept with all its **Opinions**, never deleted.
+The state of a **Course** or **Teaching Assignment** that is not taught in the current **Academic Year**, and of a **Lecturer** all of whose **Teaching Assignments** are **Inactive**. It is kept with all its **Opinions**, never deleted.
 _Avoid_: Archived, deleted, historical
 
 **Data Import** _(import danych)_:
@@ -81,7 +81,7 @@ The short, skippable sequence of steps a **Student** goes through right after th
 _Avoid_: Tutorial, wizard, first-run
 
 **Course Catalogue** _(katalog przedmiotów)_:
-The page for finding **Courses** by name and narrowing them by **Study Programme** attributes and **Semester**.
+The page for finding **Courses** by name and narrowing them by **Study Programme** attributes and by the **Term**, winter or summer, in which they are taught.
 _Avoid_: Course list, course search
 
 **Lecturer Catalogue** _(katalog prowadzących)_:
