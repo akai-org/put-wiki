@@ -125,11 +125,11 @@ A person whose **Account** has the student role: either an **Active Student** or
 _Avoid_: User, member
 
 **Active Student** _(aktywny student)_:
-A **Student** whom USOS reports as currently studying at PUT. Only an **Active Student** without a **Posting Restriction** may **publish**.
+A **Student** whom USOS reports as currently studying at PUT. Only an **Active Student** without a **Posting Restriction** may **Publish**.
 _Avoid_: Verified student, current student
 
 **Former Student** _(były student)_:
-A **Student** whom USOS no longer reports as currently studying at PUT, e.g. a graduate. A **Former Student** can read, delete their own content and **Report** **Opinions**, but cannot **publish**.
+A **Student** whom USOS no longer reports as currently studying at PUT, e.g. a graduate. A **Former Student** can read, delete their own content and **Report** **Opinions**, but cannot **Publish**.
 _Avoid_: Graduate, alumnus, inactive user
 
 **Student Status** _(status studenta)_:
@@ -137,7 +137,7 @@ Whether a **Student** is an **Active Student** or a **Former Student**, as last 
 _Avoid_: Student standing, account status, account state
 
 **Participation** _(udział w zajęciach)_:
-The fact that a **Student** was in a **Class Group** of a **Teaching Assignment**, in any **Academic Year**, as reported by USOS. A **Student** may **publish** an **Opinion** or a **Rating** only about a **Teaching Assignment** they have **Participation** in.
+The fact that a **Student** was in a **Class Group** of a **Teaching Assignment**, in any **Academic Year**, as reported by USOS. A **Student** may **Publish** an **Opinion** or a **Rating** only about a **Teaching Assignment** they have **Participation** in.
 _Avoid_: Enrolment, attendance, registration
 
 **Sign-in Method** _(metoda logowania)_:
@@ -171,7 +171,7 @@ A **Student**'s score from 1 to 5 stars for one **Teaching Assignment** they too
 _Avoid_: Course rating, stars, score, grade (a grade is what PUT gives a student)
 
 **Publish** _(publikować)_:
-To publish an **Opinion**, cast or change a **Vote**, or give or change a **Rating**. Reporting an **Opinion** and deleting or withdrawing one's own content are not publishing.
+To make an **Opinion** public, cast or change a **Vote**, or give or change a **Rating**. Reporting an **Opinion** and deleting or withdrawing one's own content are not Publishing.
 _Avoid_: Post, contribute
 
 ## Moderation
@@ -189,5 +189,5 @@ An **Administrator**'s decision to take down an **Opinion**; its author sees tha
 _Avoid_: Moderation, ban, deletion (deletion is what an author does to their own **Opinion**)
 
 **Posting Restriction** _(blokada publikowania)_:
-An **Administrator**'s decision that a **Student** may not **publish** until it is lifted; the **Student** sees it and why.
+An **Administrator**'s decision that a **Student** may not **Publish** until a set end date, at most 6 months ahead, or until it is lifted earlier; the **Student** sees it, why and until when. Deleting the **Account** does not end it.
 _Avoid_: Ban, ban flag, suspension
