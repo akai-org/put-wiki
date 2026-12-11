@@ -146,7 +146,7 @@ A deployment MUST make PutWiki unavailable for at most 5 minutes and show the ma
 
 ### NFR-17 USOS unavailable
 
-While USOS is unavailable, signing in MUST be impossible and the Welcome Page MUST say so. Signed-in Students MUST still be able to read all data PutWiki stores. PutWiki MUST reject Opinions and Ratings that need a participation check and ask to try again later ([BR-15](./business-rules.md#br-15-unverifiable-participation)).
+While USOS is unavailable, signing in MUST be impossible and the Welcome Page MUST say so. Signed-in Students MUST still be able to read all data PutWiki stores and to publish Opinions, Ratings and Votes, because Participation is checked against the data collected at sign-in ([BR-14](./business-rules.md#br-14-participation-check)).
 
 - **Verification:** an automated test with USOS replaced by a failing stub.
 - **Priority:** Must.

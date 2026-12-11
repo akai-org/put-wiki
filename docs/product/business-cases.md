@@ -18,7 +18,7 @@ Conventions:
 | Visitor | Person | Someone who has not signed in. |
 | Student | Person | An Active Student or a Former Student, signed in with their Account. |
 | Administrator | Person | A Student with the administrator role who moderates content and maintains data. |
-| USOS | External system | PUT's student information system. It signs people in and provides Student Status, class participation, Grade Distributions and official data about Courses and Lecturers. |
+| USOS | External system | PUT's student information system. It signs people in and provides Student Status, Participation, Grade Distributions and official data about Courses and Lecturers. |
 | Scheduler | Time | Starts work that PutWiki runs on a schedule. |
 
 ## Overview
@@ -30,7 +30,7 @@ Conventions:
 | [BC3 Sharing experience](#bc3-sharing-experience) | Active Student | [UC-09](./requirements/functional.md#uc-09-publish-opinion), [UC-10](./requirements/functional.md#uc-10-delete-own-opinion), [UC-11](./requirements/functional.md#uc-11-rate-teaching-assignment), [UC-12](./requirements/functional.md#uc-12-vote-on-opinion) |
 | [BC4 Managing own account](#bc4-managing-own-account) | Student | [UC-13](./requirements/functional.md#uc-13-view-own-account), [UC-14](./requirements/functional.md#uc-14-set-nickname), [UC-15](./requirements/functional.md#uc-15-view-public-profile), [UC-16](./requirements/functional.md#uc-16-delete-account) |
 | [BC5 Moderating content](#bc5-moderating-content) | Student, Administrator | [UC-17](./requirements/functional.md#uc-17-report-opinion), [UC-18](./requirements/functional.md#uc-18-review-report), [UC-19](./requirements/functional.md#uc-19-remove-opinion), [UC-20](./requirements/functional.md#uc-20-impose-posting-restriction), [UC-21](./requirements/functional.md#uc-21-lift-posting-restriction) |
-| [BC6 Keeping data current](#bc6-keeping-data-current) | Scheduler, Administrator | [UC-22](./requirements/functional.md#uc-22-import-data), [UC-23](./requirements/functional.md#uc-23-collect-grade-distributions), [UC-24](./requirements/functional.md#uc-24-hide-lecturer-data) |
+| [BC6 Keeping data current](#bc6-keeping-data-current) | Scheduler, Administrator | [UC-22](./requirements/functional.md#uc-22-import-data), [UC-23](./requirements/functional.md#uc-23-refresh-student-data), [UC-24](./requirements/functional.md#uc-24-hide-lecturer-data) |
 
 ---
 
@@ -42,7 +42,7 @@ Conventions:
 
 1. The Visitor reads on the Welcome Page what PutWiki offers and how it treats their data.
 2. The Visitor signs in through USOS. On their first sign-in PutWiki creates an Account, provided USOS reports them as an Active Student. **[UC-01 Sign in with USOS](./requirements/functional.md#uc-01-sign-in-with-usos)**
-3. _(system)_ On every sign-in PutWiki refreshes the Student's Student Status and collects the Grade Distributions of the Courses they took part in. **[UC-23 Collect Grade Distributions](./requirements/functional.md#uc-23-collect-grade-distributions)**
+3. _(system)_ On every sign-in PutWiki refreshes the Student's Student Status and Participation and collects the Grade Distributions of the Courses they took part in. **[UC-23 Refresh Student Data](./requirements/functional.md#uc-23-refresh-student-data)**
 4. After their first sign-in the Student goes through Onboarding, where they can set their Nickname or skip it. **[UC-02 Complete Onboarding](./requirements/functional.md#uc-02-complete-onboarding), [UC-14 Set Nickname](./requirements/functional.md#uc-14-set-nickname)**
 5. The Student lands on the Home Page and continues with BC2 or BC3.
 6. The Student signs out when they are done. **[UC-03 Sign out](./requirements/functional.md#uc-03-sign-out)**
@@ -54,6 +54,7 @@ Conventions:
 - A person whom USOS does not report as an Active Student and who has no Account gets no Account and is told why.
 - A Former Student who already has an Account signs in and can read and delete their own content, but cannot publish.
 - If USOS is unavailable, nobody can sign in. The Welcome Page says so.
+- A session ends at the latest 30 days after sign-in. The Student signs in through USOS again, which refreshes their data.
 
 ---
 
@@ -76,12 +77,12 @@ Conventions:
 ## BC3 Sharing experience
 
 **Goal:** A Student passes on what the classes they took part in were really like, so that others can benefit.
-**Primary actor:** Active Student. **Supporting actor:** USOS.
+**Primary actor:** Active Student.
 **Trigger:** The Student has taken part in classes of a Course, during or after the Term.
 
 1. The Student opens the Course Profile of a Course they took part in.
 2. The Student rates the Teaching Assignment they took part in. **[UC-11 Rate Teaching Assignment](./requirements/functional.md#uc-11-rate-teaching-assignment)**
-3. The Student writes an Opinion about that Teaching Assignment. PutWiki checks with USOS that the Student took part in it and runs the Content Check before publishing it. **[UC-09 Publish Opinion](./requirements/functional.md#uc-09-publish-opinion)**
+3. The Student writes an Opinion about that Teaching Assignment. PutWiki checks the Student's Participation in it and runs the Content Check before publishing it. **[UC-09 Publish Opinion](./requirements/functional.md#uc-09-publish-opinion)**
 4. Other Students read the Opinion and Vote on it. **[UC-12 Vote on Opinion](./requirements/functional.md#uc-12-vote-on-opinion)**
 5. The author can later delete the Opinion, for example to fix a mistake, and write a new one. **[UC-10 Delete own Opinion](./requirements/functional.md#uc-10-delete-own-opinion)**
 
@@ -90,7 +91,7 @@ Conventions:
 **Variations:**
 
 - A Student without a Nickname must set one before publishing an Opinion. **[UC-14 Set Nickname](./requirements/functional.md#uc-14-set-nickname)**
-- A Student who did not take part in the Teaching Assignment, has a Posting Restriction or is a Former Student cannot publish and is told why.
+- A Student without Participation in the Teaching Assignment, with a Posting Restriction or who is a Former Student cannot publish and is told why. A Student who took part but whose Participation PutWiki does not know yet signs in through USOS again, which refreshes it.
 - An Opinion that fails the Content Check is not published. The Student sees the reason and can correct the Opinion.
 
 ---
@@ -137,7 +138,7 @@ Conventions:
 1. _(system)_ At the start of each Term PutWiki runs a Data Import of Courses, Teaching Assignments and Lecturers. An Administrator can also run it on request. **[UC-22 Import Data](./requirements/functional.md#uc-22-import-data)**
 2. _(system)_ Courses and Teaching Assignments that are not taught in the current Academic Year become Inactive. They are never deleted, and their Opinions stay visible.
 3. _(system)_ PutWiki refreshes Lecturers' contact data and consultation hours at least daily. This is part of [UC-22](./requirements/functional.md#uc-22-import-data).
-4. _(system)_ Each time a Student signs in, PutWiki collects the Grade Distributions of the Courses they took part in. **[UC-23 Collect Grade Distributions](./requirements/functional.md#uc-23-collect-grade-distributions)**
+4. _(system)_ Each time a Student signs in, PutWiki collects the Grade Distributions of the Courses they took part in. **[UC-23 Refresh Student Data](./requirements/functional.md#uc-23-refresh-student-data)**
 5. When a Lecturer asks by email to hide or correct their data, an Administrator hides it and explains that corrections must be made in the official PUT sources, from which the next Data Import takes them. **[UC-24 Hide Lecturer Data](./requirements/functional.md#uc-24-hide-lecturer-data)**
 
 **Outcome:** Course Profiles and Lecturer Profiles show current official data, each with the date of its last update.

@@ -136,6 +136,10 @@ _Avoid_: Graduate, alumnus, inactive user
 Whether a **Student** is an **Active Student** or a **Former Student**, as last reported by USOS. It is independent of any **Posting Restriction**.
 _Avoid_: Student standing, account status, account state
 
+**Participation** _(udział w zajęciach)_:
+The fact that a **Student** was in a **Class Group** of a **Teaching Assignment**, in any **Academic Year**, as reported by USOS. A **Student** may publish an **Opinion** or a **Rating** only about a **Teaching Assignment** they have **Participation** in.
+_Avoid_: Enrolment, attendance, registration
+
 **Sign-in Method** _(metoda logowania)_:
 A way a person proves they own an **Account**. USOS is the only one an **Account** can be created with; others can only be added to an existing **Account**.
 _Avoid_: Login provider, identity provider
