@@ -134,12 +134,11 @@ Conventions:
 
 **Goal:** Official information about Courses, Teaching Assignments and Lecturers stays accurate without anyone maintaining it by hand.
 **Primary actors:** Scheduler, Administrator. **Supporting actor:** USOS.
-**Trigger:** A new Term starts, a scheduled refresh is due, a Student signs in, or a Lecturer asks for a correction.
+**Trigger:** The daily Data Import is due, a Student signs in, or a Lecturer asks for a correction.
 
-1. _(system)_ At the start of each Term PutWiki runs a Data Import of Courses, Teaching Assignments and Lecturers. An Administrator can also run it on request. **[UC-22 Import Data](./requirements/functional.md#uc-22-import-data)**
+1. _(system)_ Every day PutWiki runs a Data Import of Courses, Teaching Assignments and Lecturers, including Lecturers' contact data and consultation hours. The first Data Import of a Study Programme also reads the previous Academic Year. An Administrator can also run it on request. **[UC-22 Import Data](./requirements/functional.md#uc-22-import-data)**
 2. _(system)_ Courses and Teaching Assignments that are not taught in the current Academic Year become Inactive, and so do Lecturers who no longer teach any of them. They are never deleted, and their Opinions stay visible.
-3. _(system)_ PutWiki refreshes Lecturers' contact data and consultation hours at least daily. This is part of [UC-22](./requirements/functional.md#uc-22-import-data).
-4. _(system)_ Each time a Student signs in, PutWiki collects the Grade Distributions of the Courses they took part in. **[UC-23 Refresh Student Data](./requirements/functional.md#uc-23-refresh-student-data)**
-5. When a Lecturer asks by email to hide or correct their data, an Administrator hides it and explains that corrections must be made in the official PUT sources, from which the next Data Import takes them. **[UC-24 Hide Lecturer Data](./requirements/functional.md#uc-24-hide-lecturer-data)**
+3. _(system)_ Each time a Student signs in, PutWiki collects the Grade Distributions of the Courses they took part in. **[UC-23 Refresh Student Data](./requirements/functional.md#uc-23-refresh-student-data)**
+4. When a Lecturer asks by email to hide or correct their data, an Administrator hides it and explains that corrections must be made in the official PUT sources, from which the next Data Import takes them. **[UC-24 Hide Lecturer Data](./requirements/functional.md#uc-24-hide-lecturer-data)**
 
-**Outcome:** Course Profiles and Lecturer Profiles show current official data, each with the date of its last update.
+**Outcome:** Course Profiles and Lecturer Profiles show current official data, each with the date of the last Data Import that checked it.
