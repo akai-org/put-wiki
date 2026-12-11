@@ -19,6 +19,7 @@ The figures below are based on these assumptions. If an assumption stops holding
 - **A1 Users:** up to 1500 potential users in the MVP (Informatyka, first-cycle, both Study Modes).
 - **A2 Peak load:** up to 100 Students signed in at the same time, during the exam session.
 - **A3 Hosting:** production runs on a single Raspberry Pi behind Cloudflare. See [deployment](../../architecture/deployment.md).
+- **A4 Study Programmes:** the MVP has 2 Study Programmes in scope (`S1Inf1` and `N1Inf1`). NFR-35 is reviewed whenever Study Programmes are added.
 
 ---
 
@@ -31,11 +32,11 @@ The Teaching Assignments of the current Term MUST be in PutWiki at the latest 7 
 - **Verification:** the Data Import summary on the 7th day of the Term.
 - **Priority:** Must.
 
-### NFR-02 Lecturer data is fresh
+### NFR-02 Official data is fresh
 
-PutWiki MUST refresh Lecturers' contact data and consultation hours at least once a day, and Course Profiles and Lecturer Profiles MUST show the date of the last update of their official data.
+PutWiki MUST run a Data Import at least once a day, and Course Profiles and Lecturer Profiles MUST show the date of the last Data Import that checked their official data, whether or not it changed.
 
-- **Verification:** the date of the last update shown on a Lecturer Profile is never older than 24 hours while the daily refresh succeeds.
+- **Verification:** the date shown on a Course Profile and a Lecturer Profile is never older than 24 hours while the daily Data Import succeeds.
 - **Priority:** Must.
 
 ## Performance efficiency
@@ -66,6 +67,13 @@ The largest element of each page MUST be displayed within 2.5 seconds (Largest C
 The part of signing in that PutWiki performs, not counting the time spent at USOS, MUST take at most 2 seconds.
 
 - **Verification:** server-side timing of the sign-in callback.
+- **Priority:** Should.
+
+### NFR-35 Data Import duration
+
+A Data Import of all Study Programmes in scope (A4) MUST finish between 01:00 and 05:00 and MUST NOT exceed the limits of the USOS API.
+
+- **Verification:** the start and end times in the Data Import summaries, and the absence of USOS API limit errors in them.
 - **Priority:** Should.
 
 ## Compatibility
