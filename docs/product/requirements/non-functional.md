@@ -197,14 +197,19 @@ PutWiki MUST be reachable only over HTTPS. Session tokens MUST be kept only in H
 
 ### NFR-24 Request limits
 
-PutWiki MUST limit how often one Account can Publish and how often one IP address can start signing in, so that a single client cannot flood it. The limits on Publishing Opinions are in [BR-26](./business-rules.md#br-26-daily-limit).
+PutWiki MUST limit how often one Account can Publish or Report and how often one IP address can start signing in, so that a single client cannot flood it:
+
+- one Account: at most 100 Votes per hour, 30 Ratings given or changed per hour and 20 Reports per 24 hours,
+- one IP address: at most 10 sign-ins started per minute.
+
+The limit on Opinions is in [BR-26](./business-rules.md#br-26-daily-limit). Reports that stay within these limits but are unfounded are accepted in the MVP: Administrators dismiss them ([UC-18](./functional.md#uc-18-review-report)). The limits MAY be adjusted after the load test of NFR-03.
 
 - **Verification:** automated tests that exceed each limit.
 - **Priority:** Must.
 
 ### NFR-25 Audit log of Administrator actions
 
-PutWiki MUST record every decision on a Report, Removal, restored Opinion, Posting Restriction imposed or lifted, Data Import started on request and Lecturer data hidden or shown again, with its date, the Administrator's Account and the subject of the action.
+PutWiki MUST record every decision on a Report, Removal, restored Opinion, Posting Restriction imposed or lifted, Data Import started on request and Lecturer data hidden or shown again, with its date, the Administrator's Account and the subject of the action. PutWiki MUST let Administrators read the audit log.
 
 - **Verification:** automated tests of each Administrator use case ([UC-18](./functional.md#uc-18-review-report) to [UC-22](./functional.md#uc-22-import-data), [UC-24](./functional.md#uc-24-hide-lecturer-data), [UC-25](./functional.md#uc-25-restore-opinion)).
 - **Priority:** Must.
