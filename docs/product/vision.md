@@ -35,7 +35,7 @@ Information about courses and lecturers at PUT is fragmented across official pag
 These principles settle scope questions that the requirements do not answer directly.
 
 1. **Official information is imported or linked, never rewritten.** PutWiki shows official data taken from PUT sources and links to official pages for anything binding, such as course ECTS cards and regulations. It does not edit official data by hand.
-2. **Pseudonymity comes first.** PutWiki stores no data that identifies a person. Students appear only under their Nickname, and nothing on a Public Profile should make it possible to work out who they are.
+2. **Pseudonymity comes first.** PutWiki stores no data that identifies a Student. Students appear only under their Nickname, and nothing on a Public Profile should make it possible to work out who they are.
 3. **Experience is tied to what a Student actually attended.** Opinions and Ratings are about a Teaching Assignment, and PutWiki accepts them only from authors whose Participation in it USOS reported.
 4. **Moderation stays light.** Automatic Content Checks and Reports from Students do most of the work, so a small team of Administrators can keep up.
 5. **PutWiki is for PUT students only.** Everything except the Welcome Page requires signing in through USOS.
