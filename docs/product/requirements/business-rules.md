@@ -263,21 +263,13 @@ PutWiki MUST NOT import a Course that the configuration lists as excluded. A Cou
 
 When a Data Import updates a Lecturer, PutWiki MUST keep hidden every piece of their data that an Administrator hid, until an Administrator shows it again.
 
-### BR-48 Grade Distributions are not linked to Students
-
-PutWiki MUST NOT store which Student a Grade Distribution was collected through.
-
 ### BR-49 Showing Grade Distributions
 
-PutWiki MUST show Grade Distributions and Pass Rates separately for each Class Type of a Course and each Academic Year, starting with the latest Academic Year. PutWiki MUST NOT merge Grade Distributions of different Academic Years.
-
-### BR-57 Grade Distribution threshold
-
-PutWiki MUST NOT show a Grade Distribution or its Pass Rate if it covers fewer than 5 grades. Until then it MUST show only that there are not enough grades.
+PutWiki MUST show each Grade Distribution separately, with its Class Type, the type of its Exam Report and its Term, grouped by Academic Year starting with the latest. PutWiki MUST NOT merge Grade Distributions, because USOS publishes them only as percentages.
 
 ### BR-50 Pass Rate
 
-The Pass Rate MUST be the share of grades in a Grade Distribution that USOS's grading scale marks as passing.
+The Pass Rate MUST be the sum of the percentages of the grades in a Grade Distribution that USOS's grading scale marks as passing, at most 100%. Absence (NB) and an incomplete grade (NK) MUST count as not passing.
 
 ## Search
 
