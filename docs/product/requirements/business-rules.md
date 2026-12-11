@@ -103,7 +103,7 @@ PutWiki MUST NOT let anyone change the text of a published Opinion.
 
 ### BR-19 What an Opinion shows
 
-PutWiki MUST show an Opinion with its text, its author's Nickname, its publication date, its Vote balance and its Teaching Assignment (Course, Class Type and Lecturer). PutWiki MUST NOT show the Academic Year in which the author took part.
+PutWiki MUST show an Opinion with its text, its author's Nickname, the month and year of its publication, its Vote balance and its Teaching Assignment (Course, Class Type and Lecturer). PutWiki MUST NOT show the exact publication date or the Academic Year in which the author took part.
 
 ### BR-20 Opinions about Inactive Teaching Assignments
 
@@ -175,7 +175,7 @@ The Vote balance of an Opinion MUST be its number of up Votes minus its number o
 
 ### BR-35 What a Public Profile shows
 
-A Public Profile MUST show only the Nickname, the date the Account was created, the number of published Opinions and the sum of their Vote balances. Only Opinions visible to all Students count: removed Opinions and Opinions kept under BR-37 do not. It MUST NOT list the Student's Opinions or Ratings.
+A Public Profile MUST show only the Nickname, the month and year the Account was created, the number of published Opinions and the sum of their Vote balances. Only Opinions visible to all Students count: removed Opinions and Opinions kept under BR-37 do not. It MUST NOT list the Student's Opinions or Ratings.
 
 ## Deletion and retention
 
