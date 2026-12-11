@@ -69,7 +69,7 @@ _Avoid_: Sync, scraping, crawl
 ## Pages
 
 **Welcome Page** _(strona powitalna)_:
-The only page a **Visitor** can see; it invites them to sign in through USOS.
+The only page a **Visitor** can see; it invites them to sign in through USOS and tells them what PutWiki offers, how it treats their data and how to contact the team.
 _Avoid_: Landing page, home page
 
 **Home Page** _(strona główna)_:
@@ -113,7 +113,7 @@ _Avoid_: Success rate, pass percentage
 ## Accounts
 
 **Visitor** _(gość)_:
-A person who has not signed in. A **Visitor** sees only the invitation to sign in.
+A person who has not signed in. A **Visitor** sees only the **Welcome Page**.
 _Avoid_: Guest, anonymous user
 
 **Account** _(konto)_:

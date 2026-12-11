@@ -16,7 +16,7 @@ Conventions:
 
 The figures below are based on these assumptions. If an assumption stops holding, the requirements that rely on it are reviewed.
 
-- **A1 Users:** up to 1500 potential users in the MVP (Informatyka, first-cycle, both Study Modes).
+- **A1 Users:** up to 500 potential users in the MVP (Informatyka, first-cycle, both Study Modes). Any PUT student can sign in, but only these Study Programmes have data in the MVP, so few others are expected.
 - **A2 Peak load:** up to 100 Students signed in at the same time, during the exam session.
 - **A3 Hosting:** production runs on a single Raspberry Pi behind Cloudflare. See [deployment](../../architecture/deployment.md).
 - **A4 Study Programmes:** the MVP has 2 Study Programmes in scope (`S1Inf1` and `N1Inf1`). NFR-35 is reviewed whenever Study Programmes are added.
@@ -184,7 +184,7 @@ PutWiki MUST NOT store a Student's name, surname, student number, email address 
 
 ### NFR-21 Protecting the pseudonym
 
-No interface of PutWiki, including those for Administrators, MUST reveal data that links an Account to a person. The secret key used to derive Account identities from USOS identifiers MUST be stored only in the production secrets and MUST be known to at most 2 members of the project team.
+PutWiki MUST NOT reveal data that links an Account to a person through any of its interfaces, including those for Administrators. The secret key used to derive Pseudonymous Identities from USOS identifiers MUST be stored only in the production secrets and MUST be known to at most 2 members of the project team.
 
 - **Verification:** code review of Administrator endpoints, and a list of key holders kept by the team.
 - **Priority:** Must.
@@ -265,7 +265,7 @@ Adding a Sign-in Method other than USOS MUST NOT require changing existing Accou
 
 ### NFR-31 Privacy information
 
-Before a Visitor signs in for the first time, the Welcome Page MUST tell them: who the data controller is and how to contact them, which data PutWiki processes and why, that Students are pseudonymous rather than anonymous, how long data is kept, including that a Posting Restriction outlives a deleted Account for up to 6 months, and their rights under the GDPR.
+Before a Visitor signs in for the first time, the Welcome Page MUST tell them: who the data controller is and how to contact them, which data PutWiki processes and why, that Students are pseudonymous rather than anonymous, how long data is kept, including that a Posting Restriction outlives a deleted Account for up to 6 months, that a deleted Opinion under an unresolved Report is kept for up to 30 days, that a removed Opinion is kept for 6 months, and that unresolved Reports of a deleted Account are kept until they are resolved, and their rights under the GDPR.
 
 - **Verification:** review of the Welcome Page against GDPR articles 13 and 14.
 - **Priority:** Must.
