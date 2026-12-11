@@ -443,7 +443,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Main scenario**
 
 1. The Administrator asks for unresolved Reports.
-2. PutWiki lists them, oldest first, each with the Opinion, the reason categories, the descriptions and the number of Reports about the Opinion.
+2. PutWiki lists them, oldest first, each with the Opinion, the reason categories, the descriptions and the number of Reports about the Opinion. Reports about the Administrator's own Opinions are left out.
 3. The Administrator chooses a Report and decides to dismiss it.
 4. PutWiki resolves all unresolved Reports about the Opinion as dismissed and records the decision.
 
@@ -452,7 +452,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **3a.** The Administrator decides the Opinion must go: they remove it ([UC-19](#uc-19-remove-opinion)).
 - **3b.** The author has deleted the Opinion meanwhile: PutWiki still shows it to the Administrator. Whatever the decision, PutWiki erases the Opinion once the Report is resolved.
 
-**Business rules:** [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-40](./business-rules.md#br-40-resolving-reports), [BR-43](./business-rules.md#br-43-acting-through-content-only).
+**Business rules:** [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-40](./business-rules.md#br-40-resolving-reports), [BR-43](./business-rules.md#br-43-acting-through-content-only), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation).
 
 ### UC-19 Remove Opinion
 
@@ -469,7 +469,11 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 4. PutWiki shows the author on their Account that the Opinion was removed and why.
 5. PutWiki resolves all unresolved Reports about the Opinion as upheld and records the decision.
 
-**Business rules:** [BR-17](./business-rules.md#br-17-removal-closes-the-teaching-assignment), [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-40](./business-rules.md#br-40-resolving-reports), [BR-41](./business-rules.md#br-41-reason-for-removal), [BR-43](./business-rules.md#br-43-acting-through-content-only).
+**Extensions**
+
+- **1a.** The Opinion is the Administrator's own: PutWiki refuses. Another Administrator must decide.
+
+**Business rules:** [BR-17](./business-rules.md#br-17-removal-closes-the-teaching-assignment), [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-40](./business-rules.md#br-40-resolving-reports), [BR-41](./business-rules.md#br-41-reason-for-removal), [BR-43](./business-rules.md#br-43-acting-through-content-only), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation).
 
 ### UC-20 Impose Posting Restriction
 
@@ -488,8 +492,9 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Extensions**
 
 - **1a.** The Student already has a Posting Restriction: PutWiki says so.
+- **1b.** The author of the Opinion is the Administrator: PutWiki refuses.
 
-**Business rules:** [BR-04](./business-rules.md#br-04-publishing-eligibility), [BR-42](./business-rules.md#br-42-posting-restriction), [BR-43](./business-rules.md#br-43-acting-through-content-only).
+**Business rules:** [BR-04](./business-rules.md#br-04-publishing-eligibility), [BR-42](./business-rules.md#br-42-posting-restriction), [BR-43](./business-rules.md#br-43-acting-through-content-only), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation).
 
 ### UC-21 Lift Posting Restriction
 
@@ -505,7 +510,11 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 3. The Administrator lifts one of them.
 4. PutWiki removes the Posting Restriction and records the decision.
 
-**Business rules:** [BR-42](./business-rules.md#br-42-posting-restriction), [BR-43](./business-rules.md#br-43-acting-through-content-only).
+**Extensions**
+
+- **3a.** The Posting Restriction is the Administrator's own: PutWiki refuses. Another Administrator must lift it.
+
+**Business rules:** [BR-42](./business-rules.md#br-42-posting-restriction), [BR-43](./business-rules.md#br-43-acting-through-content-only), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation).
 
 ---
 
@@ -533,7 +542,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **1b.** The Scheduler starts the daily refresh: PutWiki updates only the Lecturers' contact data and consultation hours (steps 3–4 and 6).
 - **2a.** A source is unavailable: PutWiki stops the Data Import without changing anything and records the error. The next scheduled run retries.
 
-**Business rules:** [BR-44](./business-rules.md#br-44-course-identity-on-import), [BR-45](./business-rules.md#br-45-inactive-instead-of-deleted), [BR-46](./business-rules.md#br-46-which-lecturers-are-imported), [BR-47](./business-rules.md#br-47-hidden-lecturer-data-stays-hidden).
+**Business rules:** [BR-44](./business-rules.md#br-44-course-identity-on-import), [BR-45](./business-rules.md#br-45-inactive-instead-of-deleted), [BR-46](./business-rules.md#br-46-which-lecturers-are-imported), [BR-47](./business-rules.md#br-47-hidden-lecturer-data-stays-hidden), [BR-54](./business-rules.md#br-54-independent-roles).
 
 ### UC-23 Refresh Student Data
 
@@ -580,7 +589,7 @@ Included in [UC-01](#uc-01-sign-in-with-usos).
 
 - **2a.** The Lecturer asks to show the data again: the Administrator shows it, and PutWiki records the decision.
 
-**Business rules:** [BR-47](./business-rules.md#br-47-hidden-lecturer-data-stays-hidden).
+**Business rules:** [BR-47](./business-rules.md#br-47-hidden-lecturer-data-stays-hidden), [BR-54](./business-rules.md#br-54-independent-roles).
 
 ---
 

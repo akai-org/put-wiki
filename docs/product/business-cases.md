@@ -17,7 +17,7 @@ Conventions:
 |---|---|---|
 | Visitor | Person | Someone who has not signed in. |
 | Student | Person | An Active Student or a Former Student, signed in with their Account. |
-| Administrator | Person | A Student with the administrator role who moderates content and maintains data. |
+| Administrator | Person | A person whose Account has the administrator role, who moderates content and maintains data. The role does not depend on their Student Status. |
 | USOS | External system | PUT's student information system. It signs people in and provides Student Status, Participation, Grade Distributions and official data about Courses and Lecturers. |
 | Scheduler | Time | Starts work that PutWiki runs on a schedule. |
 
