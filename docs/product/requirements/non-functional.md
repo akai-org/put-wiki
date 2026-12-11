@@ -271,3 +271,11 @@ Every Student MUST be able to Report an Opinion ([UC-17](./functional.md#uc-17-r
 
 - **Verification:** review of [UC-17](./functional.md#uc-17-report-opinion), [UC-19](./functional.md#uc-19-remove-opinion) and [UC-20](./functional.md#uc-20-impose-posting-restriction) and of the Welcome Page.
 - **Priority:** Must.
+
+### NFR-34 Lecturer data
+
+PutWiki shows Lecturers' data that it takes from USOS, not from the Lecturers themselves. The Welcome Page MUST tell Lecturers which of their data PutWiki shows, where it comes from and why, and that they can ask through the contact email address to have it hidden ([UC-24](./functional.md#uc-24-hide-lecturer-data)).
+
+- **Verification:** review of the Welcome Page against GDPR article 14.
+- **Priority:** Must.
+- **Status:** open: the legal basis for showing Lecturer data is settled with PUT's data protection officer, together with NFR-31.
