@@ -87,7 +87,7 @@ If a Student without Participation in a Teaching Assignment tries to Publish an 
 
 ### BR-53 Participation refresh
 
-When a Student signs in, PutWiki MUST record their Participation in every Teaching Assignment of the Class Groups that USOS reports for them. PutWiki MUST keep Participation that USOS no longer reports, and MUST NOT store the Class Group or the Academic Year of a Participation.
+When a Student signs in, PutWiki MUST record their Participation in every Teaching Assignment in PutWiki to which a Class Group that USOS reports for them belongs. A Class Group of a Teaching Assignment that is not in PutWiki gives no Participation. PutWiki MUST keep Participation that USOS no longer reports, and MUST NOT store the Class Group or the Academic Year of a Participation.
 
 ### BR-16 One Opinion per Teaching Assignment
 
@@ -189,7 +189,7 @@ If an Opinion is deleted by its author, or together with their Account, while a 
 
 ### BR-38 Keeping removed Opinions
 
-PutWiki MUST keep a removed Opinion visible only to its author and to Administrators for 6 months after the Removal, and MUST erase it afterwards, or earlier if its author deletes their Account. This does not apply to an Opinion its author deleted before the Removal: PutWiki MUST erase it as BR-37 states.
+PutWiki MUST keep a removed Opinion visible only to its author and to Administrators for 6 months after the Removal, and MUST erase it afterwards, or earlier if its author deletes their Account. PutWiki MUST NOT let the author delete a removed Opinion on its own. This does not apply to an Opinion its author deleted before the Removal: PutWiki MUST erase it as BR-37 states.
 
 ### BR-56 Posting Restriction outlives the Account
 
