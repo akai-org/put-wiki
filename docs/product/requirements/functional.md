@@ -561,10 +561,10 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 1. The Scheduler starts a Data Import, once a day.
 2. PutWiki reads from official PUT sources the Courses of the Study Programmes in scope, except the excluded ones, with their ECTS points, Class Types, hours and links to their official pages in USOS.
-3. PutWiki reads the Class Groups of the current and the previous Term with their Lecturers, leaving out exams and internships, and from them the Teaching Assignments.
+3. PutWiki reads the Class Groups of the current Term and the two Terms before it with their Lecturers, leaving out exams and internships, and from them the Teaching Assignments.
 4. PutWiki creates new Courses, Teaching Assignments and Lecturers and updates existing ones. Whether a Course is taught in winter Terms, summer Terms or both follows from the Terms of its Class Groups.
 5. PutWiki reads the Exam Reports of the Courses in the same Terms and stores the Grade Distribution of each, replacing an earlier copy of the same Exam Report.
-6. PutWiki marks Teaching Assignments without a Class Group in either of those Terms as Inactive, together with Courses and Lecturers all of whose Teaching Assignments are Inactive, and marks those taught again as active.
+6. PutWiki marks Teaching Assignments without a Class Group in any of those Terms as Inactive, together with Courses and Lecturers all of whose Teaching Assignments are Inactive, and marks those taught again as active.
 7. PutWiki records a summary of the Data Import: what was created, updated and marked Inactive, and any errors.
 
 **Extensions**
