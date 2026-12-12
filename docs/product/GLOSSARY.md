@@ -117,7 +117,7 @@ A person who has not signed in. A **Visitor** sees only the **Welcome Page**.
 _Avoid_: Guest, anonymous user
 
 **Account** _(konto)_:
-A person's identity in PutWiki, created on their first sign-in through USOS, which is allowed only to an **Active Student**. It never holds data that identifies the person.
+A person's identity in PutWiki, created on their first sign-in through USOS, which is allowed only to an **Active Student**. It holds no name, contact data or USOS identifier of the person.
 _Avoid_: User, student account, private profile
 
 **Pseudonymous Identity** _(tożsamość pseudonimowa)_:

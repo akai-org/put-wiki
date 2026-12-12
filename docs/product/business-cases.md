@@ -47,7 +47,7 @@ Conventions:
 5. The Student lands on the Home Page and continues with BC2 or BC3.
 6. The Student signs out when they are done. **[UC-03 Sign out](./requirements/functional.md#uc-03-sign-out)**
 
-**Outcome:** The Student has an Account that holds no data identifying them.
+**Outcome:** The Student has an Account that holds no name, contact data or USOS identifier of theirs.
 
 **Variations:**
 
@@ -86,7 +86,7 @@ Conventions:
 4. Other Students read the Opinion and Vote on it. **[UC-12 Vote on Opinion](./requirements/functional.md#uc-12-vote-on-opinion)**
 5. The author can later delete the Opinion, for example to fix a mistake, and write a new one. **[UC-10 Delete own Opinion](./requirements/functional.md#uc-10-delete-own-opinion)**
 
-**Outcome:** The Opinion and the Rating are visible to all Students on the Course Profile and on the Lecturer Profile.
+**Outcome:** The Opinion is visible to all Students on the Course Profile and on the Lecturer Profile, and the Rating counts towards the averages shown there.
 
 **Variations:**
 
