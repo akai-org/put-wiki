@@ -196,6 +196,10 @@ _Avoid_: Flag, complaint, notice
 An **Administrator**'s decision to take down an **Opinion**; its author sees that it was removed and why. An **Administrator** can undo it while the **Opinion** is kept, which restores the **Opinion**.
 _Avoid_: Moderation, ban, deletion (deletion is what an author does to their own **Opinion**)
 
+**Nickname Reset** _(reset pseudonimu)_:
+An **Administrator**'s decision to take a **Student**'s **Nickname** away; the **Student** sees it and why, and can set a new **Nickname** at once.
+_Avoid_: Nickname removal, rename, nickname ban
+
 **Posting Restriction** _(blokada publikowania)_:
 An **Administrator**'s decision that a **Student** may not **Publish** until a set end date, at most 6 months ahead, or until it is lifted earlier; the **Student** sees it, why and until when. Deleting the **Account** does not end it.
 _Avoid_: Ban, ban flag, suspension

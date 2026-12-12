@@ -38,6 +38,7 @@ Conventions:
 | [UC-20 Impose Posting Restriction](#uc-20-impose-posting-restriction) | BC5 | Administrator |
 | [UC-21 Lift Posting Restriction](#uc-21-lift-posting-restriction) | BC5 | Administrator |
 | [UC-25 Restore Opinion](#uc-25-restore-opinion) | BC5 | Administrator |
+| [UC-26 Reset Nickname](#uc-26-reset-nickname) | BC5 | Administrator |
 | [UC-22 Import Data](#uc-22-import-data) | BC6 | Scheduler, Administrator |
 | [UC-23 Refresh Student Data](#uc-23-refresh-student-data) | BC6 | PutWiki (included in UC-01) |
 | [UC-24 Hide Lecturer Data](#uc-24-hide-lecturer-data) | BC6 | Administrator |
@@ -178,7 +179,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Extensions**
 
 - **1a.** There are no Opinions: PutWiki says so.
-- **4a.** The Student opens the author's Public Profile ([UC-15](#uc-15-view-public-profile)).
+- **4a.** The Student opens the author's Public Profile ([UC-15](#uc-15-view-public-profile)), unless the author has no Nickname after a Nickname Reset ([UC-26](#uc-26-reset-nickname)).
 - **4b.** The Student Votes on the Opinion ([UC-12](#uc-12-vote-on-opinion)).
 - **4c.** The Student Reports the Opinion ([UC-17](#uc-17-report-opinion)).
 
@@ -339,7 +340,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Main scenario**
 
 1. The Student opens their Account.
-2. PutWiki shows their Nickname, or that none is set, the date the Account was created and their Student Status.
+2. PutWiki shows their Nickname, or that none is set, the date the Account was created and their Student Status. After a Nickname Reset it shows the reason category and the contact email address for asking for a review.
 3. PutWiki shows their Posting Restriction with its reason and end date, if they have one.
 4. PutWiki shows their Opinions, including removed ones with the reason category of the Removal and the contact email address for asking for a review, and marks restored ones.
 5. PutWiki shows their Ratings.
@@ -352,7 +353,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **5a.** The Student withdraws a Rating ([UC-11](#uc-11-rate-teaching-assignment)).
 - **6a.** The Student deletes their Account ([UC-16](#uc-16-delete-account)).
 
-**Business rules:** [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-40](./business-rules.md#br-40-resolving-reports), [BR-41](./business-rules.md#br-41-reason-for-removal), [BR-42](./business-rules.md#br-42-posting-restriction), [BR-61](./business-rules.md#br-61-restoring-a-removed-opinion).
+**Business rules:** [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-40](./business-rules.md#br-40-resolving-reports), [BR-41](./business-rules.md#br-41-reason-for-removal), [BR-42](./business-rules.md#br-42-posting-restriction), [BR-61](./business-rules.md#br-61-restoring-a-removed-opinion), [BR-64](./business-rules.md#br-64-nickname-reset).
 
 ### UC-14 Set Nickname
 
@@ -374,7 +375,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **1a.** The Student is a Former Student: PutWiki refuses.
 - **2a.** The format is wrong or the Nickname contains a forbidden word: PutWiki tells the Student what is wrong.
 - **3a.** Another Account has the Nickname: PutWiki tells the Student it is taken.
-- **4a.** The Student changed their Nickname less than 30 days ago: PutWiki tells them from which day they can change it. Setting the first Nickname is always possible.
+- **4a.** The Student changed their Nickname less than 30 days ago: PutWiki tells them from which day they can change it. Setting the first Nickname, or a Nickname after a Nickname Reset, is always possible.
 
 **Business rules:** [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-08](./business-rules.md#br-08-nickname-format), [BR-09](./business-rules.md#br-09-nickname-uniqueness), [BR-10](./business-rules.md#br-10-nickname-change-frequency), [BR-11](./business-rules.md#br-11-nickname-cannot-be-removed), [BR-12](./business-rules.md#br-12-current-nickname-is-shown), [BR-24](./business-rules.md#br-24-no-forbidden-words).
 
@@ -545,6 +546,28 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **3a.** The Opinion is the Administrator's own: PutWiki refuses. Another Administrator must decide.
 
 **Business rules:** [BR-17](./business-rules.md#br-17-removal-closes-the-teaching-assignment), [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-43](./business-rules.md#br-43-no-lookup-by-personal-data), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation), [BR-61](./business-rules.md#br-61-restoring-a-removed-opinion).
+
+### UC-26 Reset Nickname
+
+- **Goal:** An Administrator takes away a Nickname that breaks the rules.
+- **Actors:** Administrator (primary).
+- **Preconditions:** The Administrator is signed in and reads an Opinion of the Student, either from a Report or published on a profile.
+- **Outcome:** The Student has no Nickname and knows why and how to ask for a review. Until they set a new one, their Opinions show that an Administrator reset their Nickname.
+
+**Main scenario**
+
+1. The Administrator chooses to reset the Nickname of the author of an Opinion.
+2. The Administrator chooses the reason category.
+3. PutWiki takes the Nickname away from the Student's Account, makes it free for others and records the decision.
+4. PutWiki shows on the Student's Opinions that an Administrator reset their Nickname, without a link to their Public Profile.
+5. PutWiki shows the Student on their Account that their Nickname was reset, why, and the contact email address for asking for a review.
+
+**Extensions**
+
+- **1a.** The author of the Opinion is the Administrator: PutWiki refuses. Another Administrator must decide.
+- **1b.** The author's Nickname has already been reset and they have not set a new one: PutWiki says so.
+
+**Business rules:** [BR-12](./business-rules.md#br-12-current-nickname-is-shown), [BR-43](./business-rules.md#br-43-no-lookup-by-personal-data), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation), [BR-64](./business-rules.md#br-64-nickname-reset).
 
 ---
 

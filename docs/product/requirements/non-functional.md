@@ -217,9 +217,9 @@ The limit on Opinions is in [BR-26](./business-rules.md#br-26-daily-limit). Repo
 
 ### NFR-25 Audit log of Administrator actions
 
-PutWiki MUST record every decision on a Report, Removal, restored Opinion, Posting Restriction imposed or lifted, Data Import started on request and Lecturer data hidden or shown again, with its date, the Administrator's Account and the subject of the action. PutWiki MUST let Administrators read the audit log.
+PutWiki MUST record every decision on a Report, Removal, restored Opinion, Nickname Reset, Posting Restriction imposed or lifted, Data Import started on request and Lecturer data hidden or shown again, with its date, the Administrator's Account and the subject of the action. PutWiki MUST let Administrators read the audit log.
 
-- **Verification:** automated tests of each Administrator use case ([UC-18](./functional.md#uc-18-review-report) to [UC-22](./functional.md#uc-22-import-data), [UC-24](./functional.md#uc-24-hide-lecturer-data), [UC-25](./functional.md#uc-25-restore-opinion)).
+- **Verification:** automated tests of each Administrator use case ([UC-18](./functional.md#uc-18-review-report) to [UC-22](./functional.md#uc-22-import-data), [UC-24](./functional.md#uc-24-hide-lecturer-data), [UC-25](./functional.md#uc-25-restore-opinion), [UC-26](./functional.md#uc-26-reset-nickname)).
 - **Priority:** Must.
 
 ## Maintainability
@@ -280,9 +280,9 @@ When a Student deletes their Account, PutWiki MUST erase their data from the dat
 
 ### NFR-33 Notice and action
 
-Every Student MUST be able to Report an Opinion ([UC-17](./functional.md#uc-17-report-opinion)). The author of a removed Opinion and a restricted Student MUST be told the reason, and the author of a removed Opinion also where to ask for a review ([BR-41](./business-rules.md#br-41-reason-for-removal), [BR-42](./business-rules.md#br-42-posting-restriction)). Anyone without an Account MUST be able to report content through a contact email address shown on the Welcome Page.
+Every Student MUST be able to Report an Opinion ([UC-17](./functional.md#uc-17-report-opinion)). The author of a removed Opinion, a Student whose Nickname was reset and a restricted Student MUST be told the reason, and the first two also where to ask for a review ([BR-41](./business-rules.md#br-41-reason-for-removal), [BR-64](./business-rules.md#br-64-nickname-reset), [BR-42](./business-rules.md#br-42-posting-restriction)). Anyone without an Account MUST be able to report content through a contact email address shown on the Welcome Page.
 
-- **Verification:** review of [UC-17](./functional.md#uc-17-report-opinion), [UC-19](./functional.md#uc-19-remove-opinion) and [UC-20](./functional.md#uc-20-impose-posting-restriction) and of the Welcome Page.
+- **Verification:** review of [UC-17](./functional.md#uc-17-report-opinion), [UC-19](./functional.md#uc-19-remove-opinion), [UC-20](./functional.md#uc-20-impose-posting-restriction) and [UC-26](./functional.md#uc-26-reset-nickname) and of the Welcome Page.
 - **Priority:** Must.
 
 ### NFR-34 Lecturer data

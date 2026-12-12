@@ -29,7 +29,7 @@ Conventions:
 | [BC2 Researching a course](#bc2-researching-a-course) | Student | [UC-04](./requirements/functional.md#uc-04-find-course), [UC-05](./requirements/functional.md#uc-05-view-course-profile), [UC-06](./requirements/functional.md#uc-06-browse-opinions), [UC-07](./requirements/functional.md#uc-07-find-lecturer), [UC-08](./requirements/functional.md#uc-08-view-lecturer-profile) |
 | [BC3 Sharing experience](#bc3-sharing-experience) | Active Student | [UC-09](./requirements/functional.md#uc-09-publish-opinion), [UC-10](./requirements/functional.md#uc-10-delete-own-opinion), [UC-11](./requirements/functional.md#uc-11-rate-teaching-assignment), [UC-12](./requirements/functional.md#uc-12-vote-on-opinion) |
 | [BC4 Managing own account](#bc4-managing-own-account) | Student | [UC-13](./requirements/functional.md#uc-13-view-own-account), [UC-14](./requirements/functional.md#uc-14-set-nickname), [UC-15](./requirements/functional.md#uc-15-view-public-profile), [UC-16](./requirements/functional.md#uc-16-delete-account) |
-| [BC5 Moderating content](#bc5-moderating-content) | Student, Administrator | [UC-17](./requirements/functional.md#uc-17-report-opinion), [UC-18](./requirements/functional.md#uc-18-review-report), [UC-19](./requirements/functional.md#uc-19-remove-opinion), [UC-20](./requirements/functional.md#uc-20-impose-posting-restriction), [UC-21](./requirements/functional.md#uc-21-lift-posting-restriction), [UC-25](./requirements/functional.md#uc-25-restore-opinion) |
+| [BC5 Moderating content](#bc5-moderating-content) | Student, Administrator | [UC-17](./requirements/functional.md#uc-17-report-opinion), [UC-18](./requirements/functional.md#uc-18-review-report), [UC-19](./requirements/functional.md#uc-19-remove-opinion), [UC-20](./requirements/functional.md#uc-20-impose-posting-restriction), [UC-21](./requirements/functional.md#uc-21-lift-posting-restriction), [UC-25](./requirements/functional.md#uc-25-restore-opinion), [UC-26](./requirements/functional.md#uc-26-reset-nickname) |
 | [BC6 Keeping data current](#bc6-keeping-data-current) | Scheduler, Administrator | [UC-22](./requirements/functional.md#uc-22-import-data), [UC-23](./requirements/functional.md#uc-23-refresh-student-data), [UC-24](./requirements/functional.md#uc-24-hide-lecturer-data) |
 
 ---
@@ -114,15 +114,16 @@ Conventions:
 
 ## BC5 Moderating content
 
-**Goal:** Opinions stay lawful and civil while Administrators spend as little effort on them as possible.
+**Goal:** Opinions and Nicknames stay lawful and civil while Administrators spend as little effort on them as possible.
 **Primary actors:** Student, Administrator.
-**Trigger:** An Opinion breaks the rules, or a Student believes it does.
+**Trigger:** An Opinion or a Nickname breaks the rules, or a Student believes an Opinion does.
 
 1. _(system)_ The Content Check stops obvious problems, such as spam, links and vulgar words, before an Opinion is published. This is part of [UC-09](./requirements/functional.md#uc-09-publish-opinion).
 2. A Student who believes a published Opinion is illegal or breaks the rules Reports it. **[UC-17 Report Opinion](./requirements/functional.md#uc-17-report-opinion)**
 3. An Administrator reviews the Report and either dismisses it or takes the Opinion down. The Student who sent the Report sees the outcome. **[UC-18 Review Report](./requirements/functional.md#uc-18-review-report), [UC-19 Remove Opinion](./requirements/functional.md#uc-19-remove-opinion)**
 4. The author of a removed Opinion sees on their Account that it was removed, why, and where to ask for a review. If an Administrator finds the Removal was wrong, they restore the Opinion. Until then, and while PutWiki keeps the removed Opinion, the author cannot write another Opinion about the same Teaching Assignment. **[UC-25 Restore Opinion](./requirements/functional.md#uc-25-restore-opinion)**
-5. When a Student keeps breaking the rules, an Administrator imposes a Posting Restriction on them for up to 6 months and can lift it earlier. Deleting the Account does not end the Posting Restriction. **[UC-20 Impose Posting Restriction](./requirements/functional.md#uc-20-impose-posting-restriction), [UC-21 Lift Posting Restriction](./requirements/functional.md#uc-21-lift-posting-restriction)**
+5. When a Student's Nickname breaks the rules, an Administrator reaches the Student through one of their Opinions and resets the Nickname. The Student sees why and can set a new Nickname at once. **[UC-26 Reset Nickname](./requirements/functional.md#uc-26-reset-nickname)**
+6. When a Student keeps breaking the rules, an Administrator imposes a Posting Restriction on them for up to 6 months and can lift it earlier. Deleting the Account does not end the Posting Restriction. **[UC-20 Impose Posting Restriction](./requirements/functional.md#uc-20-impose-posting-restriction), [UC-21 Lift Posting Restriction](./requirements/functional.md#uc-21-lift-posting-restriction)**
 
 **Outcome:** Content that breaks the rules is taken down, and the people involved know what happened and why.
 
