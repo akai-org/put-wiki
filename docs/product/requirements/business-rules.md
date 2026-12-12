@@ -99,7 +99,7 @@ If a Student has Published 10 Opinions within the last 24 hours, then PutWiki MU
 
 ### BR-17 Removal closes the Teaching Assignment
 
-While PutWiki keeps a Student's removed Opinion about a Teaching Assignment (BR-38), PutWiki MUST reject any further Opinion of that Student about that Teaching Assignment.
+While PutWiki keeps a Student's removed Opinion about a Teaching Assignment (BR-38), PutWiki MUST reject any further Opinion of that Student about that Teaching Assignment. Deleting the Account ends this, because BR-38 then erases the removed Opinion.
 
 ### BR-18 No editing
 
