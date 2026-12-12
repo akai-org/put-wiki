@@ -71,9 +71,9 @@ The part of signing in that PutWiki performs, not counting the time spent at USO
 
 ### NFR-35 Data Import duration
 
-A Data Import of all Study Programmes in scope (A4) MUST finish between 01:00 and 05:00 and MUST NOT exceed the limits of the USOS API.
+The scheduled Data Import of all Study Programmes in scope (A4) MUST start no earlier than 01:00 and finish by 05:00. Every Data Import, including one an Administrator starts on request, MUST NOT exceed the limits of the USOS API.
 
-- **Verification:** the start and end times in the Data Import summaries, and the absence of USOS API limit errors in them.
+- **Verification:** the start and end times in the summaries of scheduled Data Imports, and the absence of USOS API limit errors in the summaries of all Data Imports.
 - **Priority:** Should.
 
 ## Compatibility
