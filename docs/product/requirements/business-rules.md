@@ -43,7 +43,7 @@ PutWiki MUST NOT let anyone obtain the administrator role through PutWiki. The p
 
 ### BR-54 Independent roles
 
-PutWiki MUST let an Administrator review Reports, remove and restore Opinions, impose and lift Posting Restrictions, start Data Imports and hide or show Lecturer data regardless of their Student Status and of any Posting Restriction. What an Administrator may do as a Student MUST depend only on the rules for Students, never on the administrator role.
+PutWiki MUST let an Administrator review Reports, remove and restore Opinions, reset Nicknames, impose and lift Posting Restrictions, start Data Imports and hide or show Lecturer data regardless of their Student Status and of any Posting Restriction. What an Administrator may do as a Student MUST depend only on the rules for Students, never on the administrator role.
 
 ### BR-07 Onboarding
 
@@ -61,15 +61,15 @@ PutWiki MUST NOT give one Nickname to two Accounts. Two Nicknames that differ on
 
 ### BR-10 Nickname change frequency
 
-If a Student changed their Nickname less than 30 days ago, then PutWiki MUST reject a new Nickname and tell them when they can change it. Setting the first Nickname is not a change and does not start this period.
+If a Student changed their Nickname less than 30 days ago, then PutWiki MUST reject a new Nickname and tell them when they can change it. Setting the first Nickname is not a change and does not start this period. Setting a Nickname after a Nickname Reset (BR-64) is always possible, but starts this period.
 
 ### BR-11 Nickname cannot be removed
 
-PutWiki MUST NOT let a Student remove their Nickname once it is set.
+PutWiki MUST NOT let a Student remove their Nickname once it is set. Only a Nickname Reset (BR-64) takes it away.
 
 ### BR-12 Current Nickname is shown
 
-Wherever PutWiki shows the author of an Opinion, it MUST show the author's current Nickname, including on Opinions published before a Nickname change.
+Wherever PutWiki shows the author of an Opinion, it MUST show the author's current Nickname, including on Opinions published before a Nickname change. While the author has no Nickname after a Nickname Reset (BR-64), PutWiki MUST show instead that an Administrator reset their Nickname, and MUST NOT link to their Public Profile.
 
 ### BR-13 Nickname required for Opinions
 
@@ -221,13 +221,17 @@ When an Administrator restores a removed Opinion, PutWiki MUST publish it again 
 
 A Posting Restriction MUST have a reason and an end date at most 6 months after it is imposed, and PutWiki MUST show both to the restricted Student. It MUST end on its end date, or earlier if an Administrator lifts it. Deleting the Account MUST NOT end it (BR-56).
 
+### BR-64 Nickname Reset
+
+When an Administrator resets a Student's Nickname, PutWiki MUST take the Nickname away from the Account and make it free for any Account at once. A Nickname Reset MUST have one reason category from BR-39. PutWiki MUST show the Student the reason category and the contact email address through which they can ask for the Nickname Reset to be reviewed.
+
 ### BR-43 No lookup by personal data
 
 PutWiki MUST let an Administrator reach a Student only through that Student's Opinions or their Posting Restriction. PutWiki MUST NOT offer a way to find an Account by data about the person.
 
 ### BR-55 No self-moderation
 
-PutWiki MUST NOT let an Administrator decide on Reports about their own Opinion, remove or restore their own Opinion, or impose or lift a Posting Restriction on themselves.
+PutWiki MUST NOT let an Administrator decide on Reports about their own Opinion, remove or restore their own Opinion, reset their own Nickname, or impose or lift a Posting Restriction on themselves.
 
 ## Data
 

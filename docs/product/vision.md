@@ -58,7 +58,7 @@ What PutWiki does is described as [business cases](./business-cases.md):
 | BC2 Researching a course | A Student learns what to expect from a Course and its Lecturers. |
 | BC3 Sharing experience | A Student Publishes Opinions and Ratings about classes they took part in, and others Vote on them. |
 | BC4 Managing own account | A Student controls their Nickname, their content and their Account. |
-| BC5 Moderating content | Students and Administrators keep Opinions lawful and civil. |
+| BC5 Moderating content | Students and Administrators keep Opinions and Nicknames lawful and civil. |
 | BC6 Keeping data current | Official data stays up to date without manual upkeep. |
 
 ### Out of scope
