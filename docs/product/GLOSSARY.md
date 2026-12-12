@@ -81,7 +81,7 @@ The short, skippable sequence of steps a **Student** goes through right after th
 _Avoid_: Tutorial, wizard, first-run
 
 **Course Catalogue** _(katalog przedmiotów)_:
-The page for finding **Courses** by name and narrowing them by **Study Programme** attributes and by the **Term**, winter or summer, in which they are taught.
+The page for finding **Courses** by name and narrowing them by **Study Programme** attributes and by whether they are taught in winter **Terms**, summer **Terms** or both.
 _Avoid_: Course list, course search
 
 **Lecturer Catalogue** _(katalog prowadzących)_:
