@@ -241,7 +241,7 @@ When a Data Import finds a Lecturer with the same USOS identifier as an existing
 
 ### BR-45 Inactive instead of deleted
 
-When a Data Import finds that a Teaching Assignment had no Class Group in the current Term or in the Term before it, PutWiki MUST mark it Inactive and MUST NOT delete it. The current Term is the latest Term that has started. PutWiki MUST mark a Course or a Lecturer Inactive when all their Teaching Assignments are Inactive. When a Data Import finds an Inactive item taught again, PutWiki MUST mark it active again.
+When a Data Import finds that a Teaching Assignment had no Class Group in the current Term or in the two Terms before it, PutWiki MUST mark it Inactive and MUST NOT delete it. The current Term is the latest Term that has started. PutWiki MUST mark a Course or a Lecturer Inactive when all their Teaching Assignments are Inactive. When a Data Import finds an Inactive item taught again, PutWiki MUST mark it active again.
 
 ### BR-46 Which Lecturers are imported
 
