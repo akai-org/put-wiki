@@ -64,7 +64,7 @@ Conventions:
 **Primary actor:** Student (Active or Former).
 **Trigger:** The Student wants to know more about a Course or a Lecturer.
 
-1. The Student finds the Course in the Course Catalogue by its name, optionally narrowing the results by Field of Study, Study Level, Study Mode and Term. **[UC-04 Find Course](./requirements/functional.md#uc-04-find-course)**
+1. The Student finds the Course in the Course Catalogue by its name, optionally narrowing the results by Field of Study, Study Level, Study Mode and whether it is taught in winter or summer Terms. **[UC-04 Find Course](./requirements/functional.md#uc-04-find-course)**
 2. The Student opens the Course Profile. It shows the Course's official information, its Teaching Assignments, their Ratings, the Grade Distribution and Pass Rate of each of its Exam Reports, by Class Type and Academic Year, and a link to its official page in USOS. **[UC-05 View Course Profile](./requirements/functional.md#uc-05-view-course-profile)**
 3. The Student reads the Opinions, filtering them by Class Type or Lecturer and sorting them by date or by Votes. **[UC-06 Browse Opinions](./requirements/functional.md#uc-06-browse-opinions)**
 4. The Student follows a Lecturer to their Lecturer Profile, or finds a Lecturer directly in the Lecturer Catalogue. **[UC-07 Find Lecturer](./requirements/functional.md#uc-07-find-lecturer), [UC-08 View Lecturer Profile](./requirements/functional.md#uc-08-view-lecturer-profile)**

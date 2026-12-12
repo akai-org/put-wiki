@@ -121,8 +121,8 @@ Conventions:
 **Main scenario**
 
 1. The Student enters a Course name, or part of it, in the search on the Home Page or in the Course Catalogue.
-2. PutWiki shows in the Course Catalogue the matching Courses with their Study Programme, the Term they are taught in (winter, summer or both), average Rating and number of Opinions.
-3. The Student narrows the results by Field of Study, Study Level, Study Mode or Term.
+2. PutWiki shows in the Course Catalogue the matching Courses with their Study Programme, whether they are taught in winter Terms, summer Terms or both, average Rating and number of Opinions.
+3. The Student narrows the results by Field of Study, Study Level, Study Mode or whether they are taught in winter or summer Terms.
 4. The Student sorts the results by name, average Rating or number of Opinions.
 5. The Student chooses a Course and PutWiki shows its Course Profile ([UC-05](#uc-05-view-course-profile)).
 
@@ -143,7 +143,7 @@ Conventions:
 **Main scenario**
 
 1. The Student opens a Course Profile.
-2. PutWiki shows the Course's name, USOS course code, Study Programme, the Term it is taught in (winter, summer or both), ECTS points, Class Types with their hours, and whether the Course is Inactive.
+2. PutWiki shows the Course's name, USOS course code, Study Programme, whether it is taught in winter Terms, summer Terms or both, ECTS points, Class Types with their hours, and whether the Course is Inactive.
 3. PutWiki shows the Course's Teaching Assignments, each with its Class Type, Lecturer and average Rating, and marks the Inactive ones.
 4. PutWiki shows the Course's average Rating.
 5. PutWiki shows the Grade Distributions of the latest Academic Year, one for each Exam Report, each with its Class Type, the type of the Exam Report, its Term and its Pass Rate.
@@ -560,9 +560,9 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Main scenario**
 
 1. The Scheduler starts a Data Import, once a day.
-2. PutWiki reads from official PUT sources the Courses of the Study Programmes in scope, except the excluded ones, with the Terms they are taught in, ECTS points, Class Types, hours and links to their official pages in USOS.
+2. PutWiki reads from official PUT sources the Courses of the Study Programmes in scope, except the excluded ones, with their ECTS points, Class Types, hours and links to their official pages in USOS.
 3. PutWiki reads the Class Groups of the current and the previous Term with their Lecturers, leaving out exams and internships, and from them the Teaching Assignments.
-4. PutWiki creates new Courses, Teaching Assignments and Lecturers and updates existing ones.
+4. PutWiki creates new Courses, Teaching Assignments and Lecturers and updates existing ones. Whether a Course is taught in winter Terms, summer Terms or both follows from the Terms of its Class Groups.
 5. PutWiki reads the Exam Reports of the Courses in the same Terms and stores the Grade Distribution of each, replacing an earlier copy of the same Exam Report.
 6. PutWiki marks Teaching Assignments without a Class Group in either of those Terms as Inactive, together with Courses and Lecturers all of whose Teaching Assignments are Inactive, and marks those taught again as active.
 7. PutWiki records a summary of the Data Import: what was created, updated and marked Inactive, and any errors.
@@ -634,4 +634,4 @@ These capabilities are planned after the MVP. They get use case numbers when the
 - **AI-based Content Check** that also catches personal attacks written without forbidden words.
 - **Second-cycle studies** with specialisations, and further Fields of Study and faculties.
 - **Lecturer data from their own websites**, read from the website address given in USOS.
-- **Semester** of each Course in the plan of its Study Programme, once an official source for it is found. The MVP shows only whether a Course is taught in the winter or summer Term.
+- **Semester** of each Course in the plan of its Study Programme, once an official source for it is found. The MVP shows only whether a Course is taught in winter Terms, summer Terms or both.
