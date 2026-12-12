@@ -278,10 +278,11 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 **Extensions**
 
+- **1a.** The Opinion has been removed: PutWiki refuses and tells the Student that it is erased 6 months after the Removal or together with their Account.
 - **3a.** The Student does not confirm: nothing changes.
 - **4a.** A Report about the Opinion is unresolved: PutWiki hides the Opinion from everyone except Administrators until the Report is resolved.
 
-**Business rules:** [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-21](./business-rules.md#br-21-deleting-an-own-opinion), [BR-37](./business-rules.md#br-37-keeping-reported-content).
+**Business rules:** [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-21](./business-rules.md#br-21-deleting-an-own-opinion), [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-38](./business-rules.md#br-38-keeping-removed-opinions).
 
 ### UC-11 Rate Teaching Assignment
 
