@@ -59,7 +59,7 @@ A **Lecturer** teaching one **Class Type** of one **Course**, whatever the **Aca
 _Avoid_: Course type, class, lecturer's course
 
 **Inactive** _(nieprowadzony)_:
-The state of a **Teaching Assignment** that had no **Class Group** in the current **Term** or the **Term** before it, and of a **Course** or **Lecturer** all of whose **Teaching Assignments** are **Inactive**. It is kept with all its **Opinions**, never deleted.
+The state of a **Teaching Assignment** that had no **Class Group** in the current **Term** or the two **Terms** before it, and of a **Course** or **Lecturer** all of whose **Teaching Assignments** are **Inactive**. It is kept with all its **Opinions**, never deleted.
 _Avoid_: Archived, deleted, historical
 
 **Data Import** _(import danych)_:
