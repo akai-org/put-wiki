@@ -9,13 +9,14 @@ public partial class User
 {
     public required Guid Id { get; init; }
     public required string HashedUsosId { get; init; } = null!;
-    public required DateTimeOffset JoinedDate { get; init; }
+    public required DateTimeOffset JoinedAt { get; init; }
     public Nickname? Nickname { get; private set; }
+    public ProfileSlug? ProfileSlug { get; private set; }
 
     [SetsRequiredMembers]
     private User() { }
 
-    public static User Create(string hashedUsosId, DateTimeOffset joinedDate)
+    public static User Create(string hashedUsosId, DateTimeOffset joinedAt)
     {
         if (string.IsNullOrWhiteSpace(hashedUsosId))
             throw new ArgumentException("Hashed USOS ID cannot be empty.", nameof(hashedUsosId));
@@ -24,7 +25,7 @@ public partial class User
         {
             Id = Guid.CreateVersion7(),
             HashedUsosId = hashedUsosId,
-            JoinedDate = joinedDate
+            JoinedAt = joinedAt
         };
     }
 
@@ -35,6 +36,7 @@ public partial class User
             return Result.Fail(result.Errors);
 
         Nickname = result.Value;
+        ProfileSlug = ProfileSlug.Create(result.Value, Id);
         return Result.Ok();
     }
 }
