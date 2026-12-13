@@ -3,6 +3,7 @@ import { lecturersHandlers } from './lecturersHandlers';
 import { coursesHandlers } from './coursesHandlers';
 import { degreeCoursesHandlers } from './degreeCoursesHandlers';
 import { userPublicProfileHandlers } from './userPublicProfileHandlers';
+import { currentUserHandlers } from './currentUserHandlers';
 
 export const handlers = [
   http.get('https://api.example.com/user-test', () => {
@@ -13,6 +14,7 @@ export const handlers = [
     });
   }),
 
+  ...currentUserHandlers.devSession,
   ...userPublicProfileHandlers,
   ...lecturersHandlers,
   ...coursesHandlers,
