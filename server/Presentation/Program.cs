@@ -1,5 +1,7 @@
 using Application.Extensions;
 
+using DotNetEnv;
+
 using Infrastructure.Extensions;
 
 using Microsoft.AspNetCore.Builder;
@@ -8,20 +10,16 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
 using Presentation.Extensions;
-using Presentation.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 
 if (builder.Environment.IsDevelopment())
 {
-    DotNetEnv.Env.TraversePath().Load();
+    Env.TraversePath().Load();
 }
 
 builder.Configuration.AddEnvironmentVariables();
 builder.Services.AddHealthChecks();
-builder.Services.AddMemoryCache();
-
-builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddPresentation();
@@ -37,7 +35,7 @@ app.UsePutWikiOpenApiDocs();
 
 if (app.Environment.IsDevelopment())
 {
-    await app.ApplyDatabaseMigrationsAsync();
+    await app.Services.ApplyDatabaseMigrationsAsync();
 }
 
 app.MapHealthChecks("/health");

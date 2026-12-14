@@ -5,6 +5,6 @@ namespace Application.Auth;
 
 public interface IUserSessionService
 {
-    JwtTokenPair CreateSession(Guid userId);
-    Task<JwtTokenPair?> RefreshSession(string rawRefreshTokenString);
+    SessionTokens CreateSession(Guid userId);
+    Task<SessionTokens?> RefreshSession(string rawRefreshTokenString);
 }

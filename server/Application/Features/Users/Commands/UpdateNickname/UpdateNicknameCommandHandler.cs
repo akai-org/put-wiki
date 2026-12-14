@@ -56,5 +56,5 @@ public partial class UpdateNicknameCommandHandler(
     }
 
     [LoggerMessage(LogLevel.Information, "User {userId} updated their nickname")]
-    partial void LogNicknameUpdated(Guid userId);
+    private partial void LogNicknameUpdated(Guid userId);
 }

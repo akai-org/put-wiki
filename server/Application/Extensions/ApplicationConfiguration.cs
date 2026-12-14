@@ -1,10 +1,9 @@
-﻿using Application.Features.AcademicTeachers.Queries;
-using Application.Features.Users.Commands.ProvisionUser;
-using Application.Features.Users.Commands.RefreshUserSession;
+﻿using Application.Auth.Commands.ProvisionUser;
+using Application.Auth.Commands.RefreshUserSession;
+using Application.Features.AcademicTeachers.Queries;
 using Application.Features.Users.Commands.UpdateNickname;
 using Application.Features.Users.Queries.GetPrivateUserProfile;
 using Application.Features.Users.Queries.GetPublicUserProfile;
-using Application.Mappings;
 
 using Microsoft.Extensions.DependencyInjection;
 
@@ -14,11 +13,6 @@ public static class ApplicationConfiguration
 {
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
-        services.AddAutoMapper(cfg =>
-        {
-            cfg.AddProfile<MappingsProfile>();
-        });
-
         services.AddScoped<ProvisionUserCommandHandler>();
         services.AddScoped<RefreshSessionCommandHandler>();
 
