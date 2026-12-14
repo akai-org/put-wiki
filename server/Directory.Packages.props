@@ -9,12 +9,12 @@
   <ItemGroup>
     <PackageVersion Include="DotNetEnv" Version="3.2.0" />
     <PackageVersion Include="FluentResults" Version="4.0.0" />
-    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.14" />
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
     <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.13" />
     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.35.0.4138" />
-    <PackageVersion Include="Scalar.AspNetCore" Version="2.19.0" />
-    <PackageVersion Include="Scalar.AspNetCore.Microsoft" Version="2.19.0" />
+    <PackageVersion Include="Scalar.AspNetCore" Version="3.5.0" />
+    <PackageVersion Include="Scalar.AspNetCore.Microsoft" Version="3.5.0" />
     <PackageVersion Include="EFCore.NamingConventions" Version="10.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.13" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.13" />
@@ -38,7 +38,7 @@
   <ItemGroup>
     <!-- NOTE: here are only test dependencies (add TestOnly="true" to new ones) -->
     <PackageVersion Include="FluentResults.Extensions.FluentAssertions" Version="2.2.1" TestOnly="true" />
-    <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="10.11.0" TestOnly="true" />
+    <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.1.0" TestOnly="true" />
     <PackageVersion Include="Moq" Version="4.21.0" TestOnly="true" />
     <PackageVersion Include="coverlet.collector" Version="10.1.0" TestOnly="true" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.0" TestOnly="true" />
