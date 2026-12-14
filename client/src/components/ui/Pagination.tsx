@@ -43,7 +43,17 @@ function PaginationLink({
   ...props
 }: PaginationLinkProps) {
   return (
-    <Button asChild className={className} size={size} variant={isActive ? 'outline' : 'ghost'}>
+    <Button
+      asChild
+      className={cn(
+        isActive
+          ? 'bg-surface-action text-surface-action-foreground shadow-2xs hover:bg-surface-action/90 hover:text-surface-action-foreground'
+          : 'hover:bg-tag hover:text-tag-foreground',
+        className
+      )}
+      size={size}
+      variant="ghost"
+    >
       <a
         aria-current={isActive ? 'page' : undefined}
         data-active={isActive}

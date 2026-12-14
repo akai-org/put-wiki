@@ -5,6 +5,9 @@ import ConsultationCard from './components/ConsultationsCard';
 import LecturersCoursesCard from './components/LecturersCoursesCard';
 
 import { lecturerQueries } from './api/lecturerQueries';
+import type { LecturerCatalogItem } from './types/lecturerCatalog';
+import { getLecturerInitials } from './utils/getLecturerInitials';
+import { sortLecturersByLastName, type SortableLecturer } from './utils/sortLecturersByLastName';
 
 export {
   ContactCard,
@@ -13,4 +16,8 @@ export {
   ConsultationCard,
   LecturersCoursesCard,
   lecturerQueries,
+  getLecturerInitials,
+  sortLecturersByLastName,
+  type LecturerCatalogItem,
+  type SortableLecturer,
 };
