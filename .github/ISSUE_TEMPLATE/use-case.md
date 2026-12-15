@@ -18,8 +18,9 @@ The goal of the use case in one sentence.
 
 ## [Acceptance criteria](https://www.atlassian.com/work-management/project-management/acceptance-criteria)
 - [ ] The main scenario works end to end.
-- [ ] Extension <step><letter>: [expected behaviour]
-- [ ] BR-<NN> is enforced.
+- [ ] Extensions work: <step><letter>, <step><letter> (if any)
+- [ ] Business rules are enforced: BR-<NN>, BR-<NN> (if any)
+- [ ] Non-functional requirements are met: NFR-<NN> (if any)
 
 ## Visuals (optional)
 Screenshots, Figma links, etc.

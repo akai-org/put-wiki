@@ -15,8 +15,7 @@ The goal of the business case in one sentence.
 - Use cases: linked as sub-issues of this issue.
 
 ## [Acceptance criteria](https://www.atlassian.com/work-management/project-management/acceptance-criteria)
-- [ ] All sub-issues are closed.
-- [ ] The business case works end to end in production.
+- [ ] The main scenario and the alternative scenarios work end to end in production.
 
 ## Notes
-Important context, e.g. release dependencies on other business cases.
+Important context
