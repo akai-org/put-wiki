@@ -128,7 +128,7 @@ A person who has not signed in. A **Visitor** sees only the **Welcome Page**.
 _Avoid_: Guest, anonymous user
 
 **Account** _(konto)_:
-A person's identity in PutWiki, created on their first sign-in through USOS, which is allowed only to an **Active Student**. It holds no name, contact data or USOS identifier of the person.
+A person's identity in PutWiki, created when someone without an **Account** signs in through USOS and USOS reports them as currently studying at PUT. It holds no name, contact data or USOS identifier of the person.
 _Avoid_: User, student account, private profile
 
 **Pseudoanonymous Identity** _(tożsamość pseudoanonimowa)_:
@@ -204,7 +204,7 @@ An **Administrator**'s decision to take down an **Opinion**; its author sees tha
 _Avoid_: Moderation, ban, deletion (deletion is what an author does to their own **Opinion**)
 
 **Nickname Reset** _(reset pseudonimu)_:
-An **Administrator**'s decision to take a **Student**'s **Nickname** away; the **Student** sees it and why, and can set a new **Nickname** at once.
+An **Administrator**'s decision to take a **Student**'s **Nickname** away; the **Student** sees it and why.
 _Avoid_: Nickname removal, rename, nickname ban
 
 **Posting Restriction** _(blokada publikowania)_:
