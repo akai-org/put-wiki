@@ -3,7 +3,7 @@
 > [!NOTE]
 > Terms written with capital letters (Course, Teaching Assignment, Opinion, …) are defined in the [glossary](../GLOSSARY.md).
 
-Business rules are the constraints PutWiki enforces regardless of how a use case is carried out. The [use cases](./functional.md) refer to them instead of repeating them, so each rule is stated once, here.
+Business rules are the constraints PutWiki enforces regardless of how a given use case is implemented. The [use cases](./functional.md) refer to them instead of repeating them, so each rule is stated once, here.
 
 Conventions:
 

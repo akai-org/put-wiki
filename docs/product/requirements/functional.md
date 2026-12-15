@@ -3,47 +3,15 @@
 > [!NOTE]
 > Terms written with capital letters (Course, Teaching Assignment, Opinion, …) are defined in the [glossary](../GLOSSARY.md).
 
-This document specifies what PutWiki does, as use cases (UC). Each use case supports a step of a [business case](../business-cases.md) and refers to the [business rules](./business-rules.md) it must respect. How well PutWiki must do it (speed, availability, privacy, …) is in the non-functional requirements.
+This document specifies what PutWiki does, as use cases (UC). Each use case supports a step of a [business case](../business-cases.md) and refers to the [business rules](./business-rules.md) it must respect. How well PutWiki must do it (performance, availability, privacy, etc) is in the non-functional requirements.
 
 Conventions:
 
 - Use cases are numbered `UC-01`, `UC-02`, … in one sequence. A number never changes and is never reused, even if the use case moves to another business case or is dropped.
-- Each use case states its goal, actors, preconditions and outcome, a main scenario of 3 to 9 steps and its extensions. An extension is numbered after the step it branches from: `4a` is the first alternative to step 4.
-- Scenarios describe behaviour, not screens: they never mention buttons, fields or layout.
+- Each use case states its goal, actors, preconditions and outcome, a main scenario with steps and its extensions. An extension is numbered after the step it branches from: `4a` is the first alternative to step 4.
+- Scenarios describe behaviour, not UI: they never mention buttons, fields or layout.
 - The actors are described in the [business cases](../business-cases.md#actors).
 
-## Use cases
-
-| Use case | Business case | Primary actor |
-|---|---|---|
-| [UC-01 Sign in with USOS](#uc-01-sign-in-with-usos) | BC1 | Visitor |
-| [UC-02 Complete Onboarding](#uc-02-complete-onboarding) | BC1 | Active Student |
-| [UC-03 Sign out](#uc-03-sign-out) | BC1 | Student |
-| [UC-04 Find Course](#uc-04-find-course) | BC2 | Student |
-| [UC-05 View Course Profile](#uc-05-view-course-profile) | BC2 | Student |
-| [UC-06 Browse Opinions](#uc-06-browse-opinions) | BC2 | Student |
-| [UC-07 Find Lecturer](#uc-07-find-lecturer) | BC2 | Student |
-| [UC-08 View Lecturer Profile](#uc-08-view-lecturer-profile) | BC2 | Student |
-| [UC-09 Publish Opinion](#uc-09-publish-opinion) | BC3 | Active Student |
-| [UC-10 Delete own Opinion](#uc-10-delete-own-opinion) | BC3 | Student |
-| [UC-11 Rate Teaching Assignment](#uc-11-rate-teaching-assignment) | BC3 | Active Student |
-| [UC-12 Vote on Opinion](#uc-12-vote-on-opinion) | BC3 | Active Student |
-| [UC-13 View Private Profile](#uc-13-view-private-profile) | BC4 | Student |
-| [UC-14 Set Nickname](#uc-14-set-nickname) | BC4 | Active Student |
-| [UC-15 View Public Profile](#uc-15-view-public-profile) | BC4 | Student |
-| [UC-16 Delete Account](#uc-16-delete-account) | BC4 | Student |
-| [UC-17 Report Opinion](#uc-17-report-opinion) | BC5 | Student |
-| [UC-18 Review Report](#uc-18-review-report) | BC5 | Administrator |
-| [UC-19 Remove Opinion](#uc-19-remove-opinion) | BC5 | Administrator |
-| [UC-20 Impose Posting Restriction](#uc-20-impose-posting-restriction) | BC5 | Administrator |
-| [UC-21 Lift Posting Restriction](#uc-21-lift-posting-restriction) | BC5 | Administrator |
-| [UC-25 Restore Opinion](#uc-25-restore-opinion) | BC5 | Administrator |
-| [UC-26 Reset Nickname](#uc-26-reset-nickname) | BC5 | Administrator |
-| [UC-22 Import Data](#uc-22-import-data) | BC6 | Scheduler, Administrator |
-| [UC-23 Refresh Student Data](#uc-23-refresh-student-data) | BC6 | PutWiki (included in UC-01) |
-| [UC-24 Hide Lecturer Data](#uc-24-hide-lecturer-data) | BC6 | Administrator |
-
----
 
 ## BC1 Joining PutWiki
 
@@ -649,16 +617,15 @@ Included in [UC-01](#uc-01-sign-in-with-usos).
 
 ## Future
 
-These capabilities are planned after the MVP. They get use case numbers when they are specified.
+These things below can be reviewed after the MVP.
 
 - **My Courses** on the Home Page: the Student's Courses from USOS, grouped by Academic Year, with shortcuts to rate them and write Opinions.
 - **Additional Login Methods**, such as a Google account, so that a Former Student can still sign in after USOS stops letting them in.
-  > **Open question:** which business rule will say that a Login Method other than USOS can only be added to an existing Account and never creates one. The [glossary](../GLOSSARY.md) already defines it this way, but [BR-02](./business-rules.md#br-02-account-creation) covers only signing in through USOS. The rule is to be written when this capability is specified.
 - **Karma**: a score of a Student's contribution shown on their Public Profile.
-- **Community scales** for Courses, such as difficulty and workload, and **tags**.
+- **Community scales** for Courses, such as difficulty and workload.
 - **Material Links**: links to notes and materials useful for a Course, managed by Administrators.
 - **Administrator panel** replacing the API-only administration of the MVP.
-- **AI-based Content Check** that also catches personal attacks written without forbidden words.
+- **Advanced Content Check** that also catches personal attacks written without forbidden words.
 - **Second-cycle studies** with specialisations, and further Fields of Study and faculties.
 - **Lecturer data from their own websites**, read from the website address given in USOS.
 - **Semester** of each Course in the plan of its Study Programme, once an official source for it is found. The MVP shows only whether a Course is taught in winter Terms, summer Terms or both.
