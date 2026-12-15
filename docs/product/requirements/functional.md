@@ -602,6 +602,8 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 > **Open question:** how the Data Import learns which Courses belong to a Study Programme in step 2. The USOS API offers no list of the Courses of a Study Programme, and BR-44 forbids deriving the Study Programme from the parts of a course code. A spike on the USOS API and other official PUT sources will answer it.
 
+> **Open question:** whether two Study Programmes can share one USOS course code. The [glossary](../GLOSSARY.md) says they never do, but no business rule covers it: under [BR-44](./business-rules.md#br-44-course-identity-on-import) a Data Import that finds the same code in a second Study Programme would update the existing Course instead of creating another one. The same spike will answer it.
+
 ### UC-23 Refresh Student Data
 
 Included in [UC-01](#uc-01-sign-in-with-usos).
@@ -651,6 +653,7 @@ These capabilities are planned after the MVP. They get use case numbers when the
 
 - **My Courses** on the Home Page: the Student's Courses from USOS, grouped by Academic Year, with shortcuts to rate them and write Opinions.
 - **Additional Login Methods**, such as a Google account, so that a Former Student can still sign in after USOS stops letting them in.
+  > **Open question:** which business rule will say that a Login Method other than USOS can only be added to an existing Account and never creates one. The [glossary](../GLOSSARY.md) already defines it this way, but [BR-02](./business-rules.md#br-02-account-creation) covers only signing in through USOS. The rule is to be written when this capability is specified.
 - **Karma**: a score of a Student's contribution shown on their Public Profile.
 - **Community scales** for Courses, such as difficulty and workload, and **tags**.
 - **Material Links**: links to notes and materials useful for a Course, managed by Administrators.
