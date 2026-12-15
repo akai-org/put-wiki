@@ -61,7 +61,7 @@ PutWiki MUST NOT give one Nickname to two Accounts. Two Nicknames that differ on
 
 ### BR-10 Nickname change frequency
 
-If a Student changed their Nickname less than 30 days ago, then PutWiki MUST reject a new Nickname and tell them when they can change it. Setting the first Nickname is not a change and does not start this period. Setting a Nickname after a Nickname Reset (BR-64) is always possible, but starts this period.
+If a Student changed their Nickname less than 30 days ago, then PutWiki MUST reject a new Nickname and tell them when they can change it. Setting the first Nickname is not a change and does not start this period. An Active Student MAY set a Nickname after a Nickname Reset (BR-64) at any time, but doing so starts this period.
 
 ### BR-11 Nickname cannot be removed
 
