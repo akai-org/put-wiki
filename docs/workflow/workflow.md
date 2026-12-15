@@ -1,36 +1,40 @@
-# Workflow strategy
+# Workflow
 
-Behold our grand plan of making a PutWiki.
+How we plan and deliver work on PutWiki.
 
 ## Work cycle
 
-We meet weekly. We upload notes from every meeting on [AKAI's google drive](https://drive.google.com/drive/u/1/folders/1cH3tak3CIDcT1kPCZ9xzqBoHhE2RHrGA) (access restricted to club members).
-
 ### Meetings & decision making
 
-- We hold brief planning meetings to review progress, blockers, and priorities.
-- We discuss tasks in progress on [kanban board](https://github.com/orgs/akai-org/projects/23) (Github Projects) and assign new ones.
-- When needed we use Figma board for design, brainstorming and visual references.
+- We meet weekly to review progress, blockers and priorities. Notes from every meeting are on [AKAI's Google Drive](https://drive.google.com/drive/u/1/folders/1cH3tak3CIDcT1kPCZ9xzqBoHhE2RHrGA) (access restricted to club members).
+- We discuss tasks in progress on the [kanban board](https://github.com/orgs/akai-org/projects/23) (GitHub Projects) and assign new ones.
+- When needed we use a Figma board for design, brainstorming and visual references.
 
-In **Backlog** column there are tasks ready to be picked for next iterations (unless marked with WIP prefix). Collaborators assign themselves to tasks and move them to **In progress** column. 
+### Issues
 
-All issues use templates with at least summary and acceptance criteria. They also have assigned various prefix labels such as: `area:`, `type:`, `prio:` and other labels.
+Every issue is created from a template, which also sets its `type:` label. Add `area:`, `prio:` and other labels by hand.
 
-Issues form a hierarchy: a **Business Case** issue is the parent of its **Use Case** issues, and each Use Case issue is the parent of its **Task** issues, usually one for the backend and one for the frontend. Issues refer to the identifiers from the [product documentation](../product/README.md#planning) (`UC-01`, `BR-01`, `NFR-01`) instead of repeating requirements.
+| Issue | What it is | Closed when |
+|---|---|---|
+| **Business Case** | A business case from the [product documentation](../product/README.md). Parent of Use Case issues. | All its Use Cases are closed and it works end to end in production. |
+| **Use Case** | A use case from the functional requirements. Parent of Task issues, usually one for the backend and one for the frontend. | All its Tasks are closed and its acceptance criteria are met. |
+| **Task** | A piece of work in one part of the codebase. It can also stand alone, e.g. infrastructure work. | Its PR is merged. |
+| **Bug** | Something that doesn't work as expected. | Its PR is merged. |
+
+Issues refer to the identifiers from the product documentation (`UC-01`, `BR-01`, `NFR-01`) instead of repeating requirements.
 
 ### Working on issues
 
-1. Pick an unassigned issue not prefixed with WIP from **Backlog**.
+1. Pick an unassigned **Task** or **Bug** from **Backlog**. Skip issues prefixed with `WIP`: they are not ready yet.
 2. Assign it to yourself and move it to **In Progress**.
-3. Create a branch following [branching guidelines](/docs/workflow/git.md).
-4. Complete the work and prepare a PR.
+3. Read the requirements it refers to.
+4. Create a branch following the [branching strategy](./git.md#branching-strategy).
+5. Complete the work following the [code style](./code-style.md).
 
-### Review & feedback
+### Review & delivery
 
-1. Open a PR following [PR lifecycle](/docs/workflow/git.md).
-2. Move the issue to **In Review**.
-3. Notify the team for review.
-4. After you merge it, the issue automatically moves to **Done**.
-
-> [!IMPORTANT] 
->As an author of feature you should also deploy your change and verify whether it works correctly also on production. Please follow steps listed in [deployment docs](../architecture/deployment.md#how-to-deploy-released-changes-to-production)
+1. Open a PR following the [PR lifecycle](./git.md#pull-request-pr-lifecycle) and link it to the issue.
+2. Move the issue to **In Review** and notify the team.
+3. After you merge the PR, the linked issue automatically moves to **Done**.
+4. [Deploy your change](../architecture/deployment.md#how-to-deploy-released-changes-to-production) and check that it works on production.
+5. If it was the last open Task of a Use Case, check the acceptance criteria of the Use Case and close it.
