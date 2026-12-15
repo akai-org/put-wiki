@@ -182,9 +182,9 @@ PutWiki MUST NOT store a Student's name, surname, student number, email address 
 - **Verification:** review of the database schema and of log output during sign-in.
 - **Priority:** Must.
 
-### NFR-21 Protecting the pseudonym
+### NFR-21 Protecting the Pseudoanonymous Identity
 
-PutWiki MUST NOT reveal data that links an Account to a person through any of its interfaces, including those for Administrators. The secret key used to derive Pseudonymous Identities from USOS identifiers MUST be stored only in the production secrets and MUST be known to at most 2 members of the project team.
+PutWiki MUST NOT reveal data that links an Account to a person through any of its interfaces, including those for Administrators. The secret key used to derive Pseudoanonymous Identities from USOS identifiers MUST be stored only in the production secrets and MUST be known to at most 2 members of the project team.
 
 - **Verification:** code review of Administrator endpoints, and a list of key holders kept by the team.
 - **Priority:** Must.
@@ -254,9 +254,9 @@ Adding a Study Programme, including one of another Field of Study or faculty, MU
 - **Verification:** adding a second Study Programme in a test environment.
 - **Priority:** Must.
 
-### NFR-30 New Sign-in Methods
+### NFR-30 New Login Methods
 
-Adding a Sign-in Method other than USOS MUST NOT require changing existing Accounts or their content.
+Adding a Login Method other than USOS MUST NOT require changing existing Accounts or their content.
 
 - **Verification:** design review of the Account model.
 - **Priority:** Should.
@@ -265,7 +265,7 @@ Adding a Sign-in Method other than USOS MUST NOT require changing existing Accou
 
 ### NFR-31 Privacy information
 
-Before a Visitor signs in for the first time, the Welcome Page MUST tell them: who the data controller is and how to contact them, which data PutWiki processes and why, that Students are pseudonymous rather than anonymous, how long data is kept, including that a Posting Restriction outlives a deleted Account for up to 6 months, that a deleted Opinion under an unresolved Report is kept for up to 30 days, that a removed Opinion is kept for 6 months, and that unresolved Reports of a deleted Account are kept until they are resolved, and their rights under the GDPR.
+Before a Visitor signs in for the first time, the Welcome Page MUST tell them: who the data controller is and how to contact them, which data PutWiki processes and why, that Students are Pseudoanonymous rather than anonymous, how long data is kept, including that a Posting Restriction outlives a deleted Account for up to 6 months, that a deleted Opinion under an unresolved Report is kept for up to 30 days, that a removed Opinion is kept for 6 months, and that unresolved Reports of a deleted Account are kept until they are resolved, and their rights under the GDPR.
 
 - **Verification:** review of the Welcome Page against GDPR articles 13 and 14.
 - **Priority:** Must.
