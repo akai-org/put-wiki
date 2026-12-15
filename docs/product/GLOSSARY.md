@@ -50,7 +50,7 @@ _Avoid_: Course type, subject type, course form
 A group of students taking one **Class Type** of a **Course** in one **Term**, taught by one or more **Lecturers**. Its **Course**, its **Class Type** and each of its **Lecturers** together point to one **Teaching Assignment**, so a **Class Group** taught by N **Lecturers** belongs to N **Teaching Assignments**.
 
 **Lecturer** _(prowadzący)_:
-A person who teaches at least one **Class Group**, regardless of their position or **Academic Title**, including doctoral students.
+A person who teaches or has taught at least one **Class Group**, regardless of their position or **Academic Title**, including doctoral students.
 _Avoid_: Academic teacher, teacher, instructor, professor
 
 **Academic Title** _(tytuł / stopień naukowy)_:
@@ -66,7 +66,7 @@ The state of a **Teaching Assignment** that had no **Class Group** in the curren
 _Avoid_: Archived, deleted
 
 **Data Import** _(import danych)_:
-The automatic transfer of **Courses**, **Teaching Assignments** and **Lecturers** from official PUT sources into PutWiki, run every day or on an **Administrator**'s request.
+The automatic transfer of **Courses**, **Teaching Assignments**, **Lecturers** and **Grade Distributions** from official PUT sources into PutWiki, run every day or on an **Administrator**'s request.
 _Avoid_: Sync, scraping
 
 ## Pages
@@ -144,7 +144,7 @@ A **Student** whom USOS reports as currently studying at PUT. Only an **Active S
 _Avoid_: Verified student, current student
 
 **Former Student** _(były student)_:
-A **Student** whom USOS no longer reports as currently studying at PUT, e.g. a graduate. A **Former Student** can read, delete their own content and **Report** **Opinions**, but cannot **Publish**.
+A **Student** whom USOS no longer reports as currently studying at PUT, e.g. a graduate.
 _Avoid_: Graduate, alumnus, inactive user
 
 **Student Status** _(status studenta)_:
