@@ -6,7 +6,7 @@ This document describes the high level architecture of the PutWiki.
 [docs](../../server/README.md#architecture-overview)
 
 ## Frontend architecture
-[docs](../../client/README.md#architecture-overview)
+[docs](../../client/README.md#architecture--development-conventions)
 
 ## C4 model diagrams
 

@@ -61,7 +61,7 @@ A detailed description of our workflow (task planning, issues, branching strateg
 3. Work locally and commit frequently.
 4. Open a Pull Request (PR) to `main` branch.
 5. Once all status checks (CI) pass and you receive at least one approval, merge it. CD pipeline will create release if you changed anything related to `client/` or `server/` directories.
-6. Manually deploy your released changes. See [deployment docs](../architecture/deployment.md#how-to-deploy-released-changes-to-production) for more details.
+6. Manually deploy your released changes. See [deployment docs](docs/architecture/deployment.md#how-to-deploy-released-changes-to-production) for more details.
 7. Check that your feature works as expected on production.
 
 Done!
