@@ -4,7 +4,7 @@
 Accepted
 
 ## Context
-We have four primary business areas identified so far: Users, Academic Teachers (lecturers), Opinions and Courses. Our architecture ([BE-001](./BE-001_dependency-inversion-and-domain-isolation.md)) already separates business logic from infrastructure.
+We have four primary business areas identified so far: Users, Academic Teachers (lecturers), Opinions and Courses. Our architecture ([BE-001](./BE-001-dependency-inversion-and-domain-isolation.md)) already separates business logic from infrastructure.
 
 We need to decide the deployment unit and the structural boundaries of the system. Our team is small, requirements are evolving and the boundaries between business areas are not fully understood yet, so we need maximum development speed and simplicity, while keeping a path to stricter modularization.
 

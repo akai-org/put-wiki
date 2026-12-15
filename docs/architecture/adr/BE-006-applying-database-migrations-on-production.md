@@ -14,7 +14,7 @@ We decided to generate an idempotent SQL script during the backend continuous de
 - SQL script is just plain text and can be easily generated without focusing on Github Runner architecture (x64/arm).
 - Executing the script via `docker compose exec` reuses the existing database container. It requires no additional temporary or not migration containers or SDKs installed on the Raspberry Pi. Except `gh` CLI to download it
 - Storing the `migration.sql` file in GitHub Releases permanently links the exact database state required for that specific backend version, making debugging easier.
-- Running migrations as a separate manual step aligns with our deployment strategy [DEVOPS-001](./DEVOPS-001_independent-versioning-and-2-step-deployment.md). It allows us to apply schema changes securely while the app is in maintenance mode. Having it as manual simplifies workflow's code and means that it is launched only when necessary. It separates infrastructure from application code deployment.
+- Running migrations as a separate manual step aligns with our deployment strategy [DEVOPS-001](./DEVOPS-001-independent-versioning-and-2-step-deployment.md). It allows us to apply schema changes securely while the app is in maintenance mode. Having it as manual simplifies workflow's code and means that it is launched only when necessary. It separates infrastructure from application code deployment.
 
 ### (-):
 - Developers must remember an extra manual step: they must check if they added any migrations and trigger the workflow for applying db migrations to prod before deploying the application code.
@@ -30,4 +30,4 @@ Considered options and why we rejected them:
 
 ## Links to external or internal resources
 - [Applying Migrations by Microsoft](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying?tabs=dotnet-core-cli)
-- [DEVOPS-001 Independent versioning and 2-step deployment](./DEVOPS-001_independent-versioning-and-2-step-deployment.md)
+- [DEVOPS-001 Independent versioning and 2-step deployment](./DEVOPS-001-independent-versioning-and-2-step-deployment.md)

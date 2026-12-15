@@ -4,7 +4,7 @@
 Accepted
 
 ## Context
-Writes go through rich aggregates loaded by repositories with change tracking ([BE-002](./BE-002_lightweight-domain-driven-design-and-repo-pattern.md)). Most web traffic, however, are reads that only display data, often combined from several tables. Loading and tracking whole aggregates for that is wasteful and would push UI-specific shapes into the Domain layer.
+Writes go through rich aggregates loaded by repositories with change tracking ([BE-002](./BE-002-lightweight-domain-driven-design-and-repo-pattern.md)). Most web traffic, however, are reads that only display data, often combined from several tables. Loading and tracking whole aggregates for that is wasteful and would push UI-specific shapes into the Domain layer.
 
 ## Decision
 We separate the write and read paths with a simplified **Command Query Responsibility Segregation** on a single database.
@@ -19,7 +19,7 @@ We separate the write and read paths with a simplified **Command Query Responsib
 ### (+):
 - No EF Core change tracking, only the needed columns are selected.
 - table joins and UI-specific shapes never leak into aggregates.
-- Query service interfaces keep data access in Infrastructure ([BE-001](./BE-001_dependency-inversion-and-domain-isolation.md)).
+- Query service interfaces keep data access in Infrastructure ([BE-001](./BE-001-dependency-inversion-and-domain-isolation.md)).
 - flow: controller -> handler -> port can be followed easily with "go to definition" in IDE.
 
 ### (-):
@@ -32,7 +32,7 @@ Considered options and why we rejected them:
 
 1. **MediatR / in-memory message bus:** Rejected. It hides the execution path behind dynamic dispatch. Explicit handlers are easier to trace and debug.
 
-2. **`DbContext` used directly in Application query handlers:** Rejected. Application would depend on EF Core, breaking [BE-001](./BE-001_dependency-inversion-and-domain-isolation.md).
+2. **`DbContext` used directly in Application query handlers:** Rejected. Application would depend on EF Core, breaking [BE-001](./BE-001-dependency-inversion-and-domain-isolation.md).
 
 3. **Query handlers implemented in Infrastructure behind a generic `IQueryHandler<TQuery, TResult>`:** Rejected for now. It removes per-query interfaces, but read-side logic would move out of Application, and for consistency we would need generic interfaces for command handlers as well.
 
