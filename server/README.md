@@ -3,7 +3,7 @@
 The server side app written in ASP.NET Core (C#). Data is mainly persisted in relational PostgreSQL database.
 
 You need to install:
-- .NET platform (to choose right version see [notes](./README.md#Notes))
+- .NET platform (to choose right version see [notes](./README.md#notes))
 - Docker
 
 > [!NOTE]
@@ -30,7 +30,7 @@ The solution (`PutWiki.slnx`) has one project per architecture layer:
 | `Presentation` | ASP.NET Core app (startup project): controllers and request DTOs. Deals with HTTP only and wiring up everything |
 | `PutWiki.UnitTests` | Unit tests grouped by layer (Domain/, Application/, Infrastructure/)                                            |
 
-Which project may reference which is described in [BE-001](../docs/architecture/adr/BE-001_dependency-inversion-and-domain-isolation.md).
+Which project may reference which is described in [BE-001](../docs/architecture/adr/BE-001-dependency-inversion-and-domain-isolation.md).
 
 ```
 server/
@@ -65,7 +65,7 @@ A feature is a business area (e.g. `Users`, `AcademicTeachers`), not a single th
 A new use case in an existing feature goes into that feature's folders. Register new classes in the layer's `Extensions/{LayerName}Configuration.cs` file.
 
 > [!NOTE]
-> Why it's organized this way is described in the ADRs: [BE-001](../docs/architecture/adr/BE-001_dependency-inversion-and-domain-isolation.md) (layers), [BE-003](../docs/architecture/adr/BE-003_read-and-write-separation.md) (commands and queries) and [BE-005](../docs/architecture/adr/BE-005_monolithic-application.md) (feature folders).
+> Why it's organized this way is described in the ADRs: [BE-001](../docs/architecture/adr/BE-001-dependency-inversion-and-domain-isolation.md) (layers), [BE-003](../docs/architecture/adr/BE-003-read-and-write-separation.md) (commands and queries) and [BE-005](../docs/architecture/adr/BE-005-monolithic-application.md) (feature folders).
 
 ## How to run it?
 
@@ -182,7 +182,7 @@ When you change the model (e.g. new field to entity in Domain layer that is proj
 
 After adding migration and commiting it into git repo, usually you would apply it to update database schema. We automated this step so you don't have to do anything. When this app starts with runtime environment defined as `Development` (no matter whether with Docker Compose or locally), then all migrations are applied automatically.
 
-However on production this had to be done different. See [this ADR](../docs/architecture/adr/BE-006_applying-database-migrations-on-production.md) for more details. Assuming that your merged PR included new migration you will have to follow [additional step](../docs/architecture/deployment.md#applying-database-migrations-to-production-optional-step) during deployment.
+However on production this had to be done different. See [this ADR](../docs/architecture/adr/BE-006-applying-database-migrations-on-production.md) for more details. Assuming that your merged PR included new migration you will have to follow [additional step](../docs/architecture/deployment.md#applying-database-migrations-to-production-optional-step) during deployment.
 
 ## NuGet packages
 
