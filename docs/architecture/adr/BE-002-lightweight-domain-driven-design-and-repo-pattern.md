@@ -27,7 +27,7 @@ We adopt lightweight **Domain-Driven Design** concepts combined with the **Repos
 
 ### (-):
 - Encapsulated aggregates need explicit EF Core configuration (backing fields, value converters) which requires additional code.
-- Changing a single property requires loading the whole aggregate. Reads avoid this cost, see [BE-003](./BE-003_read-and-write-separation.md).
+- Changing a single property requires loading the whole aggregate. Reads avoid this cost, see [BE-003](./BE-003-read-and-write-separation.md).
 
 ## Alternatives
 Considered options and why we rejected them:
