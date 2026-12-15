@@ -28,7 +28,7 @@ Conventions:
 | [UC-10 Delete own Opinion](#uc-10-delete-own-opinion) | BC3 | Student |
 | [UC-11 Rate Teaching Assignment](#uc-11-rate-teaching-assignment) | BC3 | Active Student |
 | [UC-12 Vote on Opinion](#uc-12-vote-on-opinion) | BC3 | Active Student |
-| [UC-13 View own Account](#uc-13-view-own-account) | BC4 | Student |
+| [UC-13 View Private Profile](#uc-13-view-private-profile) | BC4 | Student |
 | [UC-14 Set Nickname](#uc-14-set-nickname) | BC4 | Active Student |
 | [UC-15 View Public Profile](#uc-15-view-public-profile) | BC4 | Student |
 | [UC-16 Delete Account](#uc-16-delete-account) | BC4 | Student |
@@ -331,7 +331,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 ## BC4 Managing own account
 
-### UC-13 View own Account
+### UC-13 View Private Profile
 
 - **Goal:** The Student reviews what PutWiki holds about them and what happened to their content.
 - **Actors:** Student (primary).
@@ -340,7 +340,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 **Main scenario**
 
-1. The Student opens their Account.
+1. The Student opens their Private Profile.
 2. PutWiki shows their Nickname, or that none is set, the date the Account was created and their Student Status. After a Nickname Reset it shows the reason category and the contact email address for asking for a review.
 3. PutWiki shows their Posting Restriction with its reason and end date, if they have one.
 4. PutWiki shows their Opinions, including removed ones with the reason category of the Removal and the contact email address for asking for a review, and marks restored ones.
@@ -414,7 +414,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **2a.** The Student has a Posting Restriction: PutWiki also explains that the Posting Restriction stays until its end date and applies to a new Account they create.
 - **3a.** The Student does not confirm: nothing changes.
 - **4a.** A Report about one of the Student's Opinions is unresolved: PutWiki keeps that Opinion hidden from everyone except Administrators until the Report is resolved.
-- **4b.** The Student has a Posting Restriction: PutWiki keeps it, linked only to the Student's Pseudonymous Identity.
+- **4b.** The Student has a Posting Restriction: PutWiki keeps it, linked only to the Student's Pseudoanonymous Identity.
 - **4c.** A Report the Student sent is unresolved: PutWiki keeps it, no longer linked to any Account, until it is resolved.
 
 **Business rules:** [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-36](./business-rules.md#br-36-account-deletion), [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account), [BR-60](./business-rules.md#br-60-keeping-reports).
@@ -475,7 +475,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 1. The Administrator chooses to remove an Opinion.
 2. The Administrator chooses the reason category.
 3. PutWiki hides the Opinion from everyone except its author and Administrators.
-4. PutWiki shows the author on their Account that the Opinion was removed, why, and the contact email address for asking for a review.
+4. PutWiki shows the author in their Private Profile that the Opinion was removed, why, and the contact email address for asking for a review.
 5. PutWiki resolves all unresolved Reports about the Opinion as upheld and records the decision.
 
 **Extensions**
@@ -497,7 +497,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 1. The Administrator chooses to restrict the author of an Opinion.
 2. The Administrator gives the reason and the end date.
 3. PutWiki records the Posting Restriction and the decision.
-4. PutWiki shows the Student the Posting Restriction, its reason and its end date on their Account.
+4. PutWiki shows the Student the Posting Restriction, its reason and its end date in their Private Profile.
 
 **Extensions**
 
@@ -540,7 +540,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 2. PutWiki lists them, latest Removal first, each with its text, its Teaching Assignment, the reason category and the date of the Removal.
 3. The Administrator chooses one and restores it.
 4. PutWiki publishes the Opinion again with its Votes, ends the Removal and records the decision.
-5. PutWiki shows the author on their Account that the Opinion was restored.
+5. PutWiki shows the author in their Private Profile that the Opinion was restored.
 
 **Extensions**
 
@@ -561,7 +561,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 2. The Administrator chooses the reason category.
 3. PutWiki takes the Nickname away from the Student's Account, makes it free for others and records the decision.
 4. PutWiki shows on the Student's Opinions that an Administrator reset their Nickname, without a link to their Public Profile.
-5. PutWiki shows the Student on their Account that their Nickname was reset, why, and the contact email address for asking for a review.
+5. PutWiki shows the Student in their Private Profile that their Nickname was reset, why, and the contact email address for asking for a review.
 
 **Extensions**
 
@@ -650,7 +650,7 @@ Included in [UC-01](#uc-01-sign-in-with-usos).
 These capabilities are planned after the MVP. They get use case numbers when they are specified.
 
 - **My Courses** on the Home Page: the Student's Courses from USOS, grouped by Academic Year, with shortcuts to rate them and write Opinions.
-- **Additional Sign-in Methods**, such as a Google account, so that a Former Student can still sign in after USOS stops letting them in.
+- **Additional Login Methods**, such as a Google account, so that a Former Student can still sign in after USOS stops letting them in.
 - **Karma**: a score of a Student's contribution shown on their Public Profile.
 - **Community scales** for Courses, such as difficulty and workload, and **tags**.
 - **Material Links**: links to notes and materials useful for a Course, managed by Administrators.

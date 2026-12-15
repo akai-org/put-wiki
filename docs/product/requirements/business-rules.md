@@ -193,7 +193,7 @@ PutWiki MUST keep a removed Opinion visible only to its author and to Administra
 
 ### BR-56 Posting Restriction outlives the Account
 
-When a Student with a Posting Restriction deletes their Account, PutWiki MUST keep the Posting Restriction, linked only to their Pseudonymous Identity, until it ends or an Administrator lifts it. If the same person creates a new Account meanwhile, PutWiki MUST give the Posting Restriction to the new Account.
+When a Student with a Posting Restriction deletes their Account, PutWiki MUST keep the Posting Restriction, linked only to their Pseudoanonymous Identity, until it ends or an Administrator lifts it. If the same person creates a new Account meanwhile, PutWiki MUST give the Posting Restriction to the new Account.
 
 ### BR-60 Keeping Reports
 
