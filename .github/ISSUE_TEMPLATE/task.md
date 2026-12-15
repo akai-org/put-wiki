@@ -15,9 +15,8 @@ Short description of what needs to be done.
 - Requirements: UC-<NN>, BR-<NN>, NFR-<NN> (if any)
 
 ## [Acceptance criteria](https://www.atlassian.com/work-management/project-management/acceptance-criteria)
-- [ ] [Condition 1]
-- [ ] [Condition 2]
-- [ ] [Condition 3]
+- [ ] [Verifiable result of this task, e.g. "Submitting an Opinion that is too short returns a validation error (BR-22)"]
+- [ ] [...]
 
 ## Notes
 Important context.
