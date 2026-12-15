@@ -62,7 +62,7 @@ A **Lecturer** teaching one **Class Type** of one **Course**, whatever the **Aca
 _Avoid_: Course type, class, lecturer's course
 
 **Inactive** _(nieprowadzony)_:
-The state of a **Teaching Assignment** that had no **Class Group** in the current **Term** or the two **Terms** before it, and of a **Course** or **Lecturer** all of whose **Teaching Assignments** are **Inactive**. An **Inactive** item is kept with all its **Opinions**, never deleted.
+The state of a **Teaching Assignment** that had no **Class Group** in the current **Term** or the two **Terms** before it, and of a **Course** or **Lecturer** all of whose **Teaching Assignments** are **Inactive**.
 _Avoid_: Archived, deleted
 
 **Data Import** _(import danych)_:
@@ -132,7 +132,7 @@ A person's identity in PutWiki, created when someone without an **Account** sign
 _Avoid_: User, student account, private profile
 
 **Pseudoanonymous Identity** _(tożsamość pseudoanonimowa)_:
-The identity PutWiki derives from a person's USOS identifier without storing the identifier itself. It is the same for every **Account** the person ever has, so a **Posting Restriction** stays with it after the **Account** is deleted.
+The identity PutWiki derives from a person's USOS identifier without storing the identifier itself. It is the same for every **Account** the person ever has.
 _Avoid_: USOS ID, hashed ID, user ID
 
 **Student** _(student)_:
@@ -140,7 +140,7 @@ A person who has an **Account**. Their **Student Status** is either **Active Stu
 _Avoid_: User, member
 
 **Active Student** _(aktywny student)_:
-A **Student** whom USOS reports as currently studying at PUT. Only an **Active Student** without a **Posting Restriction** may **Publish**.
+A **Student** whom USOS reports as currently studying at PUT.
 _Avoid_: Verified student, current student
 
 **Former Student** _(były student)_:
@@ -152,7 +152,7 @@ Whether a **Student** is an **Active Student** or a **Former Student**, as last 
 _Avoid_: Student standing, account status, account state
 
 **Participation** _(udział w zajęciach)_:
-The fact that a **Student** was in a **Class Group** of a **Teaching Assignment**, in any **Academic Year**, as reported by USOS. A **Student** may **Publish** an **Opinion** or a **Rating** only about a **Teaching Assignment** they have **Participation** in.
+The fact that a **Student** was in a **Class Group** of a **Teaching Assignment**, in any **Academic Year**, as reported by USOS.
 _Avoid_: Enrolment, attendance, registration
 
 **Login Method** _(metoda logowania)_:
@@ -160,7 +160,7 @@ A way a person proves they own an **Account**. USOS is the only one an **Account
 _Avoid_: Login provider, identity provider
 
 **Administrator** _(administrator)_:
-A **Student** whose **Account** has the administrator role, which is granted manually and allows moderating content and maintaining data. The role is independent of their **Student Status** and of any **Posting Restriction**.
+A **Student** whose **Account** has the administrator role, which allows moderating content and maintaining data.
 _Avoid_: Moderator, admin user, editor
 
 **Nickname** _(pseudonim)_:
@@ -192,7 +192,7 @@ _Avoid_: Post, contribute
 ## Moderation
 
 **Content Check** _(automatyczna weryfikacja treści)_:
-The automatic screening an **Opinion** passes before it is published; an **Opinion** that fails is rejected with a reason.
+The automatic screening an **Opinion** passes before it is published.
 _Avoid_: Filter, auto-moderation
 
 **Report** _(zgłoszenie)_:
@@ -200,13 +200,13 @@ A **Student**'s notice to **Administrators** that an **Opinion** may be illegal 
 _Avoid_: Flag, complaint, notice
 
 **Removal** _(usunięcie przez administratora)_:
-An **Administrator**'s decision to take down an **Opinion**; its author sees that it was removed and why. An **Administrator** can undo it while the **Opinion** is kept, which restores the **Opinion**.
+An **Administrator**'s decision to take down an **Opinion**.
 _Avoid_: Moderation, ban, deletion (deletion is what an author does to their own **Opinion**)
 
 **Nickname Reset** _(reset pseudonimu)_:
-An **Administrator**'s decision to take a **Student**'s **Nickname** away; the **Student** sees it and why.
+An **Administrator**'s decision to take a **Student**'s **Nickname** away.
 _Avoid_: Nickname removal, rename, nickname ban
 
 **Posting Restriction** _(blokada publikowania)_:
-An **Administrator**'s decision that a **Student** may not **Publish** until a set end date, at most 6 months ahead, or until it is lifted earlier; the **Student** sees it, why and until when. Deleting the **Account** does not end it.
+An **Administrator**'s decision that a **Student** may not **Publish** until a set end date, or until it is lifted earlier.
 _Avoid_: Ban, ban flag, suspension
