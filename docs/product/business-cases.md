@@ -8,16 +8,17 @@ A business case (BC) describes, at business level, how people achieve a goal wit
 Conventions:
 
 - Business cases are numbered `BC1`, `BC2`, …, and each one is tracked as one Business Case issue on GitHub.
-- Use cases are numbered `UC-01`, `UC-02`, … in one sequence across all business cases. A number never changes and is never reused, even if the use case moves to another business case or is dropped, so tests and issues can refer to it safely. The overview below shows which use cases support which business case.
+- Use cases are numbered `UC-01`, `UC-02`, … in one sequence across all business cases. A number never changes and is never reused, even if the use case moves to another business case or is dropped, so code and issues can refer to it safely. The overview below shows which use cases support which business case.
 - A step marked _(system)_ is done by PutWiki without a person acting.
 
 ## Actors
 
 | Actor | Kind | Role |
 |---|---|---|
-| Visitor | Person | Someone who has not signed in. |
-| Student | Person | An Active Student or a Former Student, signed in with their Account. |
-| Administrator | Person | A person whose Account has the administrator role, who moderates content and maintains data. The role does not depend on their Student Status. |
+| Visitor | Person | Reads the Welcome Page and signs in. |
+| Student | Person | Researches Courses and Lecturers, Reports Opinions and manages their own content and Account. |
+| Active Student | Person | Does everything a Student does, and also sets a Nickname and Publishes. |
+| Administrator | Person | Moderates content and maintains data. |
 | USOS | External system | PUT's student information system. It signs people in and provides Student Status, Participation, Grade Distributions and official data about Courses and Lecturers. |
 | Scheduler | Time | Starts work that PutWiki runs on a schedule. |
 
@@ -28,7 +29,7 @@ Conventions:
 | [BC1 Joining PutWiki](#bc1-joining-putwiki) | Visitor | [UC-01](./requirements/functional.md#uc-01-sign-in-with-usos), [UC-02](./requirements/functional.md#uc-02-complete-onboarding), [UC-03](./requirements/functional.md#uc-03-sign-out) |
 | [BC2 Researching a course](#bc2-researching-a-course) | Student | [UC-04](./requirements/functional.md#uc-04-find-course), [UC-05](./requirements/functional.md#uc-05-view-course-profile), [UC-06](./requirements/functional.md#uc-06-browse-opinions), [UC-07](./requirements/functional.md#uc-07-find-lecturer), [UC-08](./requirements/functional.md#uc-08-view-lecturer-profile) |
 | [BC3 Sharing experience](#bc3-sharing-experience) | Active Student | [UC-09](./requirements/functional.md#uc-09-publish-opinion), [UC-10](./requirements/functional.md#uc-10-delete-own-opinion), [UC-11](./requirements/functional.md#uc-11-rate-teaching-assignment), [UC-12](./requirements/functional.md#uc-12-vote-on-opinion) |
-| [BC4 Managing own account](#bc4-managing-own-account) | Student | [UC-13](./requirements/functional.md#uc-13-view-own-account), [UC-14](./requirements/functional.md#uc-14-set-nickname), [UC-15](./requirements/functional.md#uc-15-view-public-profile), [UC-16](./requirements/functional.md#uc-16-delete-account) |
+| [BC4 Managing own account](#bc4-managing-own-account) | Student | [UC-13](./requirements/functional.md#uc-13-view-private-profile), [UC-14](./requirements/functional.md#uc-14-set-nickname), [UC-15](./requirements/functional.md#uc-15-view-public-profile), [UC-16](./requirements/functional.md#uc-16-delete-account) |
 | [BC5 Moderating content](#bc5-moderating-content) | Student, Administrator | [UC-17](./requirements/functional.md#uc-17-report-opinion), [UC-18](./requirements/functional.md#uc-18-review-report), [UC-19](./requirements/functional.md#uc-19-remove-opinion), [UC-20](./requirements/functional.md#uc-20-impose-posting-restriction), [UC-21](./requirements/functional.md#uc-21-lift-posting-restriction), [UC-25](./requirements/functional.md#uc-25-restore-opinion), [UC-26](./requirements/functional.md#uc-26-reset-nickname) |
 | [BC6 Keeping data current](#bc6-keeping-data-current) | Scheduler, Administrator | [UC-22](./requirements/functional.md#uc-22-import-data), [UC-23](./requirements/functional.md#uc-23-refresh-student-data), [UC-24](./requirements/functional.md#uc-24-hide-lecturer-data) |
 
@@ -60,7 +61,7 @@ Conventions:
 
 ## BC2 Researching a course
 
-**Goal:** A Student learns what to expect from a Course and its Lecturers before or during taking it, e.g. when choosing an elective or preparing for an exam.
+**Goal:** A Student learns what to expect from a Course and its Lecturers before or during taking it, e.g. when choosing an elective course or preparing for an exam.
 **Primary actor:** Student (Active or Former).
 **Trigger:** The Student wants to know more about a Course or a Lecturer.
 
@@ -103,7 +104,7 @@ Conventions:
 **Primary actor:** Student (Active or Former).
 **Trigger:** The Student wants to review or change something about their Account.
 
-1. The Student opens their Account. It shows their Opinions, any Removal of them with its reason, any Posting Restriction with its reason and end date, and the outcome of Reports they sent. **[UC-13 View own Account](./requirements/functional.md#uc-13-view-own-account)**
+1. The Student opens their Private Profile. It shows their Opinions, any Removal of them with its reason, any Posting Restriction with its reason and end date, and the outcome of Reports they sent. **[UC-13 View Private Profile](./requirements/functional.md#uc-13-view-private-profile)**
 2. The Student changes their Nickname, at most once every 30 days. **[UC-14 Set Nickname](./requirements/functional.md#uc-14-set-nickname)**
 3. The Student looks at another Student's Public Profile, reached from one of their Opinions. **[UC-15 View Public Profile](./requirements/functional.md#uc-15-view-public-profile)**
 4. The Student deletes their Account, which also erases their Opinions, Votes and Ratings. **[UC-16 Delete Account](./requirements/functional.md#uc-16-delete-account)**
@@ -121,7 +122,7 @@ Conventions:
 1. _(system)_ The Content Check stops obvious problems, such as spam, links and vulgar words, before an Opinion is published. This is part of [UC-09](./requirements/functional.md#uc-09-publish-opinion).
 2. A Student who believes a published Opinion is illegal or breaks the rules Reports it. **[UC-17 Report Opinion](./requirements/functional.md#uc-17-report-opinion)**
 3. An Administrator reviews the Report and either dismisses it or takes the Opinion down. The Student who sent the Report sees the outcome. **[UC-18 Review Report](./requirements/functional.md#uc-18-review-report), [UC-19 Remove Opinion](./requirements/functional.md#uc-19-remove-opinion)**
-4. The author of a removed Opinion sees on their Account that it was removed, why, and where to ask for a review. If an Administrator finds the Removal was wrong, they restore the Opinion. Until then, and while PutWiki keeps the removed Opinion, the author cannot write another Opinion about the same Teaching Assignment. **[UC-25 Restore Opinion](./requirements/functional.md#uc-25-restore-opinion)**
+4. The author of a removed Opinion sees in their Private Profile that it was removed, why, and where to ask for a review. If an Administrator finds the Removal was wrong, they restore the Opinion. Until then, and while PutWiki keeps the removed Opinion, the author cannot write another Opinion about the same Teaching Assignment. **[UC-25 Restore Opinion](./requirements/functional.md#uc-25-restore-opinion)**
 5. When a Student's Nickname breaks the rules, an Administrator reaches the Student through one of their Opinions and resets the Nickname. The Student sees why and can set a new Nickname at once. **[UC-26 Reset Nickname](./requirements/functional.md#uc-26-reset-nickname)**
 6. When a Student keeps breaking the rules, an Administrator imposes a Posting Restriction on them for up to 6 months and can lift it earlier. Deleting the Account does not end the Posting Restriction. **[UC-20 Impose Posting Restriction](./requirements/functional.md#uc-20-impose-posting-restriction), [UC-21 Lift Posting Restriction](./requirements/functional.md#uc-21-lift-posting-restriction)**
 
