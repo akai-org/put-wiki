@@ -7,7 +7,7 @@ import { cn } from '@/utils';
 function Pagination({ className, ...props }: React.ComponentProps<'nav'>) {
   return (
     <nav
-      aria-label="pagination"
+      aria-label="Paginacja"
       className={cn('mx-auto flex w-full justify-center', className)}
       data-slot="pagination"
       role="navigation"
@@ -73,7 +73,7 @@ function PaginationPrevious({
 }: React.ComponentProps<typeof PaginationLink>) {
   return (
     <PaginationLink
-      aria-label="Go to previous page"
+      aria-label="Przejdź do poprzedniej strony"
       className={cn('gap-1 px-2.5 sm:pl-2.5', className)}
       size="default"
       {...props}
@@ -91,7 +91,7 @@ function PaginationNext({
 }: React.ComponentProps<typeof PaginationLink>) {
   return (
     <PaginationLink
-      aria-label="Go to next page"
+      aria-label="Przejdź do następnej strony"
       className={cn('gap-1 px-2.5 sm:pr-2.5', className)}
       size="default"
       {...props}

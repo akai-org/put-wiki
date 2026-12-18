@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CoursesIndexRouteImport } from './routes/courses/index'
 import { Route as CoursesSlugRouteImport } from './routes/courses/$slug'
 import { Route as DegreeCoursesSlugRouteImport } from './routes/degree-courses/$slug'
 import { Route as LecturersIndexRouteImport } from './routes/lecturers/index'
@@ -19,6 +20,11 @@ import { Route as ProfilesSlugRouteImport } from './routes/profiles/$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesIndexRoute = CoursesIndexRouteImport.update({
+  id: '/courses/',
+  path: '/courses/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CoursesSlugRoute = CoursesSlugRouteImport.update({
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/degree-courses/$slug': typeof DegreeCoursesSlugRoute
   '/lecturers/$slug': typeof LecturersSlugRoute
   '/profiles/$slug': typeof ProfilesSlugRoute
+  '/courses/': typeof CoursesIndexRoute
   '/lecturers/': typeof LecturersIndexRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/degree-courses/$slug': typeof DegreeCoursesSlugRoute
   '/lecturers/$slug': typeof LecturersSlugRoute
   '/profiles/$slug': typeof ProfilesSlugRoute
+  '/courses': typeof CoursesIndexRoute
   '/lecturers': typeof LecturersIndexRoute
 }
 export interface FileRoutesById {
@@ -70,6 +78,7 @@ export interface FileRoutesById {
   '/degree-courses/$slug': typeof DegreeCoursesSlugRoute
   '/lecturers/$slug': typeof LecturersSlugRoute
   '/profiles/$slug': typeof ProfilesSlugRoute
+  '/courses/': typeof CoursesIndexRoute
   '/lecturers/': typeof LecturersIndexRoute
 }
 export interface FileRouteTypes {
@@ -80,6 +89,7 @@ export interface FileRouteTypes {
     | '/degree-courses/$slug'
     | '/lecturers/$slug'
     | '/profiles/$slug'
+    | '/courses/'
     | '/lecturers/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -88,6 +98,7 @@ export interface FileRouteTypes {
     | '/degree-courses/$slug'
     | '/lecturers/$slug'
     | '/profiles/$slug'
+    | '/courses'
     | '/lecturers'
   id:
     | '__root__'
@@ -96,6 +107,7 @@ export interface FileRouteTypes {
     | '/degree-courses/$slug'
     | '/lecturers/$slug'
     | '/profiles/$slug'
+    | '/courses/'
     | '/lecturers/'
   fileRoutesById: FileRoutesById
 }
@@ -105,6 +117,7 @@ export interface RootRouteChildren {
   DegreeCoursesSlugRoute: typeof DegreeCoursesSlugRoute
   LecturersSlugRoute: typeof LecturersSlugRoute
   ProfilesSlugRoute: typeof ProfilesSlugRoute
+  CoursesIndexRoute: typeof CoursesIndexRoute
   LecturersIndexRoute: typeof LecturersIndexRoute
 }
 
@@ -115,6 +128,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses/': {
+      id: '/courses/'
+      path: '/courses'
+      fullPath: '/courses/'
+      preLoaderRoute: typeof CoursesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/courses/$slug': {
@@ -161,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   DegreeCoursesSlugRoute: DegreeCoursesSlugRoute,
   LecturersSlugRoute: LecturersSlugRoute,
   ProfilesSlugRoute: ProfilesSlugRoute,
+  CoursesIndexRoute: CoursesIndexRoute,
   LecturersIndexRoute: LecturersIndexRoute,
 }
 export const routeTree = rootRouteImport

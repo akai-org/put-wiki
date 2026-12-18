@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { withRouterDecorator } from '@/tests/utils/withRouterDecorator';
+import { withAppProvidersDecorator } from '@/tests/utils/withAppProvidersDecorator';
 import { LecturerCard } from '../components/LecturerCard';
 
 const meta = {
   title: 'Features/Lecturers/LecturerCard',
   component: LecturerCard,
   tags: ['autodocs'],
-  decorators: [withRouterDecorator],
+  decorators: [withAppProvidersDecorator],
 } satisfies Meta<typeof LecturerCard>;
 
 export default meta;

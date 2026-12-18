@@ -1,6 +1,7 @@
-// TODO: this should be replaced to zod schema in the future
-interface User {
-  nickname?: string;
-}
+import { z } from 'zod';
 
-export type { User };
+export const userSchema = z.object({
+  nickname: z.string().optional(),
+});
+
+export type User = z.infer<typeof userSchema>;

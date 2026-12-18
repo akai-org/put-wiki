@@ -6,6 +6,32 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  /* ==================== New design ==================== */
+
+  /* Colors */
+  --brand: oklch(0.2522 0.0562 264.0043);
+  --brand-foreground: oklch(0.9762 0.0041 271.3698);
+
+  /* Colors: header */
+  --search-placeholder: oklch(0.9517 0.0128 266.699);
+  --search-icon: oklch(0.7887 0.0332 260.0199);
+
+  /* Colors: catalog surface */
+  --surface: oklch(1 0 0);
+  --surface-foreground: oklch(0.24 0.06 274);
+  --surface-muted-foreground: oklch(0.5 0.03 274);
+  --surface-border: oklch(0.91 0.015 274);
+  --tag: oklch(0.94 0.025 278);
+  --tag-foreground: oklch(0.36 0.09 276);
+  --surface-action: oklch(0.35 0.1 275);
+  --surface-action-foreground: oklch(1 0 0);
+
+  /* Shadows */
+  --shadow-surface: 0 8px 28px rgb(24 27 72 / 0.12);
+
+  /* ========== Old design: replace or remove over time ========== */
+
+  /* Colors */
   --background: oklch(0.3983 0.1418 271.4104);
   --foreground: oklch(1 0 0);
   --card: oklch(0.4329 0.1329 274.7071);
@@ -25,11 +51,15 @@
   --border: oklch(0.5189 0.0752 275.1704);
   --input: oklch(0.3813 0.0999 274.8329);
   --ring: oklch(0.7884 0.1595 73.8367);
+
+  /* Colors: charts */
   --chart-1: oklch(0.921 0.0601 75.0891);
   --chart-2: oklch(0.8492 0.1043 70.7423);
   --chart-3: oklch(0.7803 0.1447 66.3746);
   --chart-4: oklch(0.6929 0.1801 51.2116);
   --chart-5: oklch(0.5922 0.2038 35.791);
+
+  /* Colors: sidebar */
   --sidebar: oklch(0.3983 0.1418 271.4104);
   --sidebar-foreground: oklch(1 0 0);
   --sidebar-primary: oklch(0.6998 0.1456 283.7665);
@@ -38,18 +68,15 @@
   --sidebar-accent-foreground: oklch(0.18 0.0188 274.6495);
   --sidebar-border: oklch(0.5189 0.0752 275.1704);
   --sidebar-ring: oklch(0.7884 0.1595 73.8367);
-  --surface: oklch(1 0 0);
-  --surface-foreground: oklch(0.24 0.06 274);
-  --surface-muted-foreground: oklch(0.5 0.03 274);
-  --surface-border: oklch(0.91 0.015 274);
-  --tag: oklch(0.94 0.025 278);
-  --tag-foreground: oklch(0.36 0.09 276);
-  --surface-action: oklch(0.35 0.1 275);
-  --surface-action-foreground: oklch(1 0 0);
-  --shadow-surface: 0 8px 28px rgb(24 27 72 / 0.12);
+
+  /* Fonts */
   --font-sans: Manrope, ui-sans-serif, sans-serif, system-ui;
   --font-display: 'Google Sans Flex', Manrope, ui-sans-serif, sans-serif;
+
+  /* Radius */
   --radius: 0.625rem;
+
+  /* Shadows */
   --shadow-x: 16px;
   --shadow-y: 16px;
   --shadow-blur: 0px;
@@ -64,11 +91,40 @@
   --shadow-lg: 16px 16px 0 0 hsl(245 30% 17% / 0.64);
   --shadow-xl: 18px 18px 0 0 hsl(245 30% 17% / 0.7);
   --shadow-2xl: 22px 22px 0 0 hsl(245 30% 17% / 0.78);
+
+  /* Spacing */
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 }
 
 .dark {
+  /* ==================== New design ==================== */
+
+  /* Colors */
+  --brand: oklch(0.2522 0.0562 264.0043);
+  --brand-foreground: oklch(0.9762 0.0041 271.3698);
+
+  /* Colors: header */
+  --search-placeholder: oklch(0.9517 0.0128 266.699);
+  --search-icon: oklch(0.7887 0.0332 260.0199);
+
+  /* Colors: catalog surface */
+  --surface: var(--card);
+  --surface-foreground: var(--card-foreground);
+  --surface-muted-foreground: var(--muted-foreground);
+  --surface-border: var(--border);
+  --tag: var(--muted);
+  --tag-foreground: var(--foreground);
+  --surface-action: var(--primary);
+  --surface-action-foreground: var(--primary-foreground);
+
+  /* Shadows */
+  --shadow-cta: 0px 12px 32px rgba(15, 23, 42, 0.35);
+  --shadow-surface: 0 8px 28px rgb(10 12 36 / 0.35);
+
+  /* ========== Old design: replace or remove over time ========== */
+
+  /* Colors */
   --background: oklch(0.1658 0.0656 275.1396);
   --foreground: oklch(0.9706 0.0096 273.3572);
   --card: oklch(0.2468 0.0883 273.5152);
@@ -88,11 +144,15 @@
   --border: oklch(0.3406 0.074 274.6498);
   --input: oklch(0.2697 0.0702 275.0403);
   --ring: oklch(0.6991 0.1449 73.7274);
+
+  /* Colors: charts */
   --chart-1: oklch(0.8366 0.0856 247.8537);
   --chart-2: oklch(0.6805 0.169 259.7919);
   --chart-3: oklch(0.6002 0.1904 263.0848);
   --chart-4: oklch(0.5397 0.1902 264.1136);
   --chart-5: oklch(0.4803 0.1591 265.7009);
+
+  /* Colors: sidebar */
   --sidebar: oklch(0.1658 0.0656 275.1396);
   --sidebar-foreground: oklch(0.9706 0.0096 273.3572);
   --sidebar-primary: oklch(0.7288 0.1457 283.95);
@@ -101,18 +161,15 @@
   --sidebar-accent-foreground: oklch(0.9702 0 0);
   --sidebar-border: oklch(0.3406 0.074 274.6498);
   --sidebar-ring: oklch(0.6991 0.1449 73.7274);
-  --surface: var(--card);
-  --surface-foreground: var(--card-foreground);
-  --surface-muted-foreground: var(--muted-foreground);
-  --surface-border: var(--border);
-  --tag: var(--muted);
-  --tag-foreground: var(--foreground);
-  --surface-action: var(--primary);
-  --surface-action-foreground: var(--primary-foreground);
-  --shadow-surface: 0 8px 28px rgb(10 12 36 / 0.35);
+
+  /* Fonts */
   --font-sans: Manrope, ui-sans-serif, sans-serif, system-ui;
   --font-display: 'Google Sans Flex', Manrope, ui-sans-serif, sans-serif;
+
+  /* Radius */
   --radius: 0.625rem;
+
+  /* Shadows */
   --shadow-x: 14px;
   --shadow-y: 14px;
   --shadow-blur: 2px;
@@ -127,12 +184,71 @@
   --shadow-lg: 16px 16px 0 0 hsl(240 55% 55% / 0.52);
   --shadow-xl: 18px 18px 0 0 hsl(240 55% 55% / 0.58);
   --shadow-2xl: 20px 20px 0 0 hsl(240 55% 55% / 0.66);
-  --shadow-cta: 0px 12px 32px rgba(15, 23, 42, 0.35);
+
+  /* Spacing */
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 }
 
 @theme inline {
+  /* ==================== New design ==================== */
+
+  /* Colors */
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-surface-muted-foreground: var(--surface-muted-foreground);
+  --color-surface-border: var(--surface-border);
+  --color-tag: var(--tag);
+  --color-tag-foreground: var(--tag-foreground);
+  --color-surface-action: var(--surface-action);
+  --color-surface-action-foreground: var(--surface-action-foreground);
+
+  /* Shadows */
+  --shadow-header: 0 8px 24px rgb(22 41 87 / 0.07);
+  --shadow-cta: var(--shadow-cta);
+  --shadow-surface: var(--shadow-surface);
+
+  /* Backgrounds */
+  --background-image-gradient: linear-gradient(
+    110deg,
+    hsla(258, 22%, 66%, 1) 0%,
+    hsla(240, 42%, 69%, 1) 50%,
+    hsla(233, 51%, 37%, 1) 90%
+  );
+
+  /* Colors: header */
+  --color-search-placeholder: var(--search-placeholder);
+  --color-search-icon: var(--search-icon);
+
+  /* Fonts: header */
+  --text-logo-mark: 1.3125rem;
+  --text-logo-mark--line-height: 1.5625rem;
+
+  /* Sizes: header */
+  --container-header: 77.625rem;
+  --container-search: 29.5625rem;
+
+  /* Radius: header */
+  --radius-logo: 7px;
+  --radius-search: 12px;
+
+  /* Shadows: header */
+  --shadow-glass:
+    inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 -1px 0 rgb(255 255 255 / 0.14),
+    0 8px 24px rgb(22 41 87 / 0.12);
+
+  /*
+   * Animations: header. Two keyframe names on purpose: Radix only plays an exit animation
+   * whose name differs from the entry one, otherwise it removes the menu at once.
+   */
+  --animate-header-menu-in: header-menu-expand 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-header-menu-out: header-menu-collapse 240ms cubic-bezier(0.55, 0, 0.75, 0.2) both;
+
+  /* ========== Old design: replace or remove over time ========== */
+
+  /* Colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -152,11 +268,15 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
+  /* Colors: charts */
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+
+  /* Colors: sidebar */
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -165,23 +285,18 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --color-surface: var(--surface);
-  --color-surface-foreground: var(--surface-foreground);
-  --color-surface-muted-foreground: var(--surface-muted-foreground);
-  --color-surface-border: var(--surface-border);
-  --color-tag: var(--tag);
-  --color-tag-foreground: var(--tag-foreground);
-  --color-surface-action: var(--surface-action);
-  --color-surface-action-foreground: var(--surface-action-foreground);
 
+  /* Fonts */
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
 
+  /* Radius */
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
+  /* Shadows */
   --shadow-2xs: var(--shadow-2xs);
   --shadow-xs: var(--shadow-xs);
   --shadow-sm: var(--shadow-sm);
@@ -190,15 +305,6 @@
   --shadow-lg: var(--shadow-lg);
   --shadow-xl: var(--shadow-xl);
   --shadow-2xl: var(--shadow-2xl);
-  --shadow-cta: var(--shadow-cta);
-  --shadow-surface: var(--shadow-surface);
-
-  --background-image-gradient: linear-gradient(
-    110deg,
-    hsla(258, 22%, 66%, 1) 0%,
-    hsla(240, 42%, 69%, 1) 50%,
-    hsla(233, 51%, 37%, 1) 90%
-  );
 }
 
 @layer base {
@@ -222,5 +328,49 @@
   body {
     height: 100%;
     width: 100%;
+  }
+}
+
+/* ==================== Header: mobile menu ==================== */
+
+/*
+ * Open state of the panel; header-menu-expand starts from the bar alone. Rows: a copy of the bar
+ * (h-16), then the menu. The edges match shadow-glass; the last, huge spread shadow dims the page
+ * around the panel. Outer shadows never paint under their box, so the glass itself stays
+ * undimmed. Plain box-shadow lists (not Tailwind's composed shadow) so the keyframes can
+ * interpolate them.
+ */
+@utility header-menu-panel {
+  grid-template-rows: 4rem 1fr;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 0 -1px 0 rgb(255 255 255 / 0.14),
+    0 8px 24px rgb(22 41 87 / 0.12),
+    0 0 0 100vmax rgb(0 0 0 / 0.3);
+}
+
+/* Both run between the open panel and the bar alone: menu row folded to 0fr, square corners,
+ * page not dimmed. Collapse holds that last frame until Radix removes the panel. */
+@keyframes header-menu-expand {
+  from {
+    grid-template-rows: 4rem 0fr;
+    border-radius: 0;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      inset 0 -1px 0 rgb(255 255 255 / 0.14),
+      0 8px 24px rgb(22 41 87 / 0.12),
+      0 0 0 100vmax rgb(0 0 0 / 0);
+  }
+}
+
+@keyframes header-menu-collapse {
+  to {
+    grid-template-rows: 4rem 0fr;
+    border-radius: 0;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      inset 0 -1px 0 rgb(255 255 255 / 0.14),
+      0 8px 24px rgb(22 41 87 / 0.12),
+      0 0 0 100vmax rgb(0 0 0 / 0);
   }
 }

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { withRouterDecorator } from '@/tests/utils/withRouterDecorator';
+import { withAppProvidersDecorator } from '@/tests/utils/withAppProvidersDecorator';
 import { LecturersList } from '../components/LecturersList';
 import type { LecturerCatalogItem } from '../types/lecturerCatalog';
 
@@ -50,7 +50,7 @@ const meta = {
   title: 'Features/Lecturers/LecturersList',
   component: LecturersList,
   tags: ['autodocs'],
-  decorators: [withRouterDecorator],
+  decorators: [withAppProvidersDecorator],
 } satisfies Meta<typeof LecturersList>;
 
 export default meta;

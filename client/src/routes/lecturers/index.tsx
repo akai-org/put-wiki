@@ -17,17 +17,63 @@ import {
 } from '@/features/lecturers';
 
 const lecturersSearchSchema = z.object({
-  q: z.string().catch(''),
-  field: z.string().catch(''),
-  degree: z.string().catch(''),
-  classType: z.string().catch(''),
-  page: z.coerce.number().int().min(1).catch(1),
+  q: z.string().optional().catch(undefined),
+  field: z.string().optional().catch(undefined),
+  degree: z.string().optional().catch(undefined),
+  classType: z.string().optional().catch(undefined),
+  page: z.coerce.number().int().min(1).optional().catch(undefined),
 });
 
 type LecturersSearch = z.infer<typeof lecturersSearchSchema>;
 
+function normalizeSearch(search: LecturersSearch): LecturersSearch {
+  const next: LecturersSearch = {};
+
+  if (search.q) {
+    next.q = search.q;
+  }
+  if (search.field) {
+    next.field = search.field;
+  }
+  if (search.degree) {
+    next.degree = search.degree;
+  }
+  if (search.classType) {
+    next.classType = search.classType;
+  }
+  if (search.page && search.page > 1) {
+    next.page = search.page;
+  }
+
+  return next;
+}
+
+function buildPageHref(search: LecturersSearch, targetPage: number): string {
+  const params = new URLSearchParams();
+  const normalized = normalizeSearch({ ...search, page: targetPage });
+
+  if (normalized.q) {
+    params.set('q', normalized.q);
+  }
+  if (normalized.field) {
+    params.set('field', normalized.field);
+  }
+  if (normalized.degree) {
+    params.set('degree', normalized.degree);
+  }
+  if (normalized.classType) {
+    params.set('classType', normalized.classType);
+  }
+  if (normalized.page) {
+    params.set('page', String(normalized.page));
+  }
+
+  const queryString = params.toString();
+  return queryString ? `/lecturers?${queryString}` : '/lecturers';
+}
+
 export const Route = createFileRoute('/lecturers/')({
-  validateSearch: (search) => lecturersSearchSchema.parse(search),
+  validateSearch: (search) => normalizeSearch(lecturersSearchSchema.parse(search)),
   component: LecturersCatalogPage,
   pendingComponent: LecturersCatalogPending,
 });
@@ -154,10 +200,16 @@ function LecturersCatalogPending() {
 interface LecturersPaginationProps {
   currentPage: number;
   totalPages: number;
+  search: LecturersSearch;
   onPageChange: (page: number) => void;
 }
 
-function LecturersPagination({ currentPage, totalPages, onPageChange }: LecturersPaginationProps) {
+function LecturersPagination({
+  currentPage,
+  totalPages,
+  search,
+  onPageChange,
+}: LecturersPaginationProps) {
   if (totalPages <= 1) {
     return null;
   }
@@ -173,7 +225,7 @@ function LecturersPagination({ currentPage, totalPages, onPageChange }: Lecturer
           <PaginationPrevious
             aria-disabled={isFirstPage}
             className={isFirstPage ? 'pointer-events-none opacity-50' : undefined}
-            href={`?page=${Math.max(1, currentPage - 1)}`}
+            href={buildPageHref(search, Math.max(1, currentPage - 1))}
             onClick={(event) => {
               event.preventDefault();
               if (!isFirstPage) {
@@ -187,7 +239,7 @@ function LecturersPagination({ currentPage, totalPages, onPageChange }: Lecturer
         {pages.map((page) => (
           <PaginationItem key={page}>
             <PaginationLink
-              href={`?page=${page}`}
+              href={buildPageHref(search, page)}
               isActive={page === currentPage}
               onClick={(event) => {
                 event.preventDefault();
@@ -203,7 +255,7 @@ function LecturersPagination({ currentPage, totalPages, onPageChange }: Lecturer
           <PaginationNext
             aria-disabled={isLastPage}
             className={isLastPage ? 'pointer-events-none opacity-50' : undefined}
-            href={`?page=${Math.min(totalPages, currentPage + 1)}`}
+            href={buildPageHref(search, Math.min(totalPages, currentPage + 1))}
             onClick={(event) => {
               event.preventDefault();
               if (!isLastPage) {
@@ -219,8 +271,14 @@ function LecturersPagination({ currentPage, totalPages, onPageChange }: Lecturer
 }
 
 function LecturersCatalogPage() {
-  const { q, field, degree, classType, page } = Route.useSearch();
+  const search = Route.useSearch();
   const navigate = Route.useNavigate();
+
+  const q = search.q ?? '';
+  const field = search.field ?? '';
+  const degree = search.degree ?? '';
+  const classType = search.classType ?? '';
+  const page = search.page ?? 1;
 
   function updateSearch(
     updates: Partial<LecturersSearch>,
@@ -230,24 +288,17 @@ function LecturersCatalogPage() {
 
     void navigate({
       replace,
-      search: (prev) => ({
-        ...prev,
-        ...updates,
-        ...(resetPage ? { page: 1 } : {}),
-      }),
+      search: (prev) =>
+        normalizeSearch({
+          ...prev,
+          ...updates,
+          ...(resetPage ? { page: undefined } : {}),
+        }),
     });
   }
 
   function handleResetFilters() {
-    void navigate({
-      search: {
-        q: '',
-        field: '',
-        degree: '',
-        classType: '',
-        page: 1,
-      },
-    });
+    void navigate({ search: {} });
   }
 
   const totalPages = Math.max(1, Math.ceil(SORTED_LECTURERS.length / PAGE_SIZE));
@@ -312,6 +363,7 @@ function LecturersCatalogPage() {
       <LecturersPagination
         currentPage={safePage}
         onPageChange={(nextPage) => updateSearch({ page: nextPage }, { resetPage: false })}
+        search={search}
         totalPages={totalPages}
       />
     </div>
