@@ -1,4 +1,4 @@
-import { http, HttpResponse } from 'msw';
+import { http, HttpResponse } from 'msw/http';
 import { getDevSession } from '@/features/auth';
 
 export const mockUser = { nickname: 'Lolek' };

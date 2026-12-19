@@ -1,4 +1,4 @@
-import { http, HttpResponse } from 'msw';
+import { http, HttpResponse } from 'msw/http';
 
 export const userPublicProfileHandlers = [
   http.get<{ nicknameSlug: string }>('/profiles/:nicknameSlug', () => {
