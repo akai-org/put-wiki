@@ -181,6 +181,12 @@ export default defineConfig([
           ],
         },
       ],
+      'import/no-unresolved': [
+        'error',
+        {
+          ignore: ['^virtual:msw$'],
+        },
+      ],
       'react-refresh/only-export-components': ['warn', { allowExportNames: ['Route'] }],
     },
   },

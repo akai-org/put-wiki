@@ -16,7 +16,7 @@ export default defineConfig({
     }),
     react(),
     tailwindcss(),
-    msw({ mode: 'worker-only' }),
+    msw(),
   ],
   resolve: {
     alias: {
