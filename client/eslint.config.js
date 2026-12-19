@@ -16,7 +16,7 @@ import eslintPluginTailwindcss from 'eslint-plugin-tailwindcss';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
 export default defineConfig([
-  globalIgnores(['dist/**', 'coverage/**', '**/*.gen.ts', 'public/**']),
+  globalIgnores(['dist/**', 'coverage/**', 'storybook-static/**', '**/*.gen.ts', 'public/**']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -42,7 +42,7 @@ export default defineConfig([
     },
     settings: {
       react: {
-        version: 'detect',
+        version: '19.3',
       },
       'import/resolver': {
         typescript: {
