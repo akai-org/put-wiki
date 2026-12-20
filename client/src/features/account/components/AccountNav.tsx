@@ -1,5 +1,6 @@
 import type { MouseEvent } from 'react';
 import { Lock } from 'lucide-react';
+import { cn } from '@/utils';
 import { accountSections, type AccountSectionId } from '../accountSections';
 import useActiveSection from '../hooks/useActiveSection';
 
@@ -30,7 +31,12 @@ export default function AccountNav() {
             <li className="shrink-0" key={id}>
               <a
                 aria-current={id === activeId ? 'true' : undefined}
-                className="flex h-11.5 items-center rounded-md bg-card px-3 text-sm whitespace-nowrap text-card-foreground transition-colors hover:bg-accent hover:text-accent-foreground aria-current:bg-accent aria-current:font-semibold aria-current:text-accent-foreground"
+                className={cn(
+                  'flex h-11.5 items-center rounded-md px-3 text-sm whitespace-nowrap hover:bg-accent hover:text-accent-foreground',
+                  id === activeId
+                    ? 'bg-accent font-semibold text-accent-foreground'
+                    : 'bg-card text-card-foreground'
+                )}
                 href={`#${id}`}
                 onClick={(event) => handleClick(event, id)}
               >

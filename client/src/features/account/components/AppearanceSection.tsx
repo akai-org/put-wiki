@@ -17,7 +17,7 @@ export default function AppearanceSection() {
         value={theme}
       >
         {themeOptions.map(({ value, label }) => (
-          <ThemeCard key={value} label={label} value={value} />
+          <ThemeCard isSelected={theme === value} key={value} label={label} value={value} />
         ))}
       </RadioGroup>
     </AccountSection>

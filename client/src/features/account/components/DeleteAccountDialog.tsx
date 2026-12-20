@@ -33,6 +33,12 @@ export default function DeleteAccountDialog({
 
   const isConfirmed = typedNickname === nickname;
 
+  const summary = [
+    { label: 'Pseudonim', value: nickname },
+    { label: 'Opinie', value: opinionsCount ?? '-' },
+    { label: 'Głosy', value: votesCount ?? '-' },
+  ];
+
   function handleOpenChange(open: boolean) {
     setIsOpen(open);
     if (!open) setTypedNickname('');
@@ -56,13 +62,13 @@ export default function DeleteAccountDialog({
             To działanie jest nieodwracalne. Oto dane, które powiązane są z Twoim kontem:
           </AlertDialogDescription>
         </AlertDialogHeader>
-        <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-sm">
-          <dt className="text-muted-foreground">Pseudonim</dt>
-          <dd className="font-semibold">{nickname}</dd>
-          <dt className="text-muted-foreground">Opinie</dt>
-          <dd className="font-semibold">{opinionsCount ?? '-'}</dd>
-          <dt className="text-muted-foreground">Głosy</dt>
-          <dd className="font-semibold">{votesCount ?? '-'}</dd>
+        <dl className="text-sm">
+          {summary.map(({ label, value }) => (
+            <div className="flex gap-4" key={label}>
+              <dt className="w-24 text-muted-foreground">{label}</dt>
+              <dd className="font-semibold">{value}</dd>
+            </div>
+          ))}
         </dl>
         <div className="flex flex-col gap-2">
           <label className="text-sm" htmlFor={inputId}>

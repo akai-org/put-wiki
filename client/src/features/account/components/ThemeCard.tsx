@@ -5,6 +5,7 @@ import { cn } from '@/utils';
 interface ThemeCardProps {
   value: Theme;
   label: string;
+  isSelected: boolean;
 }
 
 interface PreviewStyle {
@@ -36,11 +37,16 @@ const previewStyles: Record<Theme, PreviewStyle> = {
   },
 };
 
-export default function ThemeCard({ value, label }: ThemeCardProps) {
+export default function ThemeCard({ value, label, isSelected }: ThemeCardProps) {
   const preview = previewStyles[value];
 
   return (
-    <label className="flex cursor-pointer flex-col gap-2 rounded-lg border-2 border-border p-3 transition-colors has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50 has-data-[state=checked]:border-primary">
+    <label
+      className={cn(
+        'flex cursor-pointer flex-col gap-2 rounded-lg border-2 p-3',
+        isSelected ? 'border-primary' : 'border-border'
+      )}
+    >
       <div
         aria-hidden="true"
         className={cn('flex h-22.5 flex-col gap-2 rounded-sm p-2', preview.page)}
