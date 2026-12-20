@@ -81,7 +81,7 @@
     "prettier": "^3.10.3",
     "storybook": "^11.0.5",
     "tw-animate-css": "^1.5.0",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.2",
     "typescript-eslint": "^8.76.0",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
