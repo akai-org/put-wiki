@@ -21,7 +21,7 @@ Whether studies are full-time (stacjonarne) or part-time (niestacjonarne).
 _Avoid_: Study type, study form
 
 **Study Programme** _(program studiów)_:
-A **Field of Study** offered at one **Study Level** in one **Study Mode**, e.g. full-time first-cycle Informatyka. Identified by its USOS programme code, e.g. `S1Inf1`, taken as a whole: its parts carry no meaning for PutWiki.
+A **Field of Study** offered at one **Study Level** in one **Study Mode**, e.g. full-time first-cycle Informatyka. Identified by its USOS programme code, e.g. `S1Inf1`, taken as a whole: its parts carry no meaning for PutWiki. A **Study Programme** is _in scope_ when it is listed in PutWiki's configuration; only those are imported. In the MVP these are `S1Inf1` and `N1Inf1`.
 _Avoid_: Programme of study, curriculum, degree course
 
 **Academic Year** _(rok akademicki)_:
@@ -39,7 +39,7 @@ _Avoid_: Term (for this meaning)
 ## Courses and teaching
 
 **Course** _(przedmiot)_:
-A subject as defined in one **Study Programme**, identified by its USOS course code taken as a whole, e.g. `S1Inf1>ELEK`. It stays the same **Course** across **Academic Years**, but two **Study Programmes** never share one: `S1Inf1>ANAM` and `N1Inf1>ANAM` are different **Courses**.
+A subject as defined in one **Study Programme**, identified by its USOS course code taken as a whole, e.g. `S1Inf1>ELEK`. It stays the same **Course** across **Academic Years**. In PutWiki it belongs to exactly one **Study Programme**, even when USOS assigns its code to several, so `S1Inf1>ANAM` and `N1Inf1>ANAM` are different **Courses**.
 _Avoid_: Subject, module
 
 **Class Type** _(forma zajęć)_:

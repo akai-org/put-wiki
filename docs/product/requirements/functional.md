@@ -554,7 +554,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 1. The Scheduler starts a Data Import, once a day.
 2. PutWiki reads from official PUT sources the Courses of the Study Programmes in scope, except the excluded ones, with their ECTS points, Class Types, hours and links to their official pages in USOS.
-3. PutWiki reads the Class Groups of the current Term and the two Terms before it with their Lecturers, leaving out exams and internships, and from them the Teaching Assignments.
+3. PutWiki reads the Class Groups of the current Term and the two Terms before it with their Lecturers, leaving out exams and internships, and from them the Teaching Assignments. For each Lecturer it reads their name, Academic Titles, photo, short description, email address, phone number, consultation hours and links to their official PUT pages.
 4. PutWiki creates new Courses, Teaching Assignments and Lecturers and updates existing ones. Whether a Course is taught in winter Terms, summer Terms or both follows from the Terms of its Class Groups.
 5. PutWiki reads the Exam Reports of the Courses in the same Terms and stores the Grade Distribution of each, replacing an earlier copy of the same Exam Report.
 6. PutWiki marks Teaching Assignments without a Class Group in any of those Terms as Inactive, together with Courses and Lecturers all of whose Teaching Assignments are Inactive, and marks those taught again as active.
@@ -564,14 +564,12 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 - **1a.** An Administrator starts the Data Import on request.
 - **1b.** A Study Programme is imported for the first time: in steps 3 and 5 PutWiki reads the Class Groups and Exam Reports of every Term of the current and the previous Academic Year.
-- **2a.** A source is unavailable: PutWiki stops the Data Import without changing anything and records the error. The next day's Data Import retries.
+- **2–5a.** A source is unavailable: PutWiki stops the Data Import, keeps the data as it was before the Data Import started and records the error. The next day's Data Import retries.
 - **7a.** An Administrator asks for the summaries of recent Data Imports: PutWiki lists them, newest first.
 
-**Business rules:** [BR-44](./business-rules.md#br-44-course-identity-on-import), [BR-45](./business-rules.md#br-45-inactive-instead-of-deleted), [BR-46](./business-rules.md#br-46-which-lecturers-are-imported), [BR-47](./business-rules.md#br-47-hidden-lecturer-data-stays-hidden), [BR-49](./business-rules.md#br-49-showing-grade-distributions), [BR-54](./business-rules.md#br-54-independent-roles), [BR-58](./business-rules.md#br-58-inactive-lecturer-data), [BR-59](./business-rules.md#br-59-exams-and-internships), [BR-62](./business-rules.md#br-62-lecturer-and-teaching-assignment-identity-on-import), [BR-63](./business-rules.md#br-63-excluded-courses).
+**Business rules:** [BR-44](./business-rules.md#br-44-course-identity-on-import), [BR-45](./business-rules.md#br-45-inactive-instead-of-deleted), [BR-46](./business-rules.md#br-46-which-lecturers-are-imported), [BR-47](./business-rules.md#br-47-hidden-lecturer-data-stays-hidden), [BR-49](./business-rules.md#br-49-showing-grade-distributions), [BR-54](./business-rules.md#br-54-independent-roles), [BR-58](./business-rules.md#br-58-inactive-lecturer-data), [BR-59](./business-rules.md#br-59-exams-and-internships), [BR-62](./business-rules.md#br-62-lecturer-and-teaching-assignment-identity-on-import), [BR-63](./business-rules.md#br-63-excluded-courses), [BR-65](./business-rules.md#br-65-one-study-programme-per-course).
 
 > **Open question:** how the Data Import knows which Courses belong to a Study Programme in step 2. The USOS API doesn't offer list of the Courses for a Study Programme, and BR-44 forbids deriving the Study Programme from the parts of a course code. Spike is required before implementation.
-
-> **Open question:** whether two Study Programmes can share one USOS course code. The [glossary](../GLOSSARY.md) says they never do, but no business rule covers it: under [BR-44](./business-rules.md#br-44-course-identity-on-import) a Data Import that finds the same code in a second Study Programme would update the existing Course instead of creating another one. The same spike will answer it.
 
 ### UC-23 Refresh Student Data
 
