@@ -216,7 +216,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 2. PutWiki checks that the Student is an Active Student without a Posting Restriction, has a Nickname and Participation in the Teaching Assignment, has neither another Opinion about it nor a removed Opinion about it that PutWiki still keeps, and has not reached the daily limit of Opinions.
 3. The Student writes the Opinion and submits it.
 4. PutWiki runs the Content Check.
-5. PutWiki publishes the Opinion with the Student's Nickname and the publication date.
+5. PutWiki publishes the Opinion with the Student's Nickname and the month and year of publication.
 
 **Extensions**
 
@@ -228,13 +228,13 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **2f.** The Student has Published 10 Opinions within the last 24 hours: PutWiki refuses and tells them when they can Publish an Opinion again.
 - **4a.** The Opinion fails the Content Check: PutWiki rejects it and tells the Student which rule it broke. The Student can correct it and submit it again (step 3).
 
-**Business rules:** [BR-04](./business-rules.md#br-04-publishing-eligibility), [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-13](./business-rules.md#br-13-nickname-required-for-opinions), [BR-14](./business-rules.md#br-14-participation-check), [BR-15](./business-rules.md#br-15-missing-participation), [BR-16](./business-rules.md#br-16-one-opinion-per-teaching-assignment), [BR-17](./business-rules.md#br-17-removal-closes-the-teaching-assignment), [BR-19](./business-rules.md#br-19-what-an-opinion-shows), [BR-20](./business-rules.md#br-20-opinions-about-inactive-teaching-assignments), [BR-22](./business-rules.md#br-22-opinion-length), [BR-23](./business-rules.md#br-23-no-links), [BR-24](./business-rules.md#br-24-no-forbidden-words), [BR-25](./business-rules.md#br-25-no-duplicates), [BR-26](./business-rules.md#br-26-daily-limit), [BR-27](./business-rules.md#br-27-reason-for-rejection).
+**Business rules:** [BR-04](./business-rules.md#br-04-publishing-eligibility), [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-13](./business-rules.md#br-13-nickname-required-for-opinions), [BR-14](./business-rules.md#br-14-participation-check), [BR-15](./business-rules.md#br-15-missing-participation), [BR-16](./business-rules.md#br-16-one-opinion-per-teaching-assignment), [BR-17](./business-rules.md#br-17-removal-closes-the-teaching-assignment), [BR-18](./business-rules.md#br-18-no-editing), [BR-19](./business-rules.md#br-19-what-an-opinion-shows), [BR-20](./business-rules.md#br-20-opinions-about-inactive-teaching-assignments), [BR-22](./business-rules.md#br-22-opinion-length), [BR-23](./business-rules.md#br-23-no-links), [BR-24](./business-rules.md#br-24-no-forbidden-words), [BR-25](./business-rules.md#br-25-no-duplicates), [BR-26](./business-rules.md#br-26-daily-limit), [BR-27](./business-rules.md#br-27-reason-for-rejection).
 
 ### UC-10 Delete own Opinion
 
 - **Goal:** The Student takes back their Opinion, for example to fix a mistake.
 - **Actors:** Student (primary).
-- **Preconditions:** The Student is signed in and has a published Opinion.
+- **Preconditions:** The Student is signed in and has an Opinion.
 - **Outcome:** The Opinion and its Votes are gone, and the Student can write a new Opinion about the same Teaching Assignment.
 
 **Main scenario**
@@ -428,6 +428,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 - **3a.** The Administrator decides the Opinion must go: they remove it ([UC-19](#uc-19-remove-opinion)).
 - **3b.** The author has deleted the Opinion meanwhile: PutWiki still shows it to the Administrator. Whatever the decision, PutWiki erases the Opinion once the Report is resolved.
+- **3c.** The author's Nickname breaks the rules, or the author keeps breaking them: the Administrator resets the Nickname ([UC-26](#uc-26-reset-nickname)) or restricts the author ([UC-20](#uc-20-impose-posting-restriction)), and still decides on the Report.
 
 **Business rules:** [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-40](./business-rules.md#br-40-resolving-reports), [BR-43](./business-rules.md#br-43-no-lookup-by-personal-data), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation).
 
@@ -568,7 +569,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 **Business rules:** [BR-44](./business-rules.md#br-44-course-identity-on-import), [BR-45](./business-rules.md#br-45-inactive-instead-of-deleted), [BR-46](./business-rules.md#br-46-which-lecturers-are-imported), [BR-47](./business-rules.md#br-47-hidden-lecturer-data-stays-hidden), [BR-49](./business-rules.md#br-49-showing-grade-distributions), [BR-54](./business-rules.md#br-54-independent-roles), [BR-58](./business-rules.md#br-58-inactive-lecturer-data), [BR-59](./business-rules.md#br-59-exams-and-internships), [BR-62](./business-rules.md#br-62-lecturer-and-teaching-assignment-identity-on-import), [BR-63](./business-rules.md#br-63-excluded-courses).
 
-> **Open question:** how the Data Import learns which Courses belong to a Study Programme in step 2. The USOS API offers no list of the Courses of a Study Programme, and BR-44 forbids deriving the Study Programme from the parts of a course code. A spike on the USOS API and other official PUT sources will answer it.
+> **Open question:** how the Data Import knows which Courses belong to a Study Programme in step 2. The USOS API doesn't offer list of the Courses for a Study Programme, and BR-44 forbids deriving the Study Programme from the parts of a course code. Spike is required before implementation.
 
 > **Open question:** whether two Study Programmes can share one USOS course code. The [glossary](../GLOSSARY.md) says they never do, but no business rule covers it: under [BR-44](./business-rules.md#br-44-course-identity-on-import) a Data Import that finds the same code in a second Study Programme would update the existing Course instead of creating another one. The same spike will answer it.
 
