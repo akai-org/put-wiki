@@ -1,6 +1,11 @@
 export type { User } from './userSchema';
 export { queries } from './api/queries';
 export { useUserSession } from './hooks/useUserSession';
+export { useLogout } from './api/useLogout';
+export { useUpdateNickname } from './api/useUpdateNickname';
+export { useDeleteAccount } from './api/useDeleteAccount';
+export { requireUser } from './utils/requireUser';
+export { default as NicknameForm } from './components/NicknameForm';
 export { DevSessionToggle } from './components/DevSessionToggle';
 export { DEV_SESSION_STORAGE_KEY, getDevSession, setDevSession } from './devSession';
 export type { DevSession } from './devSession';

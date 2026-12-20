@@ -1,10 +1,8 @@
 import { z } from 'zod';
 
-// Same rules as backend: server/Domain/Users/Nickname.cs (keep them in sync)
 const NICKNAME_MIN_LENGTH = 3;
 const NICKNAME_MAX_LENGTH = 30;
 
-// \p{L} = any letter (also ą, ż), \p{N} = any digit
 const ONLY_ALLOWED_CHARACTERS = /^[\p{L}\p{N} _-]+$/u;
 const STARTS_WITH_LETTER_OR_DIGIT = /^[\p{L}\p{N}]/u;
 const ENDS_WITH_LETTER_OR_DIGIT = /[\p{L}\p{N}]$/u;
