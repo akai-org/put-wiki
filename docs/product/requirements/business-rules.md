@@ -239,6 +239,10 @@ PutWiki MUST NOT let an Administrator decide on Reports about their own Opinion,
 
 When a Data Import finds a Course with the same USOS course code as an existing Course, PutWiki MUST update the existing Course instead of creating a new one. PutWiki MUST treat USOS course codes and programme codes as whole identifiers and MUST NOT derive anything from their parts.
 
+### BR-65 One Study Programme per Course
+
+PutWiki MUST assign each Course to exactly one Study Programme in scope and MUST ignore Study Programmes out of scope. If a Data Import finds the USOS course code of an existing Course in another Study Programme in scope, then PutWiki MUST keep the Course in its current Study Programme and MUST record an error in the summary of the Data Import.
+
 ### BR-62 Lecturer and Teaching Assignment identity on import
 
 When a Data Import finds a Lecturer with the same USOS identifier as an existing Lecturer, PutWiki MUST update the existing Lecturer instead of creating a new one, even if their name or Academic Title changed. PutWiki MUST NOT recognise a Lecturer by their name, because two Lecturers can share one. PutWiki MUST recognise a Teaching Assignment only by its Lecturer, Course and Class Type, so that the Class Groups of every Term belong to the same Teaching Assignment.
