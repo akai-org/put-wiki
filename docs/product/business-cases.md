@@ -121,7 +121,7 @@ Conventions:
 - **2a.** The Student is a Former Student: they cannot change their Nickname.
 - **2b.** The Student changed their Nickname recently: they are told from when they can change it again.
 - **4a.** The Student has a Posting Restriction: it outlives the Account and applies to a new one they create.
-- **4b.** One of the Student's Opinions has an unresolved Report: PutWiki hides the Opinion and erases it once the Report is resolved.
+- **4b.** One of the Student's Opinions has a Report: PutWiki hides the Opinion until an Administrator decides on the Report, and then erases it.
 
 ---
 
@@ -135,7 +135,7 @@ Conventions:
 1. _(system)_ The Content Check stops obvious problems before an Opinion is published. **[UC-09 Publish Opinion](./requirements/functional.md#uc-09-publish-opinion)**
 2. A Student who believes a published Opinion is illegal or breaks the rules Reports it. **[UC-17 Report Opinion](./requirements/functional.md#uc-17-report-opinion)**
 3. An Administrator reviews the Report and removes the Opinion. **[UC-18 Review Report](./requirements/functional.md#uc-18-review-report), [UC-19 Remove Opinion](./requirements/functional.md#uc-19-remove-opinion)**
-4. The Student who sent the Report sees the outcome. The author sees that the Opinion was removed, why, and where to ask for a review. **[UC-13 View Private Profile](./requirements/functional.md#uc-13-view-private-profile)**
+4. The author sees that the Opinion was removed, why, and where to ask for a review. **[UC-13 View Private Profile](./requirements/functional.md#uc-13-view-private-profile)**
 
 **Alternative scenarios**
 

@@ -181,11 +181,11 @@ A Public Profile MUST show only the Nickname, the month and year the Account was
 
 ### BR-36 Account deletion
 
-When a Student deletes their Account, PutWiki MUST immediately erase the Account with all its Opinions, Votes, Ratings and Reports, except for Opinions kept under BR-37, Reports kept under BR-60 and a Posting Restriction kept under BR-56.
+When a Student deletes their Account, PutWiki MUST immediately erase the Account with all its Opinions, Votes, Ratings and Reports, except for Opinions kept under BR-37 and a Posting Restriction kept under BR-56.
 
 ### BR-37 Keeping reported content
 
-If an Opinion is deleted by its author, or together with their Account, while a Report about it is unresolved, then PutWiki MUST hide it from everyone except Administrators, and MUST erase it once the Report is resolved, at the latest 30 days after the deletion.
+If an Opinion is deleted by its author, or together with their Account, while there is a Report about it, then PutWiki MUST hide it from everyone except Administrators, MUST keep it linked to its author's Pseudoanonymous Identity, so that an Administrator can still impose a Posting Restriction on the author, and MUST erase it once no Report about it is left, at the latest 30 days after the deletion.
 
 ### BR-38 Keeping removed Opinions
 
@@ -193,21 +193,21 @@ PutWiki MUST keep a removed Opinion visible only to its author and to Administra
 
 ### BR-56 Posting Restriction outlives the Account
 
-When a Student with a Posting Restriction deletes their Account, PutWiki MUST keep the Posting Restriction, linked only to their Pseudoanonymous Identity, until it ends or an Administrator lifts it. If the same person creates a new Account meanwhile, PutWiki MUST give the Posting Restriction to the new Account.
+When a Student with a Posting Restriction deletes their Account, or an Administrator imposes a Posting Restriction on the author of an Opinion kept under BR-37 whose Account was deleted, PutWiki MUST keep the Posting Restriction, linked only to their Pseudoanonymous Identity, until it ends or an Administrator lifts it. If the same person has or creates a new Account meanwhile, PutWiki MUST give the Posting Restriction to the new Account.
 
-### BR-60 Keeping Reports
+### BR-60 Erasing Reports
 
-When PutWiki erases an Opinion, it MUST erase all Reports about it. When a Student deletes their Account, PutWiki MUST keep their unresolved Reports, no longer linked to any Account, until they are resolved, and MUST then erase them.
+When PutWiki erases an Opinion, it MUST erase all Reports about it. When a Student deletes their Account, PutWiki MUST erase the Reports they sent.
 
 ## Moderation
 
 ### BR-39 Report content
 
-A Report MUST have one reason category (illegal content, personal attack, spam or other) and MAY have a description. A Student MUST NOT Report their own Opinion or Report the same Opinion twice.
+A Report MUST have one reason category (illegal content, personal attack, spam or other). A Student MUST NOT Report their own Opinion, or Report an Opinion again before an Administrator has decided on their earlier Report about it.
 
 ### BR-40 Resolving Reports
 
-When an Administrator decides on a Report, PutWiki MUST apply the decision to all unresolved Reports about the same Opinion, and MUST show the outcome to each Student who sent one.
+When an Administrator decides on a Report, PutWiki MUST apply the decision to all Reports about the same Opinion, MUST record the decision and MUST then erase those Reports. PutWiki MUST NOT show the decision to the Students who sent them.
 
 ### BR-41 Reason for Removal
 
@@ -215,7 +215,7 @@ A Removal MUST have one reason category from BR-39. PutWiki MUST show the author
 
 ### BR-61 Restoring a removed Opinion
 
-When an Administrator restores a removed Opinion, PutWiki MUST publish it again with its Votes, MUST end its Removal and MUST show its author that it was restored. The Reports about it MUST stay resolved with their outcome unchanged. PutWiki MUST NOT restore an Opinion it no longer keeps under BR-38.
+When an Administrator restores a removed Opinion, PutWiki MUST publish it again with its Votes, MUST end its Removal and MUST show its author that it was restored. PutWiki MUST NOT restore an Opinion it no longer keeps under BR-38.
 
 ### BR-42 Posting Restriction
 

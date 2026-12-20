@@ -265,7 +265,7 @@ Adding a Login Method other than USOS MUST NOT require changing existing Account
 
 ### NFR-31 Privacy information
 
-Before a Visitor signs in for the first time, the Welcome Page MUST tell them: who the data controller is and how to contact them, which data PutWiki processes and why, that Students are Pseudoanonymous rather than anonymous, how long data is kept, including that a Posting Restriction outlives a deleted Account for up to 6 months, that a deleted Opinion under an unresolved Report is kept for up to 30 days, that a removed Opinion is kept for 6 months, and that unresolved Reports of a deleted Account are kept until they are resolved, and their rights under the GDPR.
+Before a Visitor signs in for the first time, the Welcome Page MUST tell them: who the data controller is and how to contact them, which data PutWiki processes and why, that Students are Pseudoanonymous rather than anonymous, how long data is kept, including that a Posting Restriction outlives a deleted Account for up to 6 months, that a deleted Opinion under a Report is kept for up to 30 days, that a removed Opinion is kept for 6 months, and their rights under the GDPR.
 
 - **Verification:** review of the Welcome Page against GDPR articles 13 and 14.
 - **Priority:** Must.
@@ -273,7 +273,7 @@ Before a Visitor signs in for the first time, the Welcome Page MUST tell them: w
 
 ### NFR-32 Erasure
 
-When a Student deletes their Account, PutWiki MUST erase their data from the database immediately ([BR-36](./business-rules.md#br-36-account-deletion), with the exceptions in [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account) and [BR-60](./business-rules.md#br-60-keeping-reports)), and the backups that still contain it MUST expire within 14 days.
+When a Student deletes their Account, PutWiki MUST erase their data from the database immediately ([BR-36](./business-rules.md#br-36-account-deletion), with the exceptions in [BR-37](./business-rules.md#br-37-keeping-reported-content) and [BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account)), and the backups that still contain it MUST expire within 14 days.
 
 - **Verification:** an automated test of [UC-16](./functional.md#uc-16-delete-account), and the backup retention set in NFR-19.
 - **Priority:** Must.
