@@ -248,7 +248,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 - **1a.** The Opinion has been removed: PutWiki refuses and tells the Student that it is erased 6 months after the Removal or together with their Account.
 - **3a.** The Student does not confirm: nothing changes.
-- **4a.** A Report about the Opinion is unresolved: PutWiki hides the Opinion from everyone except Administrators until the Report is resolved.
+- **4a.** The Opinion has a Report: PutWiki keeps it hidden as [BR-37](./business-rules.md#br-37-keeping-reported-content) states.
 
 **Business rules:** [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-21](./business-rules.md#br-21-deleting-an-own-opinion), [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-38](./business-rules.md#br-38-keeping-removed-opinions).
 
@@ -313,16 +313,15 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 3. PutWiki shows their Posting Restriction with its reason and end date, if they have one.
 4. PutWiki shows their Opinions, including removed ones with the reason category of the Removal and the contact email address for asking for a review, and marks restored ones.
 5. PutWiki shows their Ratings.
-6. PutWiki shows the outcome of the Reports they sent.
 
 **Extensions**
 
+- **1a.** The Student deletes their Account ([UC-16](#uc-16-delete-account)).
 - **2a.** The Student sets or changes their Nickname ([UC-14](#uc-14-set-nickname)).
 - **4a.** The Student deletes one of their Opinions ([UC-10](#uc-10-delete-own-opinion)).
 - **5a.** The Student withdraws a Rating ([UC-11](#uc-11-rate-teaching-assignment)).
-- **6a.** The Student deletes their Account ([UC-16](#uc-16-delete-account)).
 
-**Business rules:** [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-40](./business-rules.md#br-40-resolving-reports), [BR-41](./business-rules.md#br-41-reason-for-removal), [BR-42](./business-rules.md#br-42-posting-restriction), [BR-61](./business-rules.md#br-61-restoring-a-removed-opinion), [BR-64](./business-rules.md#br-64-nickname-reset).
+**Business rules:** [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-41](./business-rules.md#br-41-reason-for-removal), [BR-42](./business-rules.md#br-42-posting-restriction), [BR-61](./business-rules.md#br-61-restoring-a-removed-opinion), [BR-64](./business-rules.md#br-64-nickname-reset).
 
 ### UC-14 Set Nickname
 
@@ -367,7 +366,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **Goal:** The Student leaves PutWiki and takes their content with them.
 - **Actors:** Student (primary).
 - **Preconditions:** The Student is signed in.
-- **Outcome:** The Account, its Opinions, Votes, Ratings and Reports no longer exist, apart from reported Opinions and unresolved Reports kept until they are resolved, and a Posting Restriction kept for a new Account.
+- **Outcome:** The Account, its Opinions, Votes, Ratings and the Reports it sent no longer exist, apart from reported Opinions kept under [BR-37](./business-rules.md#br-37-keeping-reported-content) and a Posting Restriction kept for a new Account.
 
 **Main scenario**
 
@@ -381,11 +380,10 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 - **2a.** The Student has a Posting Restriction: PutWiki also explains that the Posting Restriction stays until its end date and applies to a new Account they create.
 - **3a.** The Student does not confirm: nothing changes.
-- **4a.** A Report about one of the Student's Opinions is unresolved: PutWiki keeps that Opinion hidden from everyone except Administrators until the Report is resolved.
+- **4a.** One of the Student's Opinions has a Report: PutWiki keeps it hidden as [BR-37](./business-rules.md#br-37-keeping-reported-content) states.
 - **4b.** The Student has a Posting Restriction: PutWiki keeps it, linked only to the Student's Pseudoanonymous Identity.
-- **4c.** A Report the Student sent is unresolved: PutWiki keeps it, no longer linked to any Account, until it is resolved.
 
-**Business rules:** [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-36](./business-rules.md#br-36-account-deletion), [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account), [BR-60](./business-rules.md#br-60-keeping-reports).
+**Business rules:** [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-36](./business-rules.md#br-36-account-deletion), [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account), [BR-60](./business-rules.md#br-60-erasing-reports).
 
 ---
 
@@ -401,12 +399,12 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Main scenario**
 
 1. The Student chooses to Report an Opinion.
-2. The Student chooses a reason category and optionally describes the problem.
+2. The Student chooses a reason category.
 3. PutWiki records the Report and confirms it to the Student.
 
 **Extensions**
 
-- **1a.** The Opinion is the Student's own, or the Student has already Reported it: PutWiki refuses and tells them why.
+- **1a.** The Opinion is the Student's own, or the Student has already Reported it and no Administrator has decided yet: PutWiki refuses and tells them why.
 
 **Business rules:** [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-39](./business-rules.md#br-39-report-content).
 
@@ -414,20 +412,20 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 - **Goal:** An Administrator decides whether a Reported Opinion may stay.
 - **Actors:** Administrator (primary).
-- **Preconditions:** The Administrator is signed in and there is an unresolved Report.
-- **Outcome:** The Report is resolved, and every Student who Reported the Opinion sees the outcome.
+- **Preconditions:** The Administrator is signed in and there is a Report.
+- **Outcome:** The decision is recorded, and the Reports about the Opinion no longer exist.
 
 **Main scenario**
 
-1. The Administrator asks for unresolved Reports.
-2. PutWiki lists them, oldest first, each with the Opinion, the reason categories, the descriptions and the number of Reports about the Opinion. Reports about the Administrator's own Opinions are left out.
+1. The Administrator asks for Reports.
+2. PutWiki lists them, oldest first, each with the Opinion, the reason categories and the number of Reports about the Opinion. Reports about the Administrator's own Opinions are left out.
 3. The Administrator chooses a Report and decides to dismiss it.
-4. PutWiki resolves all unresolved Reports about the Opinion as dismissed and records the decision.
+4. PutWiki applies the decision to all Reports about the Opinion, records it and erases the Reports. The Opinion stays published.
 
 **Extensions**
 
 - **3a.** The Administrator decides the Opinion must go: they remove it ([UC-19](#uc-19-remove-opinion)).
-- **3b.** The author has deleted the Opinion meanwhile: PutWiki still shows it to the Administrator. Whatever the decision, PutWiki erases the Opinion once the Report is resolved.
+- **3b.** The author has deleted the Opinion meanwhile: PutWiki still shows it to the Administrator and, whatever the decision, erases it as [BR-37](./business-rules.md#br-37-keeping-reported-content) states.
 - **3c.** The author's Nickname breaks the rules, or the author keeps breaking them: the Administrator resets the Nickname ([UC-26](#uc-26-reset-nickname)) or restricts the author ([UC-20](#uc-20-impose-posting-restriction)), and still decides on the Report.
 
 **Business rules:** [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-40](./business-rules.md#br-40-resolving-reports), [BR-43](./business-rules.md#br-43-no-lookup-by-personal-data), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation).
@@ -445,12 +443,12 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 2. The Administrator chooses the reason category.
 3. PutWiki hides the Opinion from everyone except its author and Administrators.
 4. PutWiki shows the author in their Private Profile that the Opinion was removed, why, and the contact email address for asking for a review.
-5. PutWiki resolves all unresolved Reports about the Opinion as upheld and records the decision.
+5. PutWiki applies the decision to all Reports about the Opinion, records it and erases the Reports.
 
 **Extensions**
 
 - **1a.** The Opinion is the Administrator's own: PutWiki refuses. Another Administrator must decide.
-- **1b.** The author had deleted the Opinion before the Removal: PutWiki erases it once the Reports are resolved instead of keeping it ([BR-37](./business-rules.md#br-37-keeping-reported-content)).
+- **1b.** The author had deleted the Opinion before the Removal: PutWiki erases it after the decision instead of keeping it ([BR-37](./business-rules.md#br-37-keeping-reported-content)).
 
 **Business rules:** [BR-17](./business-rules.md#br-17-removal-closes-the-teaching-assignment), [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-40](./business-rules.md#br-40-resolving-reports), [BR-41](./business-rules.md#br-41-reason-for-removal), [BR-43](./business-rules.md#br-43-no-lookup-by-personal-data), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation).
 
@@ -472,9 +470,10 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 - **1a.** The Student already has a Posting Restriction: PutWiki says so.
 - **1b.** The author of the Opinion is the Administrator: PutWiki refuses.
+- **1c.** The author has deleted their Account: PutWiki keeps the Posting Restriction linked only to their Pseudoanonymous Identity ([BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account)).
 - **2a.** The end date is more than 6 months ahead: PutWiki refuses and tells the Administrator the latest possible date.
 
-**Business rules:** [BR-04](./business-rules.md#br-04-publishing-eligibility), [BR-42](./business-rules.md#br-42-posting-restriction), [BR-43](./business-rules.md#br-43-no-lookup-by-personal-data), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation).
+**Business rules:** [BR-04](./business-rules.md#br-04-publishing-eligibility), [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-42](./business-rules.md#br-42-posting-restriction), [BR-43](./business-rules.md#br-43-no-lookup-by-personal-data), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation), [BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account).
 
 ### UC-21 Lift Posting Restriction
 
@@ -536,6 +535,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 - **1a.** The author of the Opinion is the Administrator: PutWiki refuses. Another Administrator must decide.
 - **1b.** The author's Nickname has already been reset and they have not set a new one: PutWiki says so.
+- **1c.** The author has deleted their Account: PutWiki says so.
 
 **Business rules:** [BR-12](./business-rules.md#br-12-current-nickname-is-shown), [BR-43](./business-rules.md#br-43-no-lookup-by-personal-data), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation), [BR-64](./business-rules.md#br-64-nickname-reset).
 

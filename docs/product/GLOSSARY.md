@@ -196,7 +196,7 @@ The automatic screening an **Opinion** passes before it is published.
 _Avoid_: Filter, auto-moderation
 
 **Report** _(zgłoszenie)_:
-A **Student**'s notice to **Administrators** that an **Opinion** may be illegal or break the rules, with a reason category.
+A **Student**'s notice to **Administrators** that an **Opinion** may be illegal or break the rules, with a reason category. It exists until an **Administrator** decides on it.
 _Avoid_: Flag, complaint, notice
 
 **Removal** _(usunięcie przez administratora)_:
