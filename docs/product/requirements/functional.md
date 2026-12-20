@@ -59,7 +59,7 @@ Conventions:
 
 **Extensions**
 
-- **1–3a.** The Student skips Onboarding: PutWiki shows the Home Page without a Nickname being set. The Home Page invites the Student to set a Nickname until they do.
+- **1–3a.** The Student skips Onboarding: PutWiki shows the Home Page without a Nickname being set.
 
 **Business rules:** [BR-07](./business-rules.md#br-07-onboarding).
 
@@ -100,7 +100,7 @@ Conventions:
 - **1a.** The Student enters no name: PutWiki shows all Courses.
 - **2a.** No Course matches: PutWiki says so and keeps the search for the Student to change.
 
-**Business rules:** [BR-29](./business-rules.md#br-29-rating-threshold), [BR-30](./business-rules.md#br-30-course-average), [BR-51](./business-rules.md#br-51-matching-names), [BR-52](./business-rules.md#br-52-inactive-items-in-the-catalogues).
+**Business rules:** [BR-30](./business-rules.md#br-30-course-average), [BR-51](./business-rules.md#br-51-matching-names), [BR-52](./business-rules.md#br-52-inactive-items-in-the-catalogues).
 
 ### UC-05 View Course Profile
 
@@ -115,7 +115,7 @@ Conventions:
 2. PutWiki shows the Course's name, USOS course code, Study Programme, whether it is taught in winter Terms, summer Terms or both, ECTS points, Class Types with their hours, and whether the Course is Inactive.
 3. PutWiki shows the Course's Teaching Assignments, each with its Class Type, Lecturer and average Rating, and marks the Inactive ones.
 4. PutWiki shows the Course's average Rating.
-5. PutWiki shows the Grade Distributions of the latest Academic Year, one for each Exam Report, each with its Class Type, the type of the Exam Report, its Term and its Pass Rate.
+5. PutWiki shows the Grade Distributions of the latest Academic Year that has any, one for each Exam Report, each with its Class Type, the type of the Exam Report, its Term and its Pass Rate.
 6. PutWiki shows a link to the Course's official page in USOS and the date of the last Data Import that checked the official data.
 7. PutWiki shows the Course's Opinions ([UC-06](#uc-06-browse-opinions)).
 
@@ -140,7 +140,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Main scenario**
 
 1. PutWiki shows the Opinions about the Teaching Assignments on the profile, newest first.
-2. The Student narrows the Opinions to one Class Type or one Lecturer.
+2. The Student narrows the Opinions to one Class Type.
 3. The Student sorts the Opinions by publication date or by Vote Balance.
 4. The Student reads an Opinion and the Vote they cast on it, if any.
 

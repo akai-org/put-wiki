@@ -76,7 +76,7 @@ The only page a **Visitor** can see; it invites them to sign in through USOS and
 _Avoid_: Landing page, home page
 
 **Home Page** _(strona główna)_:
-The first page a signed-in **Student** sees, with an overview and a way to the catalogues.
+The first page a signed-in **Student** sees, with the search for **Courses** and **Lecturers** and links to the **Course Catalogue** and the **Lecturer Catalogue**.
 _Avoid_: Dashboard, welcome page
 
 **Onboarding** _(wprowadzenie)_:
