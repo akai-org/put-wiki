@@ -539,6 +539,22 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 **Business rules:** [BR-12](./business-rules.md#br-12-current-nickname-is-shown), [BR-43](./business-rules.md#br-43-no-lookup-by-personal-data), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation), [BR-64](./business-rules.md#br-64-nickname-reset).
 
+### UC-27 Erase Expired Content
+
+- **Goal:** PutWiki keeps content of Students no longer than the business rules allow.
+- **Actors:** Scheduler (primary).
+- **Preconditions:** None.
+- **Outcome:** PutWiki no longer holds removed Opinions, deleted Opinions kept because of a Report, or ended Posting Restrictions of deleted Accounts once their time is up.
+
+**Main scenario**
+
+1. The Scheduler starts the erasure, once a day.
+2. PutWiki erases the removed Opinions whose Removal is more than 6 months old, with their Votes.
+3. PutWiki erases the deleted Opinions kept because of a Report that were deleted more than 30 days ago, with their Reports.
+4. PutWiki erases the Posting Restrictions of deleted Accounts that have ended.
+
+**Business rules:** [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account), [BR-60](./business-rules.md#br-60-erasing-reports).
+
 ---
 
 ## BC6 Keeping data current

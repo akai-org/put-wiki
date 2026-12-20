@@ -32,7 +32,7 @@ Conventions:
 | [BC2 Researching a course](#bc2-researching-a-course) | Student | [UC-04](./requirements/functional.md#uc-04-find-course), [UC-05](./requirements/functional.md#uc-05-view-course-profile), [UC-06](./requirements/functional.md#uc-06-browse-opinions), [UC-07](./requirements/functional.md#uc-07-find-lecturer), [UC-08](./requirements/functional.md#uc-08-view-lecturer-profile) |
 | [BC3 Sharing experience](#bc3-sharing-experience) | Active Student | [UC-09](./requirements/functional.md#uc-09-publish-opinion), [UC-10](./requirements/functional.md#uc-10-delete-own-opinion), [UC-11](./requirements/functional.md#uc-11-rate-teaching-assignment), [UC-12](./requirements/functional.md#uc-12-vote-on-opinion) |
 | [BC4 Managing own account](#bc4-managing-own-account) | Student | [UC-13](./requirements/functional.md#uc-13-view-private-profile), [UC-14](./requirements/functional.md#uc-14-set-nickname), [UC-15](./requirements/functional.md#uc-15-view-public-profile), [UC-16](./requirements/functional.md#uc-16-delete-account) |
-| [BC5 Moderating content](#bc5-moderating-content) | Student, Administrator | [UC-17](./requirements/functional.md#uc-17-report-opinion), [UC-18](./requirements/functional.md#uc-18-review-report), [UC-19](./requirements/functional.md#uc-19-remove-opinion), [UC-20](./requirements/functional.md#uc-20-impose-posting-restriction), [UC-21](./requirements/functional.md#uc-21-lift-posting-restriction), [UC-25](./requirements/functional.md#uc-25-restore-opinion), [UC-26](./requirements/functional.md#uc-26-reset-nickname) |
+| [BC5 Moderating content](#bc5-moderating-content) | Student, Administrator | [UC-17](./requirements/functional.md#uc-17-report-opinion), [UC-18](./requirements/functional.md#uc-18-review-report), [UC-19](./requirements/functional.md#uc-19-remove-opinion), [UC-20](./requirements/functional.md#uc-20-impose-posting-restriction), [UC-21](./requirements/functional.md#uc-21-lift-posting-restriction), [UC-25](./requirements/functional.md#uc-25-restore-opinion), [UC-26](./requirements/functional.md#uc-26-reset-nickname), [UC-27](./requirements/functional.md#uc-27-erase-expired-content) |
 | [BC6 Keeping data current](#bc6-keeping-data-current) | Scheduler, Administrator | [UC-22](./requirements/functional.md#uc-22-import-data), [UC-23](./requirements/functional.md#uc-23-refresh-student-data), [UC-24](./requirements/functional.md#uc-24-hide-lecturer-data) |
 
 ---
@@ -127,7 +127,7 @@ Conventions:
 
 ## BC5 Moderating content
 
-- **Actors:** Student, Administrator.
+- **Actors:** Student, Administrator, Scheduler.
 - **Short description:** Opinions and Nicknames stay in accordance with the law while Administrators spend as little effort on them as possible. It starts when an Opinion or a Nickname breaks the rules, or a Student believes an Opinion does. In the end content that breaks the rules is taken down, and the people involved know what happened and why.
 
 **Main scenario**
@@ -136,6 +136,7 @@ Conventions:
 2. A Student who believes a published Opinion is illegal or breaks the rules Reports it. **[UC-17 Report Opinion](./requirements/functional.md#uc-17-report-opinion)**
 3. An Administrator reviews the Report and removes the Opinion. **[UC-18 Review Report](./requirements/functional.md#uc-18-review-report), [UC-19 Remove Opinion](./requirements/functional.md#uc-19-remove-opinion)**
 4. The author sees that the Opinion was removed, why, and where to ask for a review. **[UC-13 View Private Profile](./requirements/functional.md#uc-13-view-private-profile)**
+5. _(system)_ PutWiki erases removed Opinions, and other content it keeps only for a while, once their time is up. **[UC-27 Erase Expired Content](./requirements/functional.md#uc-27-erase-expired-content)**
 
 **Alternative scenarios**
 
