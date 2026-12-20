@@ -16,6 +16,17 @@
   --search-placeholder: oklch(0.9517 0.0128 266.699);
   --search-icon: oklch(0.7887 0.0332 260.0199);
 
+  /* Colors: theme preview cards (do not change with the active theme) */
+  --preview-light: #f6f7fa;
+  --preview-light-accent: #00628b;
+  --preview-dark: #101624;
+  --preview-dark-header: #182132;
+  --preview-dark-accent: #2dd4bf;
+  --preview-dark-line: #f6f7fa;
+  --preview-contrast: #000000;
+  --preview-contrast-border: #ffffff;
+  --preview-contrast-accent: #ffff00;
+
   /* ========== Old design: replace or remove over time ========== */
 
   /* Colors */
@@ -188,6 +199,17 @@
   /* Colors: header */
   --color-search-placeholder: var(--search-placeholder);
   --color-search-icon: var(--search-icon);
+
+  /* Colors: theme preview cards */
+  --color-preview-light: var(--preview-light);
+  --color-preview-light-accent: var(--preview-light-accent);
+  --color-preview-dark: var(--preview-dark);
+  --color-preview-dark-header: var(--preview-dark-header);
+  --color-preview-dark-accent: var(--preview-dark-accent);
+  --color-preview-dark-line: var(--preview-dark-line);
+  --color-preview-contrast: var(--preview-contrast);
+  --color-preview-contrast-border: var(--preview-contrast-border);
+  --color-preview-contrast-accent: var(--preview-contrast-accent);
 
   /* Fonts: header */
   --text-logo-mark: 1.3125rem;
