@@ -161,6 +161,11 @@ export default defineConfig([
           zones: [
             // disables cross-feature imports
             {
+              target: './src/features/account',
+              from: './src/features',
+              except: ['./account'],
+            },
+            {
               target: './src/features/auth',
               from: './src/features',
               except: ['./auth'],
