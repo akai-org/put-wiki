@@ -1,12 +1,12 @@
 import { z } from 'zod';
 
-const UserSchema = z.object({
+// backend sends more (joinedAt, userStatus), we use only these
+const userSchema = z.object({
   nickname: z.string().nullable(), // null until user picks nickname in "Utwórz konto"
-  isUsosVerified: z.boolean(), // "USOS zweryfikowano" tag on account page
   profileSlug: z.string().nullable(), // for link to public profile: /profiles/$slug
 });
 
-type User = z.infer<typeof UserSchema>;
+type User = z.infer<typeof userSchema>;
 
 export type { User };
-export { UserSchema };
+export { userSchema };

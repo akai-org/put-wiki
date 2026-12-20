@@ -124,6 +124,29 @@ public sealed class JwtUserSessionServiceTest : IDisposable
     }
 
     [Fact]
+    public async Task CreateSession_GivenConfiguredLifetimes_ReturnsTokenExpirationDates()
+    {
+        // Arrange
+        var user = await _fixture.CreateUserAsync(_fakeTimeProvider);
+        var accessTokenLifetime = TimeSpan.FromMinutes(30);
+        var refreshTokenLifetime = TimeSpan.FromDays(7);
+        var fixedTime = new DateTimeOffset(2026, 10, 22, 23, 0, 0, TimeSpan.Zero);
+        _fakeTimeProvider.SetUtcNow(fixedTime);
+
+        var (sut, _) = CreateSut(
+            accessTokenLifetime: accessTokenLifetime,
+            refreshTokenLifetime: refreshTokenLifetime
+        );
+
+        // Act
+        var result = sut.CreateSession(user.Id);
+
+        // Assert
+        result.AccessTokenExpiresAt.Should().Be(fixedTime.Add(accessTokenLifetime));
+        result.RefreshTokenExpiresAt.Should().Be(fixedTime.Add(refreshTokenLifetime));
+    }
+
+    [Fact]
     public async Task CreateSession_WhenCalledMultipleTimesForSameUser_GeneratesUniqueRefreshTokens()
     {
         // Arrange

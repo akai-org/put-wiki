@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 const UserPublicSchema = z.object({
   nickname: z.string(),
-  joinedDate: z.iso.date(),
+  joinedAt: z.iso.datetime({ offset: true }),
   userStatus: z.enum(['Aktywny', 'Nieaktywny']),
   opinions: z.number(),
   reactions: z.number(),

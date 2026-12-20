@@ -1,34 +1,36 @@
 import { describe, expect, it } from 'vitest';
-import { UserSchema } from '../userSchema';
+import { userSchema } from '../userSchema';
 
+// Same shape as GET /api/users/me
 const user = {
   nickname: 'Lolek',
-  isUsosVerified: true,
   profileSlug: 'lolek',
+  joinedAt: '2026-12-01T10:00:00+00:00',
+  userStatus: 'Aktywny',
 };
 
-describe('UserSchema', () => {
+describe('userSchema', () => {
   it('should accept a valid user', () => {
-    expect(UserSchema.safeParse(user).success).toBe(true);
+    expect(userSchema.safeParse(user).success).toBe(true);
   });
 
   it('should accept a user without nickname yet', () => {
     const newUser = { ...user, nickname: null, profileSlug: null };
 
-    expect(UserSchema.safeParse(newUser).success).toBe(true);
+    expect(userSchema.safeParse(newUser).success).toBe(true);
   });
 
-  it('should reject a user without USOS verification status', () => {
-    const { isUsosVerified: _isUsosVerified, ...userWithoutStatus } = user;
-    const result = UserSchema.safeParse(userWithoutStatus);
+  it('should reject a user without profileSlug field', () => {
+    const { profileSlug: _profileSlug, ...userWithoutSlug } = user;
+    const result = userSchema.safeParse(userWithoutSlug);
 
     expect(result.success).toBe(false);
-    expect(result.error?.issues[0].path).toEqual(['isUsosVerified']);
+    expect(result.error?.issues[0].path).toEqual(['profileSlug']);
   });
 
   it('should strip personal data if backend sends it', () => {
     const userWithPersonalData = { ...user, firstName: 'Jan', lastName: 'Kowalski' };
-    const result = UserSchema.parse(userWithPersonalData);
+    const result = userSchema.parse(userWithPersonalData);
 
     expect(result).not.toHaveProperty('firstName');
     expect(result).not.toHaveProperty('lastName');
