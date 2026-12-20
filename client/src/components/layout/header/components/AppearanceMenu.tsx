@@ -1,6 +1,6 @@
 import { ChevronDown, Sun } from 'lucide-react';
 import { useTheme } from '@/hooks/useTheme';
-import type { Theme } from '@/contexts/ThemeContext';
+import { isTheme, themeOptions } from '@/contexts/ThemeContext';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,15 +11,6 @@ import {
 } from '@/components/ui/DropdownMenu';
 import { cn } from '@/utils';
 import { focusRing } from '../focusRing';
-
-const themeOptions: { value: Theme; label: string }[] = [
-  { value: 'light', label: 'Jasny' },
-  { value: 'dark', label: 'Ciemny' },
-];
-
-function isTheme(value: string): value is Theme {
-  return themeOptions.some((option) => option.value === value);
-}
 
 export function AppearanceMenu({ className }: { className?: string }) {
   const { theme, setTheme } = useTheme();
