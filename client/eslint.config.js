@@ -16,7 +16,14 @@ import eslintPluginTailwindcss from 'eslint-plugin-tailwindcss';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
 export default defineConfig([
-  globalIgnores(['dist/**', 'coverage/**', '**/*.gen.ts', 'public/**']),
+  globalIgnores([
+    'dist/**',
+    'coverage/**',
+    'storybook-static/**',
+    '**/*.gen.ts',
+    'public/**',
+    'src/components/ui/**',
+  ]),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -42,7 +49,7 @@ export default defineConfig([
     },
     settings: {
       react: {
-        version: 'detect',
+        version: '19.3',
       },
       'import/resolver': {
         typescript: {
@@ -184,6 +191,12 @@ export default defineConfig([
               except: ['./user-public-profile'],
             },
           ],
+        },
+      ],
+      'import/no-unresolved': [
+        'error',
+        {
+          ignore: ['^virtual:msw$'],
         },
       ],
       'react-refresh/only-export-components': ['warn', { allowExportNames: ['Route'] }],
