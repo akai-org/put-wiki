@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { CatalogFiltersCard, type CatalogFilterConfig } from '../CatalogFiltersCard';
+import { CatalogFiltersCard } from '../CatalogFiltersCard';
+import { FilterSelect } from '../FilterSelect';
+import { SearchField } from '../SearchField';
 
 const FIELD_OPTIONS = [
   { value: 'informatyka', label: 'Informatyka' },
@@ -38,46 +40,47 @@ function InteractiveCatalogFilters({
   const [degree, setDegree] = useState(initialDegree);
   const [classType, setClassType] = useState(initialClassType);
 
-  const filters: CatalogFilterConfig[] = [
-    {
-      id: 'story-field',
-      label: 'Kierunek',
-      value: field,
-      onChange: setField,
-      options: FIELD_OPTIONS,
-      placeholder: 'Wszystkie kierunki',
-      allOptionLabel: 'Wszystkie',
-    },
-    {
-      id: 'story-degree',
-      label: 'Stopień',
-      value: degree,
-      onChange: setDegree,
-      options: DEGREE_OPTIONS,
-      placeholder: 'Wszystkie stopnie',
-      allOptionLabel: 'Wszystkie',
-    },
-    {
-      id: 'story-class-type',
-      label: 'Typ zajęć',
-      value: classType,
-      onChange: setClassType,
-      options: CLASS_TYPE_OPTIONS,
-      placeholder: 'Wszystkie typy',
-      allOptionLabel: 'Wszystkie',
-    },
-  ];
-
   return (
     <div className="mx-auto w-full max-w-7xl p-4">
-      <CatalogFiltersCard
-        filters={filters}
-        onSearchChange={setSearch}
-        resultsCount={resultsCount}
-        searchLabel="Szukaj po nazwie"
-        searchPlaceholder="Imię i nazwisko prowadzącego"
-        searchValue={search}
-      />
+      <CatalogFiltersCard resultsCount={resultsCount}>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
+          <SearchField
+            className="md:col-span-2 lg:col-span-2"
+            id="story-catalog-search"
+            label="Szukaj po nazwie"
+            onChange={setSearch}
+            placeholder="Imię i nazwisko prowadzącego"
+            value={search}
+          />
+          <FilterSelect
+            allOptionLabel="Wszystkie"
+            id="story-field"
+            label="Kierunek"
+            onChange={setField}
+            options={FIELD_OPTIONS}
+            placeholder="Wszystkie kierunki"
+            value={field}
+          />
+          <FilterSelect
+            allOptionLabel="Wszystkie"
+            id="story-degree"
+            label="Stopień"
+            onChange={setDegree}
+            options={DEGREE_OPTIONS}
+            placeholder="Wszystkie stopnie"
+            value={degree}
+          />
+          <FilterSelect
+            allOptionLabel="Wszystkie"
+            id="story-class-type"
+            label="Typ zajęć"
+            onChange={setClassType}
+            options={CLASS_TYPE_OPTIONS}
+            placeholder="Wszystkie typy"
+            value={classType}
+          />
+        </div>
+      </CatalogFiltersCard>
     </div>
   );
 }
@@ -93,10 +96,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    searchLabel: 'Szukaj po nazwie',
-    searchValue: '',
-    onSearchChange: () => {},
-    filters: [],
+    children: null,
     resultsCount: 4,
   },
   render: () => <InteractiveCatalogFilters />,
@@ -104,10 +104,7 @@ export const Default: Story = {
 
 export const SingleResult: Story = {
   args: {
-    searchLabel: 'Szukaj po nazwie',
-    searchValue: 'Jan Kowalski',
-    onSearchChange: () => {},
-    filters: [],
+    children: null,
     resultsCount: 1,
   },
   render: () => <InteractiveCatalogFilters initialSearch="Jan Kowalski" resultsCount={1} />,
@@ -115,10 +112,7 @@ export const SingleResult: Story = {
 
 export const NoResults: Story = {
   args: {
-    searchLabel: 'Szukaj po nazwie',
-    searchValue: 'Nieistniejący',
-    onSearchChange: () => {},
-    filters: [],
+    children: null,
     resultsCount: 0,
   },
   render: () => <InteractiveCatalogFilters initialSearch="Nieistniejący" resultsCount={0} />,
@@ -126,10 +120,7 @@ export const NoResults: Story = {
 
 export const ManyResults: Story = {
   args: {
-    searchLabel: 'Szukaj po nazwie',
-    searchValue: '',
-    onSearchChange: () => {},
-    filters: [],
+    children: null,
     resultsCount: 12,
   },
   render: () => (

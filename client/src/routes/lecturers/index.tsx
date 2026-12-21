@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { z } from 'zod';
-import { CatalogFiltersCard, type CatalogFilterConfig } from '@/components/filters';
+import { CatalogFiltersCard, FilterSelect, SearchField } from '@/components/filters';
 import {
   Pagination,
   PaginationContent,
@@ -306,36 +306,6 @@ function LecturersCatalogPage() {
   const startIndex = (safePage - 1) * PAGE_SIZE;
   const paginatedLecturers = SORTED_LECTURERS.slice(startIndex, startIndex + PAGE_SIZE);
 
-  const filters: CatalogFilterConfig[] = [
-    {
-      id: 'lecturers-field',
-      label: 'Kierunek',
-      value: field,
-      onChange: (nextField) => updateSearch({ field: nextField }),
-      options: FIELD_OPTIONS,
-      placeholder: 'Wybierz kierunek',
-      allOptionLabel: 'Wszystkie',
-    },
-    {
-      id: 'lecturers-degree',
-      label: 'Stopień',
-      value: degree,
-      onChange: (nextDegree) => updateSearch({ degree: nextDegree }),
-      options: DEGREE_OPTIONS,
-      placeholder: 'Wybierz stopień',
-      allOptionLabel: 'Wszystkie',
-    },
-    {
-      id: 'lecturers-class-type',
-      label: 'Typ zajęć',
-      value: classType,
-      onChange: (nextClassType) => updateSearch({ classType: nextClassType }),
-      options: CLASS_TYPE_OPTIONS,
-      placeholder: 'Wybierz typ zajęć',
-      allOptionLabel: 'Wszystkie',
-    },
-  ];
-
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-8 md:px-8">
       <header className="flex flex-col gap-2">
@@ -348,15 +318,45 @@ function LecturersCatalogPage() {
         </p>
       </header>
 
-      <CatalogFiltersCard
-        filters={filters}
-        onSearchChange={(nextQuery) => updateSearch({ q: nextQuery }, { replace: true })}
-        resultsCount={SORTED_LECTURERS.length}
-        searchId="lecturers-search"
-        searchLabel="Szukaj po nazwie"
-        searchPlaceholder="Imię i nazwisko prowadzącego"
-        searchValue={q}
-      />
+      <CatalogFiltersCard resultsCount={SORTED_LECTURERS.length}>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
+          <SearchField
+            className="md:col-span-2 lg:col-span-2"
+            id="lecturers-search"
+            label="Szukaj po nazwie"
+            onChange={(nextQuery) => updateSearch({ q: nextQuery }, { replace: true })}
+            placeholder="Imię i nazwisko prowadzącego"
+            value={q}
+          />
+          <FilterSelect
+            allOptionLabel="Wszystkie"
+            id="lecturers-field"
+            label="Kierunek"
+            onChange={(nextField) => updateSearch({ field: nextField })}
+            options={FIELD_OPTIONS}
+            placeholder="Wybierz kierunek"
+            value={field}
+          />
+          <FilterSelect
+            allOptionLabel="Wszystkie"
+            id="lecturers-degree"
+            label="Stopień"
+            onChange={(nextDegree) => updateSearch({ degree: nextDegree })}
+            options={DEGREE_OPTIONS}
+            placeholder="Wybierz stopień"
+            value={degree}
+          />
+          <FilterSelect
+            allOptionLabel="Wszystkie"
+            id="lecturers-class-type"
+            label="Typ zajęć"
+            onChange={(nextClassType) => updateSearch({ classType: nextClassType })}
+            options={CLASS_TYPE_OPTIONS}
+            placeholder="Wybierz typ zajęć"
+            value={classType}
+          />
+        </div>
+      </CatalogFiltersCard>
 
       <LecturersList lecturers={paginatedLecturers} onResetFilters={handleResetFilters} />
 
