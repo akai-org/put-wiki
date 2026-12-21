@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { createLink } from '@tanstack/react-router';
 import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from 'lucide-react';
 
 import { Button } from '@/components/ui/Button';
@@ -30,77 +31,84 @@ function PaginationItem({ ...props }: React.ComponentProps<'li'>) {
   return <li data-slot="pagination-item" {...props} />;
 }
 
-type PaginationLinkProps = {
+type PaginationLinkBaseProps = {
   isActive?: boolean;
 } & Pick<React.ComponentProps<typeof Button>, 'size'> &
-  React.ComponentProps<'a'>;
+  React.ComponentPropsWithoutRef<'a'>;
 
-function PaginationLink({
-  className,
-  isActive,
-  size = 'icon',
-  children,
-  ...props
-}: PaginationLinkProps) {
-  return (
-    <Button
-      asChild
-      className={cn(
-        isActive
-          ? 'bg-surface-action text-surface-action-foreground shadow-2xs hover:bg-surface-action/90 hover:text-surface-action-foreground'
-          : 'hover:bg-tag hover:text-tag-foreground',
-        className
-      )}
-      size={size}
-      variant="ghost"
-    >
-      <a
-        aria-current={isActive ? 'page' : undefined}
-        data-active={isActive}
-        data-slot="pagination-link"
+const PaginationLinkBase = React.forwardRef<HTMLAnchorElement, PaginationLinkBaseProps>(
+  function PaginationLinkBase(
+    { className, isActive, size = 'icon', children, 'aria-current': ariaCurrent, ...props },
+    ref
+  ) {
+    const resolvedActive = isActive ?? ariaCurrent === 'page';
+
+    return (
+      <Button
+        asChild
+        className={cn(
+          resolvedActive
+            ? 'bg-surface-action text-surface-action-foreground shadow-none hover:bg-surface-action/90 hover:text-surface-action-foreground'
+            : 'hover:bg-tag hover:text-tag-foreground',
+          'aria-disabled:pointer-events-none aria-disabled:opacity-50',
+          className
+        )}
+        size={size}
+        variant="ghost"
+      >
+        <a
+          aria-current={isActive ? 'page' : ariaCurrent}
+          data-active={resolvedActive || undefined}
+          data-slot="pagination-link"
+          ref={ref}
+          {...props}
+        >
+          {children}
+        </a>
+      </Button>
+    );
+  }
+);
+
+const PaginationPreviousBase = React.forwardRef<HTMLAnchorElement, PaginationLinkBaseProps>(
+  function PaginationPreviousBase({ className, children, ...props }, ref) {
+    return (
+      <PaginationLinkBase
+        aria-label="Przejdź do poprzedniej strony"
+        className={cn('gap-1 px-2.5 sm:pl-2.5', className)}
+        isActive={false}
+        ref={ref}
+        size="default"
         {...props}
       >
-        {children}
-      </a>
-    </Button>
-  );
-}
+        <ChevronLeftIcon />
+        <span className="hidden sm:block">{children ?? 'Poprzednia'}</span>
+      </PaginationLinkBase>
+    );
+  }
+);
 
-function PaginationPrevious({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof PaginationLink>) {
-  return (
-    <PaginationLink
-      aria-label="Przejdź do poprzedniej strony"
-      className={cn('gap-1 px-2.5 sm:pl-2.5', className)}
-      size="default"
-      {...props}
-    >
-      <ChevronLeftIcon />
-      <span className="hidden sm:block">{children ?? 'Poprzednia'}</span>
-    </PaginationLink>
-  );
-}
+const PaginationNextBase = React.forwardRef<HTMLAnchorElement, PaginationLinkBaseProps>(
+  function PaginationNextBase({ className, children, ...props }, ref) {
+    return (
+      <PaginationLinkBase
+        aria-label="Przejdź do następnej strony"
+        className={cn('gap-1 px-2.5 sm:pr-2.5', className)}
+        isActive={false}
+        ref={ref}
+        size="default"
+        {...props}
+      >
+        <span className="hidden sm:block">{children ?? 'Następna'}</span>
+        <ChevronRightIcon />
+      </PaginationLinkBase>
+    );
+  }
+);
 
-function PaginationNext({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof PaginationLink>) {
-  return (
-    <PaginationLink
-      aria-label="Przejdź do następnej strony"
-      className={cn('gap-1 px-2.5 sm:pr-2.5', className)}
-      size="default"
-      {...props}
-    >
-      <span className="hidden sm:block">{children ?? 'Następna'}</span>
-      <ChevronRightIcon />
-    </PaginationLink>
-  );
-}
+const PaginationLink = createLink(PaginationLinkBase);
+const PaginationPrevious = createLink(PaginationPreviousBase);
+const PaginationNext = createLink(PaginationNextBase);
 
 function PaginationEllipsis({ className, ...props }: React.ComponentProps<'span'>) {
   return (
