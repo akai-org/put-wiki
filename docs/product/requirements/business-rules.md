@@ -87,7 +87,7 @@ If a Student without Participation in a Teaching Assignment tries to Publish an 
 
 ### BR-53 Participation refresh
 
-When a Student signs in, PutWiki MUST record their Participation in every Teaching Assignment in PutWiki to which a Class Group that USOS reports for them belongs. A Class Group of a Teaching Assignment that is not in PutWiki gives no Participation. PutWiki MUST keep Participation that USOS no longer reports, and MUST NOT store the Class Group or the Academic Year of a Participation.
+When a Student signs in, PutWiki MUST record their Participation in every Teaching Assignment in PutWiki to which a Class Group that USOS reports for them belongs. A Class Group of a Teaching Assignment that is not in PutWiki, or of a Term that has not started, gives no Participation. PutWiki MUST keep Participation that USOS no longer reports, and MUST NOT store the Class Group or the Academic Year of a Participation.
 
 ### BR-16 One Opinion per Teaching Assignment
 
@@ -133,7 +133,7 @@ An Opinion MUST NOT contain words from the list of forbidden words maintained by
 
 ### BR-25 No duplicates
 
-An Opinion MUST NOT have the same text as another Opinion of the same author.
+An Opinion MUST NOT have the same text as another Opinion of the same author that PutWiki still keeps.
 
 ### BR-27 Reason for rejection
 
