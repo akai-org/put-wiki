@@ -143,7 +143,7 @@ If an Opinion fails the Content Check, then PutWiki MUST reject it and tell the 
 
 ### BR-28 Rating scale
 
-A Rating MUST be a whole number of stars from 1 to 5. A Student MUST NOT have more than one Rating per Teaching Assignment, and MAY change or withdraw it at any time.
+A Rating MUST be a whole number of stars from 1 to 5. A Student MUST NOT have more than one Rating per Teaching Assignment. They MAY change it while BR-04 lets them Publish, and MAY withdraw it at any time.
 
 ### BR-29 Rating threshold
 
@@ -157,7 +157,7 @@ PutWiki MUST compute the average Rating of a Course as the average of all Rating
 
 ### BR-31 One Vote per Opinion
 
-A Vote MUST be either up or down. A Student MUST NOT have more than one Vote per Opinion, and MAY change or withdraw it at any time.
+A Vote MUST be either up or down. A Student MUST NOT have more than one Vote per Opinion. They MAY change it while BR-04 lets them Publish, and MAY withdraw it at any time.
 
 ### BR-32 No Votes on own Opinions
 
@@ -219,11 +219,11 @@ When an Administrator restores a removed Opinion, PutWiki MUST publish it again 
 
 ### BR-42 Posting Restriction
 
-A Posting Restriction MUST have a reason and an end date at most 6 months after it is imposed, and PutWiki MUST show both to the restricted Student. It MUST end on its end date, or earlier if an Administrator lifts it. Deleting the Account MUST NOT end it (BR-56).
+A Posting Restriction MUST have one reason category from BR-39 and an end date at most 6 months after it is imposed. PutWiki MUST show the restricted Student the reason category, the end date and the contact email address through which they can ask for the Posting Restriction to be reviewed. It MUST end on its end date, or earlier if an Administrator lifts it. Deleting the Account MUST NOT end it (BR-56). PutWiki MUST NOT impose a Posting Restriction on a Student who already has one, and MUST NOT extend a Posting Restriction.
 
 ### BR-64 Nickname Reset
 
-When an Administrator resets a Student's Nickname, PutWiki MUST take the Nickname away from the Account and make it free for any Account at once. A Nickname Reset MUST have one reason category from BR-39. PutWiki MUST show the Student the reason category and the contact email address through which they can ask for the Nickname Reset to be reviewed.
+When an Administrator resets a Student's Nickname, PutWiki MUST take the Nickname away from the Account and make it free for any other Account at once. PutWiki MUST NOT let the same Account set the reset Nickname again. A Nickname Reset MUST have one reason category from BR-39. PutWiki MUST show the Student the reason category and the contact email address through which they can ask for the Nickname Reset to be reviewed.
 
 ### BR-43 No lookup by personal data
 
@@ -249,7 +249,7 @@ When a Data Import finds a Lecturer with the same USOS identifier as an existing
 
 ### BR-45 Inactive instead of deleted
 
-When a Data Import finds that a Teaching Assignment had no Class Group in the current Term or in the two Terms before it, PutWiki MUST mark it Inactive and MUST NOT delete it. The current Term is the latest Term that has started. PutWiki MUST mark a Course or a Lecturer Inactive when all their Teaching Assignments are Inactive, and MUST NOT delete them either. When a Data Import finds an Inactive item taught again, PutWiki MUST mark it active again.
+When a Data Import finds that a Teaching Assignment had no Class Group in the current Term or in the two Terms before it, PutWiki MUST mark it Inactive and MUST NOT delete it. The current Term is the latest Term that has started. PutWiki MUST mark a Course or a Lecturer Inactive when all their Teaching Assignments are Inactive, and a Course Inactive when it has no Teaching Assignment, and MUST NOT delete them either. When a Data Import finds an Inactive item taught again, PutWiki MUST mark it active again.
 
 ### BR-46 Which Lecturers are imported
 
@@ -273,7 +273,7 @@ When a Data Import updates a Lecturer, PutWiki MUST keep hidden every piece of t
 
 ### BR-49 Showing Grade Distributions
 
-PutWiki MUST show each Grade Distribution separately, with its Class Type, the type of its Exam Report and its Term, grouped by Academic Year starting with the latest. PutWiki MUST NOT merge Grade Distributions, because USOS publishes them only as percentages.
+PutWiki MUST show each Grade Distribution separately, with its Class Type, the type of its Exam Report and its Term, one Academic Year at a time, by default the latest Academic Year that has any. PutWiki MUST NOT merge Grade Distributions, because USOS publishes them only as percentages.
 
 ### BR-50 Pass Rate
 
