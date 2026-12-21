@@ -92,7 +92,7 @@ Conventions:
 1. The Student enters a Course name, or part of it, in the search on the Home Page or in the Course Catalogue.
 2. PutWiki shows in the Course Catalogue the matching Courses with their Study Programme, whether they are taught in winter Terms, summer Terms or both, average Rating and number of Opinions.
 3. The Student narrows the results by Field of Study, Study Level, Study Mode or whether they are taught in winter or summer Terms.
-4. The Student sorts the results by name, average Rating or number of Opinions.
+4. The Student sorts the results by name, average Rating or number of Opinions. When sorting by average Rating, Courses whose average Rating is not shown come last.
 5. The Student chooses a Course and PutWiki shows its Course Profile ([UC-05](#uc-05-view-course-profile)).
 
 **Extensions**
@@ -130,7 +130,7 @@ Conventions:
 
 ### UC-06 Browse Opinions
 
-Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-profile).
+Included in [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-profile).
 
 - **Goal:** The Student reads the Opinions that matter to them.
 - **Actors:** Student (primary).
@@ -310,7 +310,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 
 1. The Student opens their Private Profile.
 2. PutWiki shows their Nickname, or that none is set, the date the Account was created and their Student Status. After a Nickname Reset it shows the reason category and the contact email address for asking for a review.
-3. PutWiki shows their Posting Restriction with its reason and end date, if they have one.
+3. PutWiki shows their Posting Restriction, if they have one with its reason category, its end date and the contact email address for asking for a review.
 4. PutWiki shows their Opinions, including removed ones with the reason category of the Removal and the contact email address for asking for a review, and marks restored ones.
 5. PutWiki shows their Ratings.
 
@@ -343,9 +343,10 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **1a.** The Student is a Former Student: PutWiki refuses.
 - **2a.** The format is wrong or the Nickname contains a forbidden word: PutWiki tells the Student what is wrong.
 - **3a.** Another Account has the Nickname: PutWiki tells the Student it is taken.
+- **3b.** The Nickname was taken away from the Student's Account by a Nickname Reset: PutWiki refuses and tells them why.
 - **4a.** The Student changed their Nickname less than 30 days ago: PutWiki tells them from which day they can change it. Setting the first Nickname, or a Nickname after a Nickname Reset, is always possible.
 
-**Business rules:** [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-08](./business-rules.md#br-08-nickname-format), [BR-09](./business-rules.md#br-09-nickname-uniqueness), [BR-10](./business-rules.md#br-10-nickname-change-frequency), [BR-11](./business-rules.md#br-11-nickname-cannot-be-removed), [BR-12](./business-rules.md#br-12-current-nickname-is-shown), [BR-24](./business-rules.md#br-24-no-forbidden-words).
+**Business rules:** [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-08](./business-rules.md#br-08-nickname-format), [BR-09](./business-rules.md#br-09-nickname-uniqueness), [BR-10](./business-rules.md#br-10-nickname-change-frequency), [BR-11](./business-rules.md#br-11-nickname-cannot-be-removed), [BR-12](./business-rules.md#br-12-current-nickname-is-shown), [BR-24](./business-rules.md#br-24-no-forbidden-words), [BR-64](./business-rules.md#br-64-nickname-reset).
 
 ### UC-15 View Public Profile
 
@@ -457,18 +458,18 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 - **Goal:** An Administrator stops a Student who keeps breaking the rules from Publishing.
 - **Actors:** Administrator (primary).
 - **Preconditions:** The Administrator is signed in and reads an Opinion of the Student.
-- **Outcome:** The Student cannot Publish until the end date of the Posting Restriction and knows why.
+- **Outcome:** The Student cannot Publish until the end date of the Posting Restriction, and knows why and how to ask for a review.
 
 **Main scenario**
 
 1. The Administrator chooses to restrict the author of an Opinion.
-2. The Administrator gives the reason and the end date.
+2. The Administrator chooses the reason category and the end date.
 3. PutWiki records the Posting Restriction and the decision.
-4. PutWiki shows the Student the Posting Restriction, its reason and its end date in their Private Profile.
+4. PutWiki shows the Student in their Private Profile the Posting Restriction, its reason category, its end date and the contact email address for asking for a review.
 
 **Extensions**
 
-- **1a.** The Student already has a Posting Restriction: PutWiki says so.
+- **1a.** The Student already has a Posting Restriction: PutWiki refuses and tells the Administrator its end date. A Posting Restriction cannot be extended.
 - **1b.** The author of the Opinion is the Administrator: PutWiki refuses.
 - **1c.** The author has deleted their Account: PutWiki keeps the Posting Restriction linked only to their Pseudoanonymous Identity ([BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account)).
 - **2a.** The end date is more than 6 months ahead: PutWiki refuses and tells the Administrator the latest possible date.
@@ -485,7 +486,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Main scenario**
 
 1. The Administrator asks for Students with a Posting Restriction.
-2. PutWiki lists the Posting Restrictions with their reasons, the dates they were imposed and their end dates, each with the restricted Student's Nickname, or a note that their Account was deleted.
+2. PutWiki lists the Posting Restrictions with their reason categories, the dates they were imposed and their end dates, each with the restricted Student's Pseudoanonymous Identity, their Nickname if they have one, and a note if their Account was deleted.
 3. The Administrator lifts one of them.
 4. PutWiki removes the Posting Restriction and records the decision.
 
@@ -505,7 +506,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 **Main scenario**
 
 1. The Administrator asks for the removed Opinions that PutWiki still keeps.
-2. PutWiki lists them, latest Removal first, each with its text, its Teaching Assignment, the reason category and the date of the Removal.
+2. PutWiki lists them, latest Removal first, each with its text, its Teaching Assignment, the reason category, the date of the Removal, its author's Pseudoanonymous Identity and their Nickname if they have one.
 3. The Administrator chooses one and restores it.
 4. PutWiki publishes the Opinion again with its Votes, ends the Removal and records the decision.
 5. PutWiki shows the author in their Private Profile that the Opinion was restored.
@@ -573,7 +574,7 @@ Extends [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer-pro
 3. PutWiki reads the Class Groups of the current Term and the two Terms before it with their Lecturers, leaving out exams and internships, and from them the Teaching Assignments. For each Lecturer it reads their name, Academic Titles, photo, short description, email address, phone number, consultation hours and links to their official PUT pages.
 4. PutWiki creates new Courses, Teaching Assignments and Lecturers and updates existing ones. Whether a Course is taught in winter Terms, summer Terms or both follows from the Terms of its Class Groups.
 5. PutWiki reads the Exam Reports of the Courses in the same Terms and stores the Grade Distribution of each, replacing an earlier copy of the same Exam Report.
-6. PutWiki marks Teaching Assignments without a Class Group in any of those Terms as Inactive, together with Courses and Lecturers all of whose Teaching Assignments are Inactive, and marks those taught again as active.
+6. PutWiki marks Teaching Assignments without a Class Group in any of those Terms as Inactive, together with Courses and Lecturers all of whose Teaching Assignments are Inactive and Courses without any Teaching Assignment, and marks those taught again as active.
 7. PutWiki records a summary of the Data Import: what was created, updated and marked Inactive, and any errors.
 
 **Extensions**
