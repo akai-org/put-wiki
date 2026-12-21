@@ -106,11 +106,11 @@ Every page MUST score at least 90 in the Lighthouse accessibility audit, MUST be
 PutWiki MUST offer a light and a dark colour scheme, following the device setting by default and letting the Student switch.
 
 - **Verification:** manual test of each page in both schemes.
-- **Priority:** Must.
+- **Priority:** Should.
 
 ### NFR-11 Confirming destructive actions
 
-PutWiki MUST ask a Student for confirmation before every action they cannot undo, such as deleting an Opinion or their Account, and MUST let them cancel it. Withdrawing a Vote or a Rating needs no confirmation, because the Student can cast it again. Administrator actions need no confirmation in the MVP, because Administrators work only through the API and know the consequences.
+PutWiki MUST ask a Student for confirmation before every action they cannot undo, such as deleting an Opinion or their Account, and MUST let them cancel it. Withdrawing a Vote or a Rating needs no confirmation. Administrator actions need no confirmation in the MVP, because Administrators work only through the API and know the consequences.
 
 - **Verification:** review of [UC-10](./functional.md#uc-10-delete-own-opinion) and [UC-16](./functional.md#uc-16-delete-account) in the running application.
 - **Priority:** Must.
@@ -177,7 +177,7 @@ PutWiki MUST back up its database every day and keep each backup for 14 days, wi
 
 ### NFR-20 No identifying data
 
-PutWiki MUST NOT store a Student's name, surname, student number, email address or USOS identifier in readable form. Application logs MUST NOT contain any data that links an Account to a person.
+PutWiki MUST NOT store a Student's name, surname, student number, email address or USOS identifier. Application logs MUST NOT contain any data that links an Account to a person.
 
 - **Verification:** review of the database schema and of log output during sign-in.
 - **Priority:** Must.
@@ -253,6 +253,7 @@ Adding a Study Programme, including one of another Field of Study or faculty, MU
 
 - **Verification:** adding a second Study Programme in a test environment.
 - **Priority:** Must.
+- **Status:** open: the spike on how the Data Import finds the Courses of a Study Programme ([UC-22](./functional.md#uc-22-import-data)) may require more configuration than the programme code and the name of the Field of Study.
 
 ### NFR-30 New Login Methods
 
@@ -280,7 +281,7 @@ When a Student deletes their Account, PutWiki MUST erase their data from the dat
 
 ### NFR-33 Notice and action
 
-Every Student MUST be able to Report an Opinion ([UC-17](./functional.md#uc-17-report-opinion)). The author of a removed Opinion, a Student whose Nickname was reset and a restricted Student MUST be told the reason, and the first two also where to ask for a review ([BR-41](./business-rules.md#br-41-reason-for-removal), [BR-64](./business-rules.md#br-64-nickname-reset), [BR-42](./business-rules.md#br-42-posting-restriction)). Anyone without an Account MUST be able to report content through a contact email address shown on the Welcome Page.
+Every Student MUST be able to Report an Opinion ([UC-17](./functional.md#uc-17-report-opinion)). The author of a removed Opinion, a Student whose Nickname was reset and a restricted Student MUST be told the reason and where to ask for a review ([BR-41](./business-rules.md#br-41-reason-for-removal), [BR-64](./business-rules.md#br-64-nickname-reset), [BR-42](./business-rules.md#br-42-posting-restriction)). Anyone without an Account MUST be able to report content through a contact email address shown on the Welcome Page.
 
 - **Verification:** review of [UC-17](./functional.md#uc-17-report-opinion), [UC-19](./functional.md#uc-19-remove-opinion), [UC-20](./functional.md#uc-20-impose-posting-restriction) and [UC-26](./functional.md#uc-26-reset-nickname) and of the Welcome Page.
 - **Priority:** Must.
