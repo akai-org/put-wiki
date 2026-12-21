@@ -32,13 +32,6 @@ The Teaching Assignments of the current Term MUST be in PutWiki at the latest 7 
 - **Verification:** the Data Import summary on the 7th day of the Term.
 - **Priority:** Must.
 
-### NFR-02 Official data is fresh
-
-PutWiki MUST run a Data Import at least once a day, and Course Profiles and Lecturer Profiles MUST show the date of the last Data Import that checked their official data, whether or not it changed.
-
-- **Verification:** the date shown on a Course Profile and a Lecturer Profile is never older than 24 hours while the daily Data Import succeeds.
-- **Priority:** Must.
-
 ## Performance efficiency
 
 ### NFR-03 Response time of reads
@@ -48,25 +41,11 @@ PutWiki MUST run a Data Import at least once a day, and Course Profiles and Lect
 - **Verification:** a load test against a production-like environment.
 - **Priority:** Should.
 
-### NFR-04 Response time of search
-
-95% of searches in the Course Catalogue and the Lecturer Catalogue MUST complete within 300 ms under the load from NFR-03.
-
-- **Verification:** the same load test as NFR-03.
-- **Priority:** Should.
-
 ### NFR-05 Page load
 
 The largest element of each page MUST be displayed within 2.5 seconds (Largest Contentful Paint) on a mid-range phone on a 4G connection.
 
 - **Verification:** a Lighthouse mobile audit of the Welcome Page, Home Page, Course Profile and Lecturer Profile.
-- **Priority:** Should.
-
-### NFR-06 Sign-in time
-
-The part of signing in that PutWiki performs, not counting the time spent at USOS, MUST take at most 2 seconds.
-
-- **Verification:** server-side timing of the sign-in callback.
 - **Priority:** Should.
 
 ### NFR-35 Data Import duration
@@ -114,13 +93,6 @@ PutWiki MUST ask a Student for confirmation before every action they cannot undo
 
 - **Verification:** review of [UC-10](./functional.md#uc-10-delete-own-opinion) and [UC-16](./functional.md#uc-16-delete-account) in the running application.
 - **Priority:** Must.
-
-### NFR-12 Ease of first use
-
-At least 4 of 5 Students who have never used PutWiki MUST Publish their first Opinion within 3 minutes of signing in, without instructions.
-
-- **Verification:** a usability test with 5 Informatyka students before the public launch.
-- **Priority:** Should.
 
 ### NFR-13 Readable and stable addresses
 
@@ -231,20 +203,6 @@ Every business rule MUST be covered by at least one automated test that refers t
 - **Verification:** a search of the test code for each rule number.
 - **Priority:** Should.
 
-### NFR-27 Traceable issues
-
-Every implementation issue MUST refer to the use cases or non-functional requirements it implements.
-
-- **Verification:** review during planning.
-- **Priority:** Must.
-
-### NFR-28 Workflow and CI
-
-All changes MUST follow the [code style](../../workflow/code-style.md) and [git workflow](../../workflow/git.md), and MUST pass the automated checks for formatting, linting, build and unit tests before they are merged.
-
-- **Verification:** required CI checks on the `main` branch.
-- **Priority:** Must.
-
 ## Flexibility
 
 ### NFR-29 New Study Programmes without code changes
@@ -254,13 +212,6 @@ Adding a Study Programme, including one of another Field of Study or faculty, MU
 - **Verification:** adding a second Study Programme in a test environment.
 - **Priority:** Must.
 - **Status:** open: the spike on how the Data Import finds the Courses of a Study Programme ([UC-22](./functional.md#uc-22-import-data)) may require more configuration than the programme code and the name of the Field of Study.
-
-### NFR-30 New Login Methods
-
-Adding a Login Method other than USOS MUST NOT require changing existing Accounts or their content.
-
-- **Verification:** design review of the Account model.
-- **Priority:** Should.
 
 ## Compliance
 
