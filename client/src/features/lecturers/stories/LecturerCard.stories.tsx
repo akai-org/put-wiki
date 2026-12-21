@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { withAppProvidersDecorator } from '@/tests/utils/withAppProvidersDecorator';
-import { LecturerCard } from '../components/LecturerCard';
+import { LecturerCard } from '../components/catalog/LecturerCard';
 
 const meta = {
   title: 'Features/Lecturers/LecturerCard',

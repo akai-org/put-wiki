@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import AboutCard from '../components/AboutCard';
+import AboutCard from '../components/profile/AboutCard';
 
 const description = 'Prowadzi zajęcia z programowania i baz danych.';
 

@@ -1,39 +1,5 @@
-const ACADEMIC_TITLES = new Set([
-  'prof',
-  'dr',
-  'hab',
-  'inż',
-  'mgr',
-  'lic',
-  'doc',
-  'lek',
-  'arch',
-  'nadzw',
-  'zw',
-  'phd',
-  'msc',
-  'bsc',
-  'eng',
-]);
-
-function normalizeToken(token: string): string {
-  return token.replace(/[.,]/g, '').toLocaleLowerCase('pl');
-}
-
-export function stripAcademicTitles(fullName: string): string[] {
-  const withoutUniversityTitle = fullName.replace(/,?\s*\bprof\.?\s+(?:pp|put)\b/gi, ' ');
-
-  return withoutUniversityTitle
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean)
-    .filter((token) => !ACADEMIC_TITLES.has(normalizeToken(token)))
-    .map((token) => token.replace(/^[,.-]+|[,.-]+$/g, ''))
-    .filter(Boolean);
-}
-
-export function getLecturerInitials(fullName: string): string {
-  const nameParts = stripAcademicTitles(fullName);
+export function getLecturerInitials(name: string): string {
+  const nameParts = name.trim().split(/\s+/).filter(Boolean);
 
   if (nameParts.length === 0) {
     return '';

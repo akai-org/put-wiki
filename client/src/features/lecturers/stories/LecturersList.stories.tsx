@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { withAppProvidersDecorator } from '@/tests/utils/withAppProvidersDecorator';
-import { LecturersList } from '../components/LecturersList';
+import { LecturersList } from '../components/catalog/LecturersList';
 import type { LecturerCatalogItem } from '../types/lecturerCatalog';
 
 const SAMPLE_LECTURERS: LecturerCatalogItem[] = [

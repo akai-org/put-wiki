@@ -1,5 +1,3 @@
-import { stripAcademicTitles } from './getLecturerInitials';
-
 const polishCollator = new Intl.Collator('pl', { sensitivity: 'variant' });
 
 export interface SortableLecturer {
@@ -8,7 +6,7 @@ export interface SortableLecturer {
 }
 
 function getLastNameAndFirstName(name: string): { lastName: string; firstName: string } {
-  const parts = stripAcademicTitles(name);
+  const parts = name.trim().split(/\s+/).filter(Boolean);
 
   if (parts.length === 0) {
     return { lastName: '', firstName: '' };

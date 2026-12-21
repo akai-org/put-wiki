@@ -2,7 +2,7 @@ import { AlertCircle, SearchX } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { cn } from '@/utils';
-import type { LecturerCatalogItem } from '../types/lecturerCatalog';
+import type { LecturerCatalogItem } from '../../types/lecturerCatalog';
 import { LecturerCard } from './LecturerCard';
 import { LecturerCardSkeleton } from './LecturerCardSkeleton';
 

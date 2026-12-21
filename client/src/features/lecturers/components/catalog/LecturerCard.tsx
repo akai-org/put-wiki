@@ -4,8 +4,8 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { cn, pluralizePl, type PolishPluralForms } from '@/utils';
-import type { LecturerCatalogItem } from '../types/lecturerCatalog';
-import { LecturerPortrait } from './LecturerPortrait';
+import type { LecturerCatalogItem } from '../../types/lecturerCatalog';
+import { LecturerPortrait } from '../LecturerPortrait';
 
 const MAX_VISIBLE_INTERESTS = 5;
 
@@ -66,7 +66,7 @@ export function LecturerCard({ lecturer, className }: LecturerCardProps) {
       <CardContent className="flex flex-col gap-5 md:flex-row md:items-center md:gap-6">
         <LecturerPortrait
           className="size-24 text-3xl md:size-36 md:text-4xl"
-          name={fullName}
+          name={lecturer.name}
           photoUrl={lecturer.photoUrl}
           shape="square"
         />

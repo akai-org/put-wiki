@@ -44,17 +44,17 @@ describe('sortLecturersByLastName', () => {
     expect(secondRun).toEqual(firstRun);
   });
 
-  it('ignores academic titles if present in the name field', () => {
+  it('sorts by last name when a lecturer has middle names', () => {
     const lecturers = [
-      { slug: 'pawel-szymanski', name: 'dr inż. Paweł Szymański' },
-      { slug: 'jan-kowalski', name: 'prof. dr hab. inż. Jan Kowalski' },
-      { slug: 'adam-lesicki', name: 'mgr Adam Lesicki' },
+      { slug: 'pawel-szymanski', name: 'Paweł Jan Szymański' },
+      { slug: 'anna-kowalska', name: 'Anna Maria Kowalska' },
+      { slug: 'adam-lesicki', name: 'Adam Lesicki' },
     ];
 
     const sorted = sortLecturersByLastName(lecturers);
 
     expect(sorted.map((lecturer) => lecturer.slug)).toEqual([
-      'jan-kowalski',
+      'anna-kowalska',
       'adam-lesicki',
       'pawel-szymanski',
     ]);

@@ -1,6 +1,6 @@
 import { Card, CardContent } from '@/components/ui/Card';
-import type { BaseInfo } from '../schemas/baseInfoSchema';
-import { LecturerPortrait } from './LecturerPortrait';
+import type { BaseInfo } from '../../schemas/baseInfoSchema';
+import { LecturerPortrait } from '../LecturerPortrait';
 
 export default function BaseInfoCard({ ...baseInfo }: BaseInfo) {
   return (
