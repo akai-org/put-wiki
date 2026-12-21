@@ -267,7 +267,7 @@ Included in [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer
 
 **Extensions**
 
-- **1a.** The Student withdraws their Rating: PutWiki deletes it. A Former Student can do this too.
+- **1a.** The Student withdraws their Rating: PutWiki deletes it. Any Student can do this, whatever their Student Status or Posting Restriction.
 - **2a.** The Student is a Former Student or has a Posting Restriction: PutWiki refuses and tells them why.
 - **2b.** The Student has no Participation in the Teaching Assignment: PutWiki refuses and tells them that, if they took part, signing in again through USOS refreshes their Participation.
 
@@ -289,7 +289,7 @@ Included in [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer
 
 **Extensions**
 
-- **1a.** The Student withdraws their Vote: PutWiki deletes it. A Former Student can do this too.
+- **1a.** The Student withdraws their Vote: PutWiki deletes it. Any Student can do this, whatever their Student Status or Posting Restriction.
 - **2a.** The Student is a Former Student or has a Posting Restriction: PutWiki refuses and tells them why.
 - **2b.** The Student is the author of the Opinion: PutWiki refuses.
 
@@ -471,7 +471,7 @@ Included in [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer
 
 - **1a.** The Student already has a Posting Restriction: PutWiki refuses and tells the Administrator its end date. A Posting Restriction cannot be extended.
 - **1b.** The author of the Opinion is the Administrator: PutWiki refuses.
-- **1c.** The author has deleted their Account: PutWiki keeps the Posting Restriction linked only to their Pseudoanonymous Identity ([BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account)).
+- **1c.** The author has deleted their Account: PutWiki keeps the Posting Restriction linked only to their Pseudoanonymous Identity, or gives it to their new Account if they have one ([BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account)).
 - **2a.** The end date is more than 6 months ahead: PutWiki refuses and tells the Administrator the latest possible date.
 
 **Business rules:** [BR-04](./business-rules.md#br-04-publishing-eligibility), [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-42](./business-rules.md#br-42-posting-restriction), [BR-43](./business-rules.md#br-43-no-lookup-by-personal-data), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation), [BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account).
@@ -580,7 +580,7 @@ Included in [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer
 **Extensions**
 
 - **1a.** An Administrator starts the Data Import on request.
-- **1b.** A Study Programme is imported for the first time: in steps 3 and 5 PutWiki reads the Class Groups and Exam Reports of every Term of the current and the previous Academic Year.
+- **1b.** A Study Programme is imported for the first time: in steps 3 and 5 PutWiki reads the Class Groups and Exam Reports of every Term that has started of the current and the previous Academic Year.
 - **2–5a.** A source is unavailable: PutWiki stops the Data Import, keeps the data as it was before the Data Import started and records the error. The next day's Data Import retries.
 - **7a.** An Administrator asks for the summaries of recent Data Imports: PutWiki lists them, newest first.
 
