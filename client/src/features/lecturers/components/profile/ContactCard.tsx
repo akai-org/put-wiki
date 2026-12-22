@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
-import type { ContactInfo } from '../schemas/contactInfoSchema';
+import type { ContactInfo } from '../../schemas/contactInfoSchema';
 
 export default function ContactCard({ ...contactInfo }: ContactInfo) {
   return (

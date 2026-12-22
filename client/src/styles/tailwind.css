@@ -16,6 +16,19 @@
   --search-placeholder: oklch(0.9517 0.0128 266.699);
   --search-icon: oklch(0.7887 0.0332 260.0199);
 
+  /* Colors: catalog surface */
+  --surface: oklch(1 0 0);
+  --surface-foreground: oklch(0.24 0.06 274);
+  --surface-muted-foreground: oklch(0.5 0.03 274);
+  --surface-border: oklch(0.91 0.015 274);
+  --tag: oklch(0.94 0.025 278);
+  --tag-foreground: oklch(0.36 0.09 276);
+  --surface-action: oklch(0.35 0.1 275);
+  --surface-action-foreground: oklch(1 0 0);
+
+  /* Shadows */
+  --shadow-surface: 0 8px 28px rgb(24 27 72 / 0.12);
+
   /* ========== Old design: replace or remove over time ========== */
 
   /* Colors */
@@ -95,8 +108,19 @@
   --search-placeholder: oklch(0.9517 0.0128 266.699);
   --search-icon: oklch(0.7887 0.0332 260.0199);
 
+  /* Colors: catalog surface */
+  --surface: var(--card);
+  --surface-foreground: var(--card-foreground);
+  --surface-muted-foreground: var(--muted-foreground);
+  --surface-border: var(--border);
+  --tag: var(--muted);
+  --tag-foreground: var(--foreground);
+  --surface-action: var(--primary);
+  --surface-action-foreground: var(--primary-foreground);
+
   /* Shadows */
   --shadow-cta: 0px 12px 32px rgba(15, 23, 42, 0.35);
+  --shadow-surface: 0 8px 28px rgb(10 12 36 / 0.35);
 
   /* ========== Old design: replace or remove over time ========== */
 
@@ -172,10 +196,19 @@
   /* Colors */
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-surface-muted-foreground: var(--surface-muted-foreground);
+  --color-surface-border: var(--surface-border);
+  --color-tag: var(--tag);
+  --color-tag-foreground: var(--tag-foreground);
+  --color-surface-action: var(--surface-action);
+  --color-surface-action-foreground: var(--surface-action-foreground);
 
   /* Shadows */
   --shadow-header: 0 8px 24px rgb(22 41 87 / 0.07);
   --shadow-cta: var(--shadow-cta);
+  --shadow-surface: var(--shadow-surface);
 
   /* Backgrounds */
   --background-image-gradient: linear-gradient(
