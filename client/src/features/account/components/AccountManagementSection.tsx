@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react';
+import { useNavigate } from '@tanstack/react-router';
 import { LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { useLogout } from '@/lib/auth';
+import { showToast } from '@/utils/showToasts';
 import AccountSection from './AccountSection';
 import DeleteAccountDialog from './DeleteAccountDialog';
 
@@ -23,25 +26,20 @@ function ManagementRow({ title, description, isTitleBold = false, children }: Ma
   );
 }
 
-interface AccountManagementSectionProps {
-  nickname: string;
-  opinionsCount: number | null;
-  votesCount: number | null;
-  isLoggingOut: boolean;
-  isDeleting: boolean;
-  onLogout: () => void;
-  onDeleteAccount: () => void;
-}
+export default function AccountManagementSection() {
+  const navigate = useNavigate();
+  const { mutate: logout, isPending } = useLogout();
+  const { showSuccessToast } = showToast();
 
-export default function AccountManagementSection({
-  nickname,
-  opinionsCount,
-  votesCount,
-  isLoggingOut,
-  isDeleting,
-  onLogout,
-  onDeleteAccount,
-}: AccountManagementSectionProps) {
+  function handleLogout() {
+    logout(undefined, {
+      onSuccess: () => {
+        void navigate({ to: '/' });
+        showSuccessToast('Zostałeś wylogowany');
+      },
+    });
+  }
+
   return (
     <AccountSection id="account-management" isTitleHidden title="Zarządzanie kontem">
       <div className="flex flex-col divide-y divide-border">
@@ -51,8 +49,8 @@ export default function AccountManagementSection({
         >
           <Button
             className="h-10.75 px-6"
-            disabled={isLoggingOut}
-            onClick={onLogout}
+            disabled={isPending}
+            onClick={handleLogout}
             type="button"
             variant="outline"
           >
@@ -61,17 +59,11 @@ export default function AccountManagementSection({
           </Button>
         </ManagementRow>
         <ManagementRow
-          description="To działanie jest nieodwracalne. Przed usunięciem pokażemy podsumowanie danych i poprosimy o potwierdzenie."
+          description="To działanie jest nieodwracalne. Przed usunięciem poprosimy o potwierdzenie."
           isTitleBold
           title="Trwałe usunięcie konta"
         >
-          <DeleteAccountDialog
-            isDeleting={isDeleting}
-            nickname={nickname}
-            onConfirm={onDeleteAccount}
-            opinionsCount={opinionsCount}
-            votesCount={votesCount}
-          />
+          <DeleteAccountDialog />
         </ManagementRow>
       </div>
     </AccountSection>

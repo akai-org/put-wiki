@@ -42,7 +42,7 @@ const coursesMock = {
 };
 
 export const coursesHandlers = [
-  http.get('/courses/:slug', ({ params }) => {
+  http.get('/api/courses/:slug', ({ params }) => {
     const slug = params.slug;
 
     if (slug !== 'skibidi-sigma') {

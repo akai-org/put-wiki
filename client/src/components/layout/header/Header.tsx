@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useUserSession } from '@/features/auth';
+import { useUserSession } from '@/lib/auth';
 import { AppearanceMenu } from '@/components/layout/header/components/AppearanceMenu';
 import { AuthAction } from '@/components/layout/header/components/AuthAction';
 import { Logo } from '@/components/layout/header/components/Logo';

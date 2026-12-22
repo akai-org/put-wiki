@@ -16,7 +16,7 @@
   --search-placeholder: oklch(0.9517 0.0128 266.699);
   --search-icon: oklch(0.7887 0.0332 260.0199);
 
-  /* Colors: theme preview cards (do not change with the active theme) */
+  /* Colors: theme preview cards */
   --preview-light: #f6f7fa;
   --preview-light-accent: #00628b;
   --preview-dark: #101624;

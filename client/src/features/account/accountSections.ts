@@ -6,7 +6,7 @@ const accountSections = [
   { id: 'account-management', label: 'Zarządzanie kontem' },
 ] as const;
 
-type AccountSectionId = (typeof accountSections)[number]['id']; // 'profile' | 'appearance' | ...
+type AccountSectionId = (typeof accountSections)[number]['id'];
 
 export type { AccountSectionId };
 export { accountSections };

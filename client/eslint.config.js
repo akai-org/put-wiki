@@ -166,11 +166,6 @@ export default defineConfig([
               except: ['./account'],
             },
             {
-              target: './src/features/auth',
-              from: './src/features',
-              except: ['./auth'],
-            },
-            {
               target: './src/features/courses',
               from: './src/features',
               except: ['./courses'],

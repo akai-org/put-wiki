@@ -7,7 +7,7 @@ import { ToastsProvider } from '@/components/ui/ToastsProvider';
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
 import { queryClient } from '@/lib/queryClient';
 import { TooltipProvider } from '@/components/ui/Tooltip';
-import { DevSessionToggle } from '@/features/auth';
+import { DevSessionToggle } from '@/lib/auth';
 
 export function App() {
   return (

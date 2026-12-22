@@ -58,7 +58,7 @@ describe('DevSessionToggle', () => {
 
 describe('useUserSession', () => {
   it('does not treat an HTML page from the SPA fallback as a session', async () => {
-    server.use(http.get('/users/me', () => HttpResponse.html('<!doctype html><html></html>')));
+    server.use(http.get('/api/users/me', () => HttpResponse.html('<!doctype html><html></html>')));
     renderWithProviders(<SessionProbe />);
 
     expect(await screen.findByText('Brak sesji')).toBeInTheDocument();

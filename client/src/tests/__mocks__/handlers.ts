@@ -6,7 +6,7 @@ import { currentUserHandlers } from './currentUserHandlers';
 
 export const handlers = [
   ...currentUserHandlers.devSession,
-  ...currentUserHandlers.account,
+  ...currentUserHandlers.updateNickname,
   ...userPublicProfileHandlers,
   ...lecturersHandlers,
   ...coursesHandlers,

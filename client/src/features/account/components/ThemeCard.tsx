@@ -15,7 +15,6 @@ interface PreviewStyle {
   accent: string;
 }
 
-// preview colors do not change with the active theme
 const previewStyles: Record<Theme, PreviewStyle> = {
   light: {
     page: 'bg-preview-light',

@@ -1,14 +1,6 @@
-import { ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
+import { ShieldCheck } from 'lucide-react';
 import AccountSection from './AccountSection';
-
-function PrivacyLink({ children }: { children: string }) {
-  return (
-    <span className="flex items-center gap-2 text-sm font-semibold">
-      {children}
-      <ArrowUpRight aria-hidden="true" className="size-4" />
-    </span>
-  );
-}
 
 export default function PrivacySection() {
   return (
@@ -21,16 +13,17 @@ export default function PrivacySection() {
         USOS potwierdza wyłącznie, że możesz korzystać z platformy jako student. PutWiki nie
         otrzymuje imienia, nazwiska ani numeru albumu.
       </p>
-      <p className="mt-3 text-sm">
-        Przechowujemy pseudonim, Twoje opinie, głosy i ustawienia konta. Używamy ich do działania
-        platformy, nie do budowania Twojego profilu akademickiego.
-      </p>
+      {/* TODO: no pages for privacy policy and contact yet, so the links are disabled */}
       <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
         <li>
-          <PrivacyLink>Polityka prywatności i Twoje prawa</PrivacyLink>
+          <Link className="text-sm font-semibold underline underline-offset-4" disabled to=".">
+            Polityka prywatności i Twoje prawa
+          </Link>
         </li>
         <li>
-          <PrivacyLink>Kontakt w sprawach danych</PrivacyLink>
+          <Link className="text-sm font-semibold underline underline-offset-4" disabled to=".">
+            Kontakt w sprawach danych
+          </Link>
         </li>
       </ul>
     </AccountSection>

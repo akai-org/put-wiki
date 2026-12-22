@@ -91,7 +91,7 @@ Some directories contain `__tests__/` directory inside for keeping there all uni
 ## Architecture & development conventions
 
 - **Path alias:** use `@/` to import modules relative to the `src` directory (e.g., `@/components/ui/Button`). If you have more complex code try to encapsulate it and provide `index.ts` which will be used from outside (refers mostly to `features/`).
-- **API calls:** use paths starting with `/api` when querying backend endpoints. Host prefix should be omitted.
+- **API calls:** use `api` from `@/lib/api`. Its `baseURL` already has the `/api` prefix, so request paths start without it (e.g. `api.get('/users/me')`). MSW handlers use the full path, like the backend (e.g. `/api/users/me`).
 - **Routing:** routes are generated automatically from `src/routes/` into `src/routeTree.gen.ts` by TanStack Router during development.
 - **State management:** use contexts for global app state, TanStack Query for managing asynchronous server state and Axios for making HTTP requests to backend API.
 - **Storybook:** we use it as a preview and documentation for all UI components and features. Don't use it for whole pages, since it is hard to mock all dependencies this way.

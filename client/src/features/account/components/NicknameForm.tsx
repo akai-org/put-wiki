@@ -1,42 +1,42 @@
-import { useId, useState, type FormEvent } from 'react';
+import { useId, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { CircleAlert, Pencil } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-import { NicknameSchema } from '../nicknameSchema';
+import { NicknameSchema, queries } from '@/lib/auth';
+import { showToast } from '@/utils/showToasts';
+import { useUpdateNickname } from '../api/useUpdateNickname';
+import { getNicknameErrorMessage } from '../utils/getNicknameErrorMessage';
 
-interface NicknameFormProps {
-  initialNickname: string;
-  isSaving: boolean;
-  errorMessage: string | null; // from server: 409, 400 or no connection
-  onSubmit: (nickname: string) => void;
-}
-
-export default function NicknameForm({
-  initialNickname,
-  isSaving,
-  errorMessage,
-  onSubmit,
-}: NicknameFormProps) {
+export default function NicknameForm() {
   const inputId = useId();
   const messageId = useId();
-  const [value, setValue] = useState(initialNickname);
-  const [submittedValue, setSubmittedValue] = useState<string | null>(null);
+  const { data: user } = useSuspenseQuery(queries.user());
+  const { mutate, isPending, error, reset } = useUpdateNickname();
+  const { showSuccessToast } = showToast();
+
+  const currentNickname = user?.nickname ?? '';
+  const [value, setValue] = useState(currentNickname);
 
   const result = NicknameSchema.safeParse(value);
-  const isChanged = value.trim() !== initialNickname;
-  const canSave = isChanged && result.success && !isSaving;
+  const isChanged = value.trim() !== currentNickname;
+  const canSave = isChanged && result.success && !isPending;
 
   const validationMessage = isChanged && !result.success ? result.error.issues[0].message : null;
-  // server error belongs to the value we sent, after editing it is not true anymore
-  const serverMessage = value.trim() === submittedValue ? errorMessage : null;
-  const message = validationMessage ?? serverMessage;
+  const message = validationMessage ?? (error ? getNicknameErrorMessage(error) : null);
+
+  function handleChange(event: ChangeEvent<HTMLInputElement>) {
+    setValue(event.target.value);
+    if (error) reset();
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!canSave || !result.success) return;
 
-    setSubmittedValue(result.data);
-    onSubmit(result.data);
+    mutate(result.data, {
+      onSuccess: () => showSuccessToast('Pseudonim został zapisany'),
+    });
   }
 
   return (
@@ -52,7 +52,7 @@ export default function NicknameForm({
             autoComplete="nickname"
             className="h-11.5 pr-10"
             id={inputId}
-            onChange={(event) => setValue(event.target.value)}
+            onChange={handleChange}
             value={value}
           />
           <Pencil
@@ -61,7 +61,7 @@ export default function NicknameForm({
           />
         </div>
         <Button className="h-10.75 w-40 font-semibold" disabled={!canSave} type="submit">
-          {isSaving ? 'Zapisywanie...' : 'Zapisz pseudonim'}
+          {isPending ? 'Zapisywanie...' : 'Zapisz pseudonim'}
         </Button>
       </div>
       {message ? (

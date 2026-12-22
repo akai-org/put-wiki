@@ -1,19 +1,38 @@
 import { http, HttpResponse } from 'msw/http';
-import { getDevSession, setDevSession } from '@/features/auth';
+import { getDevSession, type User } from '@/lib/auth';
 
-// Same shape as GET /api/users/me
-export const mockUser = {
-  nickname: 'Lolek',
-  profileSlug: 'lolek',
-  joinedAt: '2026-12-01T10:00:00+00:00',
-  userStatus: 'Aktywny',
+export const mockUser: User = { nickname: 'Lolek', profileSlug: 'lolek-a1b2c3d4' };
+
+const TAKEN_NICKNAME = 'zajety';
+const SLUG_SUFFIX = 'a1b2c3d4';
+const POLISH_LETTERS: Record<string, string> = {
+  ą: 'a',
+  ć: 'c',
+  ę: 'e',
+  ł: 'l',
+  ń: 'n',
+  ó: 'o',
+  ś: 's',
+  ź: 'z',
+  ż: 'z',
 };
 
-const loggedInResponse = () => HttpResponse.json(mockUser);
-const loggedOutResponse = () => HttpResponse.json({ message: 'Unauthorized' }, { status: 401 });
+// same rules as ProfileSlug.cs in backend
+function toProfileSlug(nickname: string) {
+  const prefix = nickname
+    .toLowerCase()
+    .replace(/[ąćęłńóśźż]/g, (letter) => POLISH_LETTERS[letter])
+    .replace(/[^a-z0-9\s_-]/g, '')
+    .trim()
+    .replace(/[\s_-]+/g, '-')
+    .replace(/^-+|-+$/g, '');
 
-// "zajety" is taken, so we can check 409 by hand
-const TAKEN_NICKNAME = 'zajety';
+  return `${prefix}-${SLUG_SUFFIX}`;
+}
+
+let devUser: User = { ...mockUser };
+
+const loggedOutResponse = () => HttpResponse.json({ message: 'Unauthorized' }, { status: 401 });
 
 async function updateNicknameResponse({ request }: { request: Request }) {
   const { nickname } = (await request.json()) as { nickname: string };
@@ -22,30 +41,21 @@ async function updateNicknameResponse({ request }: { request: Request }) {
     return HttpResponse.json({ title: 'Conflict', status: 409 }, { status: 409 });
   }
 
-  mockUser.nickname = nickname;
+  devUser = { nickname, profileSlug: toProfileSlug(nickname) };
   return new HttpResponse(null, { status: 200 });
-}
-
-function deleteAccountResponse() {
-  setDevSession('logged-out');
-  return new HttpResponse(null, { status: 204 });
 }
 
 /**
  * `loggedIn` / `loggedOut` force a session in tests and stories.
  * `devSession` follows the DevSessionToggle and is registered globally (logged out by default).
- * `account` are the account actions (change nickname, delete account), registered globally.
  */
 export const currentUserHandlers = {
-  loggedIn: [http.get('/users/me', loggedInResponse)],
-  loggedOut: [http.get('/users/me', loggedOutResponse)],
+  loggedIn: [http.get('/api/users/me', () => HttpResponse.json(mockUser))],
+  loggedOut: [http.get('/api/users/me', loggedOutResponse)],
   devSession: [
-    http.get('/users/me', () =>
-      getDevSession() === 'logged-in' ? loggedInResponse() : loggedOutResponse()
+    http.get('/api/users/me', () =>
+      getDevSession() === 'logged-in' ? HttpResponse.json(devUser) : loggedOutResponse()
     ),
   ],
-  account: [
-    http.patch('/api/users/me/nickname', updateNicknameResponse),
-    http.delete('/api/users/me', deleteAccountResponse),
-  ],
+  updateNickname: [http.patch('/api/users/me/nickname', updateNicknameResponse)],
 };
