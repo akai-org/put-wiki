@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import ConsultationsCard from './../components/ConsultationsCard';
+import ConsultationsCard from '../components/profile/ConsultationsCard';
 
 const meta = {
   title: 'Features/Lecturers/ConsultationsCard',

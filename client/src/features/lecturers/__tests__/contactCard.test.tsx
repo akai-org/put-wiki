@@ -1,7 +1,7 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import ContactCard from '../components/ContactCard';
+import ContactCard from '../components/profile/ContactCard';
 
 afterEach(cleanup);
 
