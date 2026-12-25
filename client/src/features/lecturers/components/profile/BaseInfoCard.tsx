@@ -1,14 +1,16 @@
 import { Card, CardContent } from '@/components/ui/Card';
-import type { BaseInfo } from '../schemas/baseInfoSchema';
+import type { BaseInfo } from '../../schemas/baseInfoSchema';
+import { LecturerPortrait } from '../LecturerPortrait';
 
 export default function BaseInfoCard({ ...baseInfo }: BaseInfo) {
   return (
     <Card>
       <CardContent className="flex flex-row gap-4">
-        <img
-          alt="lecturer face"
-          className="size-12 rounded-full object-cover md:size-20 lg:size-28"
-          src={`${baseInfo.photoUrl}`}
+        <LecturerPortrait
+          className="size-12 text-base md:size-20 md:text-2xl lg:size-28 lg:text-3xl"
+          name={baseInfo.name}
+          photoUrl={baseInfo.photoUrl}
+          shape="circle"
         />
 
         <div className="flex flex-col text-primary-foreground">
