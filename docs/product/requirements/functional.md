@@ -429,7 +429,7 @@ Included in [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer
 - **3b.** The author has deleted the Opinion meanwhile: PutWiki still shows it to the Administrator and, whatever the decision, erases it as [BR-37](./business-rules.md#br-37-keeping-reported-content) states.
 - **3c.** The author's Nickname breaks the rules, or the author keeps breaking them: the Administrator resets the Nickname ([UC-26](#uc-26-reset-nickname)) or restricts the author ([UC-20](#uc-20-impose-posting-restriction)), and still decides on the Report.
 
-**Business rules:** [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-40](./business-rules.md#br-40-resolving-reports), [BR-43](./business-rules.md#br-43-no-lookup-by-personal-data), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation).
+**Business rules:** [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-40](./business-rules.md#br-40-resolving-reports), [BR-43](./business-rules.md#br-43-finding-a-student), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation).
 
 ### UC-19 Remove Opinion
 
@@ -451,7 +451,7 @@ Included in [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer
 - **1a.** The Opinion is the Administrator's own: PutWiki refuses. Another Administrator must decide.
 - **1b.** The author had deleted the Opinion before the Removal: PutWiki erases it after the decision instead of keeping it ([BR-37](./business-rules.md#br-37-keeping-reported-content)).
 
-**Business rules:** [BR-17](./business-rules.md#br-17-removal-closes-the-teaching-assignment), [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-40](./business-rules.md#br-40-resolving-reports), [BR-41](./business-rules.md#br-41-reason-for-removal), [BR-43](./business-rules.md#br-43-no-lookup-by-personal-data), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation).
+**Business rules:** [BR-17](./business-rules.md#br-17-removal-closes-the-teaching-assignment), [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-40](./business-rules.md#br-40-resolving-reports), [BR-41](./business-rules.md#br-41-reason-for-removal), [BR-43](./business-rules.md#br-43-finding-a-student), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation).
 
 ### UC-20 Impose Posting Restriction
 
@@ -474,7 +474,7 @@ Included in [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer
 - **1c.** The author has deleted their Account: PutWiki keeps the Posting Restriction linked only to their Pseudoanonymous Identity, or gives it to their new Account if they have one ([BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account)).
 - **2a.** The end date is more than 6 months ahead: PutWiki refuses and tells the Administrator the latest possible date.
 
-**Business rules:** [BR-04](./business-rules.md#br-04-publishing-eligibility), [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-42](./business-rules.md#br-42-posting-restriction), [BR-43](./business-rules.md#br-43-no-lookup-by-personal-data), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation), [BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account).
+**Business rules:** [BR-04](./business-rules.md#br-04-publishing-eligibility), [BR-37](./business-rules.md#br-37-keeping-reported-content), [BR-42](./business-rules.md#br-42-posting-restriction), [BR-43](./business-rules.md#br-43-finding-a-student), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation), [BR-56](./business-rules.md#br-56-posting-restriction-outlives-the-account).
 
 ### UC-21 Lift Posting Restriction
 
@@ -494,7 +494,7 @@ Included in [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer
 
 - **3a.** The Posting Restriction is the Administrator's own: PutWiki refuses. Another Administrator must lift it.
 
-**Business rules:** [BR-42](./business-rules.md#br-42-posting-restriction), [BR-43](./business-rules.md#br-43-no-lookup-by-personal-data), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation).
+**Business rules:** [BR-42](./business-rules.md#br-42-posting-restriction), [BR-43](./business-rules.md#br-43-finding-a-student), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation).
 
 ### UC-25 Restore Opinion
 
@@ -515,7 +515,7 @@ Included in [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer
 
 - **3a.** The Opinion is the Administrator's own: PutWiki refuses. Another Administrator must decide.
 
-**Business rules:** [BR-17](./business-rules.md#br-17-removal-closes-the-teaching-assignment), [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-43](./business-rules.md#br-43-no-lookup-by-personal-data), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation), [BR-61](./business-rules.md#br-61-restoring-a-removed-opinion).
+**Business rules:** [BR-17](./business-rules.md#br-17-removal-closes-the-teaching-assignment), [BR-38](./business-rules.md#br-38-keeping-removed-opinions), [BR-43](./business-rules.md#br-43-finding-a-student), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation), [BR-61](./business-rules.md#br-61-restoring-a-removed-opinion).
 
 ### UC-26 Reset Nickname
 
@@ -538,7 +538,7 @@ Included in [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer
 - **1b.** The author's Nickname has already been reset and they have not set a new one: PutWiki says so.
 - **1c.** The author has deleted their Account: PutWiki says so.
 
-**Business rules:** [BR-12](./business-rules.md#br-12-current-nickname-is-shown), [BR-43](./business-rules.md#br-43-no-lookup-by-personal-data), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation), [BR-64](./business-rules.md#br-64-nickname-reset).
+**Business rules:** [BR-12](./business-rules.md#br-12-current-nickname-is-shown), [BR-43](./business-rules.md#br-43-finding-a-student), [BR-54](./business-rules.md#br-54-independent-roles), [BR-55](./business-rules.md#br-55-no-self-moderation), [BR-64](./business-rules.md#br-64-nickname-reset).
 
 ### UC-27 Erase Expired Content
 
