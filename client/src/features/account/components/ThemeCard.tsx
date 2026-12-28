@@ -17,21 +17,21 @@ interface PreviewStyle {
 
 const previewStyles: Record<Theme, PreviewStyle> = {
   light: {
-    page: 'bg-preview-light',
-    header: 'bg-preview-light-accent/10',
-    line: 'bg-preview-light-accent/20',
+    page: 'bg-gradient',
+    header: 'bg-white',
+    line: 'bg-preview-light-accent',
     accent: 'bg-preview-light-accent',
   },
   dark: {
-    page: 'bg-preview-dark',
-    header: 'bg-preview-dark-header',
-    line: 'bg-preview-dark-line',
+    page: 'bg-gradient',
+    header: 'bg-preview-dark',
+    line: 'bg-preview-dark',
     accent: 'bg-preview-dark-accent',
   },
   'high-contrast': {
-    page: 'bg-preview-contrast',
-    header: 'border border-preview-contrast-border',
-    line: 'bg-preview-contrast-border',
+    page: 'bg-black',
+    header: 'border border-white',
+    line: 'bg-white',
     accent: 'bg-preview-contrast-accent',
   },
 };
@@ -43,7 +43,7 @@ export default function ThemeCard({ value, label, isSelected }: ThemeCardProps) 
     <label
       className={cn(
         'flex cursor-pointer flex-col gap-2 rounded-lg border-2 p-3',
-        isSelected ? 'border-primary' : 'border-border'
+        isSelected ? 'border-surface-action' : 'border-surface-border'
       )}
     >
       <div
@@ -61,7 +61,10 @@ export default function ThemeCard({ value, label, isSelected }: ThemeCardProps) 
       </div>
       <span className="flex items-center justify-between gap-2 text-sm font-semibold">
         {label}
-        <RadioGroupItem value={value} />
+        <RadioGroupItem
+          className="border-surface-muted-foreground text-surface-action data-[state=checked]:border-surface-action data-[state=checked]:bg-transparent"
+          value={value}
+        />
       </span>
     </label>
   );

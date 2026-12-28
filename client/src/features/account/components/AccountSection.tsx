@@ -21,7 +21,7 @@ export default function AccountSection({
   return (
     <section
       aria-labelledby={titleId}
-      className="scroll-mt-24 rounded-xl border border-border bg-card p-7 text-card-foreground"
+      className="scroll-mt-24 rounded-xl border border-surface-border bg-surface p-7 text-surface-foreground"
       id={id}
     >
       <div className={isTitleHidden ? 'sr-only' : 'flex items-center gap-3'}>

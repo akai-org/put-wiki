@@ -10,16 +10,16 @@ import DeleteAccountDialog from './DeleteAccountDialog';
 interface ManagementRowProps {
   title: string;
   description: string;
-  isTitleBold?: boolean;
+  isDanger?: boolean;
   children: ReactNode;
 }
 
-function ManagementRow({ title, description, isTitleBold = false, children }: ManagementRowProps) {
+function ManagementRow({ title, description, isDanger = false, children }: ManagementRowProps) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-4 py-5 first:pt-0 last:pb-0">
       <div className="min-w-64 flex-1">
-        <p className={isTitleBold ? 'font-semibold' : undefined}>{title}</p>
-        <p className="mt-1 text-sm">{description}</p>
+        <p className={isDanger ? 'font-semibold text-danger' : undefined}>{title}</p>
+        <p className="mt-1 text-sm text-surface-muted-foreground">{description}</p>
       </div>
       {children}
     </div>
@@ -42,17 +42,16 @@ export default function AccountManagementSection() {
 
   return (
     <AccountSection id="account-management" isTitleHidden title="Zarządzanie kontem">
-      <div className="flex flex-col divide-y divide-border">
+      <div className="flex flex-col divide-y divide-surface-border">
         <ManagementRow
           description="Twoje opinie pozostaną na platformie."
           title="Zakończ sesję na tym urządzeniu"
         >
           <Button
-            className="h-10.75 px-6"
+            className="h-10.75 bg-surface-action px-6 text-surface-action-foreground hover:bg-surface-action/90"
             disabled={isPending}
             onClick={handleLogout}
             type="button"
-            variant="outline"
           >
             <LogOut aria-hidden="true" />
             Wyloguj się
@@ -60,7 +59,7 @@ export default function AccountManagementSection() {
         </ManagementRow>
         <ManagementRow
           description="To działanie jest nieodwracalne. Przed usunięciem poprosimy o potwierdzenie."
-          isTitleBold
+          isDanger
           title="Trwałe usunięcie konta"
         >
           <DeleteAccountDialog />

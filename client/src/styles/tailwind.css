@@ -16,15 +16,23 @@
   --search-placeholder: oklch(0.9517 0.0128 266.699);
   --search-icon: oklch(0.7887 0.0332 260.0199);
 
+  /* Colors: catalog surface */
+  --surface: oklch(1 0 0);
+  --surface-foreground: oklch(0.24 0.06 274);
+  --surface-muted-foreground: oklch(0.5 0.03 274);
+  --surface-border: oklch(0.91 0.015 274);
+  --tag: oklch(0.94 0.025 278);
+  --tag-foreground: oklch(0.36 0.09 276);
+  --surface-action: oklch(0.35 0.1 275);
+  --surface-action-foreground: oklch(1 0 0);
+
+  /* Colors: account page */
+  --danger: #b32d3b;
+
   /* Colors: theme preview cards */
-  --preview-light: #f6f7fa;
-  --preview-light-accent: #00628b;
-  --preview-dark: #101624;
-  --preview-dark-header: #182132;
-  --preview-dark-accent: #2dd4bf;
-  --preview-dark-line: #f6f7fa;
-  --preview-contrast: #000000;
-  --preview-contrast-border: #ffffff;
+  --preview-light-accent: #e8e7fa;
+  --preview-dark: #182132;
+  --preview-dark-accent: #413e7c;
   --preview-contrast-accent: #ffff00;
 
   /* ========== Old design: replace or remove over time ========== */
@@ -106,6 +114,19 @@
   --search-placeholder: oklch(0.9517 0.0128 266.699);
   --search-icon: oklch(0.7887 0.0332 260.0199);
 
+  /* Colors: catalog surface */
+  --surface: var(--card);
+  --surface-foreground: var(--card-foreground);
+  --surface-muted-foreground: var(--muted-foreground);
+  --surface-border: var(--border);
+  --tag: var(--muted);
+  --tag-foreground: var(--foreground);
+  --surface-action: var(--primary);
+  --surface-action-foreground: var(--primary-foreground);
+
+  /* Colors: account page */
+  --danger: oklch(0.78 0.12 25);
+
   /* Shadows */
   --shadow-cta: 0px 12px 32px rgba(15, 23, 42, 0.35);
 
@@ -183,6 +204,15 @@
   /* Colors */
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-surface-muted-foreground: var(--surface-muted-foreground);
+  --color-surface-border: var(--surface-border);
+  --color-tag: var(--tag);
+  --color-tag-foreground: var(--tag-foreground);
+  --color-surface-action: var(--surface-action);
+  --color-surface-action-foreground: var(--surface-action-foreground);
+  --color-danger: var(--danger);
 
   /* Shadows */
   --shadow-header: 0 8px 24px rgb(22 41 87 / 0.07);
@@ -201,14 +231,9 @@
   --color-search-icon: var(--search-icon);
 
   /* Colors: theme preview cards */
-  --color-preview-light: var(--preview-light);
   --color-preview-light-accent: var(--preview-light-accent);
   --color-preview-dark: var(--preview-dark);
-  --color-preview-dark-header: var(--preview-dark-header);
   --color-preview-dark-accent: var(--preview-dark-accent);
-  --color-preview-dark-line: var(--preview-dark-line);
-  --color-preview-contrast: var(--preview-contrast);
-  --color-preview-contrast-border: var(--preview-contrast-border);
   --color-preview-contrast-accent: var(--preview-contrast-accent);
 
   /* Fonts: header */

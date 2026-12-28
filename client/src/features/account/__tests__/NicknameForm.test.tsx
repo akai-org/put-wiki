@@ -44,7 +44,8 @@ describe('NicknameForm', () => {
     let sentNickname = '';
     server.use(
       http.patch('/api/users/me/nickname', async ({ request }) => {
-        ({ nickname: sentNickname } = (await request.json()) as { nickname: string });
+        const body = (await request.json()) as { nickname: string };
+        sentNickname = body.nickname;
         return new HttpResponse(null, { status: 200 });
       })
     );

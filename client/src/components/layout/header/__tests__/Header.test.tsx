@@ -15,7 +15,7 @@ async function renderHeader(options: AppProvidersOptions = {}) {
 async function renderLoggedInHeader(options: AppProvidersOptions = {}) {
   server.use(...currentUserHandlers.loggedIn);
   const header = await renderHeader(options);
-  await within(header).findByText('Witaj, Lolek');
+  await within(header).findByText('Witaj, riki tiki XD');
   return header;
 }
 

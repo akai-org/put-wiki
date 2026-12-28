@@ -9,7 +9,7 @@ export default function AccountNav() {
           {accountSections.map(({ id, label }) => (
             <li className="shrink-0" key={id}>
               <a
-                className="flex h-11.5 items-center rounded-md bg-card px-3 text-sm whitespace-nowrap text-card-foreground hover:bg-accent hover:text-accent-foreground"
+                className="flex h-11.5 items-center rounded-md bg-surface px-3 text-sm whitespace-nowrap text-surface-foreground hover:bg-tag hover:text-tag-foreground"
                 href={`#${id}`}
               >
                 {label}

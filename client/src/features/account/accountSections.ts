@@ -1,4 +1,3 @@
-// id is used as anchor in url (/account#profile), so it's in English
 const accountSections = [
   { id: 'profile', label: 'Profil i pseudonim' },
   { id: 'appearance', label: 'Wygląd' },

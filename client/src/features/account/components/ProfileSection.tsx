@@ -12,7 +12,7 @@ export default function ProfileSection() {
       <NicknameForm />
       {user?.profileSlug ? (
         <Link
-          className="mt-5 inline-block text-sm font-semibold underline underline-offset-4"
+          className="mt-5 inline-block text-sm font-semibold text-surface-action underline underline-offset-4"
           params={{ slug: user.profileSlug }}
           to="/profiles/$slug"
         >

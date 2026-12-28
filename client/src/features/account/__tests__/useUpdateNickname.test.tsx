@@ -14,7 +14,8 @@ describe('useUpdateNickname', () => {
     server.use(
       http.get('/api/users/me', () => HttpResponse.json({ ...mockUser, nickname })),
       http.patch('/api/users/me/nickname', async ({ request }) => {
-        ({ nickname } = (await request.json()) as { nickname: string });
+        const body = (await request.json()) as { nickname: string };
+        nickname = body.nickname;
         return new HttpResponse(null, { status: 200 });
       })
     );
@@ -26,7 +27,7 @@ describe('useUpdateNickname', () => {
       () => ({ user: useQuery(queries.user()), updateNickname: useUpdateNickname() }),
       { wrapper }
     );
-    await waitFor(() => expect(result.current.user.data?.nickname).toBe('Lolek'));
+    await waitFor(() => expect(result.current.user.data?.nickname).toBe('riki tiki XD'));
 
     act(() => result.current.updateNickname.mutate('Riki'));
 

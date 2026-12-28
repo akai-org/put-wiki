@@ -1,4 +1,4 @@
-import { useId, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { CircleAlert, Pencil } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
@@ -9,8 +9,6 @@ import { useUpdateNickname } from '../api/useUpdateNickname';
 import { getNicknameErrorMessage } from '../utils/getNicknameErrorMessage';
 
 export default function NicknameForm() {
-  const inputId = useId();
-  const messageId = useId();
   const { data: user } = useSuspenseQuery(queries.user());
   const { mutate, isPending, error, reset } = useUpdateNickname();
   const { showSuccessToast } = showToast();
@@ -41,32 +39,40 @@ export default function NicknameForm() {
 
   return (
     <form className="mt-5 flex flex-col gap-2" noValidate onSubmit={handleSubmit}>
-      <label className="text-sm font-semibold" htmlFor={inputId}>
+      <label className="text-sm font-semibold" htmlFor="nickname">
         Twój pseudonim
       </label>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
         <div className="relative w-full sm:w-97.5">
           <Input
-            aria-describedby={message ? messageId : undefined}
-            aria-invalid={message ? true : undefined}
+            aria-describedby={message ? 'nickname-error' : undefined}
+            aria-invalid={!!message}
             autoComplete="nickname"
-            className="h-11.5 pr-10"
-            id={inputId}
+            className="h-11.5 border-surface-border bg-surface pr-10 text-surface-foreground shadow-none"
+            id="nickname"
             onChange={handleChange}
             value={value}
           />
           <Pencil
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground"
+            className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-surface-muted-foreground"
           />
         </div>
-        <Button className="h-10.75 w-40 font-semibold" disabled={!canSave} type="submit">
+        <Button
+          className="h-10.75 w-40 bg-surface-action font-semibold text-surface-action-foreground hover:bg-surface-action/90"
+          disabled={!canSave}
+          type="submit"
+        >
           {isPending ? 'Zapisywanie...' : 'Zapisz pseudonim'}
         </Button>
       </div>
       {message ? (
-        <p className="flex items-center gap-2 text-sm font-semibold" id={messageId} role="alert">
-          <CircleAlert aria-hidden="true" className="size-4 shrink-0 text-destructive" />
+        <p
+          className="flex items-center gap-2 text-sm font-semibold text-danger"
+          id="nickname-error"
+          role="alert"
+        >
+          <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
           {message}
         </p>
       ) : null}

@@ -12,7 +12,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div className="w-full max-w-3xl rounded-xl border border-border bg-card p-7 text-card-foreground">
+      <div className="w-full max-w-3xl rounded-xl border border-surface-border bg-surface p-7 text-surface-foreground">
         <Story />
       </div>
     ),

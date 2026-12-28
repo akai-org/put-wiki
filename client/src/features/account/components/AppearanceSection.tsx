@@ -9,7 +9,9 @@ export default function AppearanceSection() {
 
   return (
     <AccountSection id="appearance" title="Wygląd">
-      <p className="mt-2 text-sm">Wybierz wariant z dostępnych motywów.</p>
+      <p className="mt-2 text-sm text-surface-muted-foreground">
+        Wybierz wariant z dostępnych motywów.
+      </p>
       <RadioGroup
         aria-label="Motyw"
         className="mt-5 grid-cols-1 gap-4 sm:grid-cols-3"

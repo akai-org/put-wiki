@@ -1,35 +1,9 @@
 import { http, HttpResponse } from 'msw/http';
 import { getDevSession, type User } from '@/lib/auth';
 
-export const mockUser: User = { nickname: 'Lolek', profileSlug: 'lolek-a1b2c3d4' };
+export const mockUser: User = { nickname: 'riki tiki XD', profileSlug: 'riki-tiki-xd-a1b2c3d4' };
 
 const TAKEN_NICKNAME = 'zajety';
-const SLUG_SUFFIX = 'a1b2c3d4';
-const POLISH_LETTERS: Record<string, string> = {
-  ą: 'a',
-  ć: 'c',
-  ę: 'e',
-  ł: 'l',
-  ń: 'n',
-  ó: 'o',
-  ś: 's',
-  ź: 'z',
-  ż: 'z',
-};
-
-// same rules as ProfileSlug.cs in backend
-function toProfileSlug(nickname: string) {
-  const prefix = nickname
-    .toLowerCase()
-    .replace(/[ąćęłńóśźż]/g, (letter) => POLISH_LETTERS[letter])
-    .replace(/[^a-z0-9\s_-]/g, '')
-    .trim()
-    .replace(/[\s_-]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-
-  return `${prefix}-${SLUG_SUFFIX}`;
-}
-
 let devUser: User = { ...mockUser };
 
 const loggedOutResponse = () => HttpResponse.json({ message: 'Unauthorized' }, { status: 401 });
@@ -41,7 +15,8 @@ async function updateNicknameResponse({ request }: { request: Request }) {
     return HttpResponse.json({ title: 'Conflict', status: 409 }, { status: 409 });
   }
 
-  devUser = { nickname, profileSlug: toProfileSlug(nickname) };
+  const profileSlug = `${nickname.toLowerCase().replaceAll(' ', '-')}-a1b2c3d4`;
+  devUser = { nickname, profileSlug };
   return new HttpResponse(null, { status: 200 });
 }
 
