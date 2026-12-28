@@ -19,9 +19,6 @@ on:
 
   pull_request:
     branches: ["main"]
-    paths-ignore:
-      - "docs/**"
-      - "**/*.md"
 
   schedule:
     - cron: "0 0 * * 0" # runs every week on Sunday at 00:00
@@ -40,13 +37,17 @@ jobs:
         uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         id: filter
         with:
+          predicate-quantifier: 'every'
           filters: |
             actions:
               - '.github/**'
+              - '!**/*.md'
             server:
               - 'server/**'
+              - '!**/*.md'
             client:
               - 'client/**'
+              - '!**/*.md'
 
       - name: Build matrix
         id: set-matrix
