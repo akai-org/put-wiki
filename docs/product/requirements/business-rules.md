@@ -223,7 +223,7 @@ A Posting Restriction MUST have one reason category from BR-39 and an end date a
 
 ### BR-64 Nickname Reset
 
-When an Administrator resets a Student's Nickname, PutWiki MUST take the Nickname away from the Account and make it free for any other Account at once. PutWiki MUST NOT let the same Account set the reset Nickname again. A Nickname Reset MUST have one reason category from BR-39. PutWiki MUST show the Student the reason category and the contact email address through which they can ask for the Nickname Reset to be reviewed.
+When an Administrator resets a Student's Nickname, PutWiki MUST take the Nickname away from the Account and MUST NOT let any Account set it again, even after that Account is deleted. A Nickname Reset MUST have one reason category from BR-39. PutWiki MUST show the Student the reason category and the contact email address through which they can ask for the Nickname Reset to be reviewed.
 
 ### BR-43 No lookup by personal data
 

@@ -334,7 +334,7 @@ Included in [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer
 
 1. The Student enters a Nickname.
 2. PutWiki checks the Nickname's format and that it contains no forbidden words.
-3. PutWiki checks that no other Account has the Nickname.
+3. PutWiki checks that no other Account has the Nickname and that no Nickname Reset has taken it away from any Account.
 4. PutWiki checks that the Student may change their Nickname now.
 5. PutWiki saves the Nickname. All Opinions of the Student and their Public Profile show it from now on.
 
@@ -343,7 +343,7 @@ Included in [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer
 - **1a.** The Student is a Former Student: PutWiki refuses.
 - **2a.** The format is wrong or the Nickname contains a forbidden word: PutWiki tells the Student what is wrong.
 - **3a.** Another Account has the Nickname: PutWiki tells the Student it is taken.
-- **3b.** The Nickname was taken away from the Student's Account by a Nickname Reset: PutWiki refuses and tells them why.
+- **3b.** A Nickname Reset has taken the Nickname away from this or another Account: PutWiki refuses and tells the Student that this Nickname is not allowed.
 - **4a.** The Student changed their Nickname less than 30 days ago: PutWiki tells them from which day they can change it. Setting the first Nickname, or a Nickname after a Nickname Reset, is always possible.
 
 **Business rules:** [BR-05](./business-rules.md#br-05-former-student-is-read-only), [BR-08](./business-rules.md#br-08-nickname-format), [BR-09](./business-rules.md#br-09-nickname-uniqueness), [BR-10](./business-rules.md#br-10-nickname-change-frequency), [BR-11](./business-rules.md#br-11-nickname-cannot-be-removed), [BR-12](./business-rules.md#br-12-current-nickname-is-shown), [BR-24](./business-rules.md#br-24-no-forbidden-words), [BR-64](./business-rules.md#br-64-nickname-reset).
@@ -528,7 +528,7 @@ Included in [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer
 
 1. The Administrator chooses to reset the Nickname of the author of an Opinion.
 2. The Administrator chooses the reason category.
-3. PutWiki takes the Nickname away from the Student's Account, makes it free for others and records the decision.
+3. PutWiki takes the Nickname away from the Student's Account, blocks it for every Account and records the decision.
 4. PutWiki shows on the Student's Opinions that an Administrator reset their Nickname, without a link to their Public Profile.
 5. PutWiki shows the Student in their Private Profile that their Nickname was reset, why, and the contact email address for asking for a review.
 
