@@ -580,13 +580,12 @@ Included in [UC-05](#uc-05-view-course-profile) and [UC-08](#uc-08-view-lecturer
 **Extensions**
 
 - **1a.** An Administrator starts the Data Import on request.
-- **1b.** A Study Programme is imported for the first time: in steps 3 and 5 PutWiki reads the Class Groups and Exam Reports of every Term that has started of the current and the previous Academic Year.
 - **2–5a.** A source is unavailable: PutWiki stops the Data Import, keeps the data as it was before the Data Import started and records the error. The next day's Data Import retries.
 - **7a.** An Administrator asks for the summaries of recent Data Imports: PutWiki lists them, newest first.
 
 **Business rules:** [BR-44](./business-rules.md#br-44-course-identity-on-import), [BR-45](./business-rules.md#br-45-inactive-instead-of-deleted), [BR-46](./business-rules.md#br-46-which-lecturers-are-imported), [BR-47](./business-rules.md#br-47-hidden-lecturer-data-stays-hidden), [BR-49](./business-rules.md#br-49-showing-grade-distributions), [BR-54](./business-rules.md#br-54-independent-roles), [BR-58](./business-rules.md#br-58-inactive-lecturer-data), [BR-59](./business-rules.md#br-59-exams-and-internships), [BR-62](./business-rules.md#br-62-lecturer-and-teaching-assignment-identity-on-import), [BR-63](./business-rules.md#br-63-excluded-courses), [BR-65](./business-rules.md#br-65-one-study-programme-per-course).
 
-> **Open question:** how the Data Import knows which Courses belong to a Study Programme in step 2. The USOS API doesn't offer list of the Courses for a Study Programme, and BR-44 forbids deriving the Study Programme from the parts of a course code. Spike is required before implementation.
+> **Open question:** how to get the data of steps 2 and 3 from USOS. A spike is required before implementation. It must settle which Courses belong to a Study Programme (the USOS API has no such list, and BR-44 forbids deriving it from the parts of a course code), where ECTS points and hours come from, and whether Lecturers' email addresses are available without a signed-in user.
 
 ### UC-23 Refresh Student Data
 
