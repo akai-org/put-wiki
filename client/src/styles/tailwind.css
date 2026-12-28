@@ -35,6 +35,9 @@
   --preview-dark-accent: #413e7c;
   --preview-contrast-accent: #ffff00;
 
+  /* Shadows */
+  --shadow-surface: 0 8px 28px rgb(24 27 72 / 0.12);
+
   /* ========== Old design: replace or remove over time ========== */
 
   /* Colors */
@@ -129,6 +132,7 @@
 
   /* Shadows */
   --shadow-cta: 0px 12px 32px rgba(15, 23, 42, 0.35);
+  --shadow-surface: 0 8px 28px rgb(10 12 36 / 0.35);
 
   /* ========== Old design: replace or remove over time ========== */
 
@@ -214,9 +218,16 @@
   --color-surface-action-foreground: var(--surface-action-foreground);
   --color-danger: var(--danger);
 
+  /* Colors: theme preview cards */
+  --color-preview-light-accent: var(--preview-light-accent);
+  --color-preview-dark: var(--preview-dark);
+  --color-preview-dark-accent: var(--preview-dark-accent);
+  --color-preview-contrast-accent: var(--preview-contrast-accent);
+
   /* Shadows */
   --shadow-header: 0 8px 24px rgb(22 41 87 / 0.07);
   --shadow-cta: var(--shadow-cta);
+  --shadow-surface: var(--shadow-surface);
 
   /* Backgrounds */
   --background-image-gradient: linear-gradient(
@@ -229,12 +240,6 @@
   /* Colors: header */
   --color-search-placeholder: var(--search-placeholder);
   --color-search-icon: var(--search-icon);
-
-  /* Colors: theme preview cards */
-  --color-preview-light-accent: var(--preview-light-accent);
-  --color-preview-dark: var(--preview-dark);
-  --color-preview-dark-accent: var(--preview-dark-accent);
-  --color-preview-contrast-accent: var(--preview-contrast-accent);
 
   /* Fonts: header */
   --text-logo-mark: 1.3125rem;

@@ -1,33 +1,24 @@
-import { footerSections } from './footerSections';
-import logo from '@/assets/graphics/footer/logo2.jfif';
+import { footerLinks } from './footerSections';
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-800 py-8 text-white">
-      <div className="container mx-auto">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
-          <div className=" items-center text-center">
-            <div className="flex items-center justify-center">
-              <img alt="logoOfPolitechnikaPoznanska" className="size-10" src={logo} />{' '}
-            </div>
-            <h2>PUT - WIKI</h2>
-            Nowoczesne wsparcie dla studentów Politechniki Poznańskiej. Wszystkie informacje w
-            jednym miejscu.
-          </div>
-
-          {footerSections.map((section) => (
-            <div key={section.id}>
-              <h3 className="flex items-center justify-center">{section.title}:</h3>
-              <ul>
-                {section.links.map((link, index) => (
-                  <li className="flex items-center justify-center" key={link.label + index}>
-                    <a href={link.href}> {link.label} </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+    <footer className="font-inter w-full bg-primary-foreground p-6 text-sm text-secondary-foreground md:px-30">
+      <div className="mx-auto flex flex-col items-center justify-between gap-4 md:flex-row">
+        <p className="text-center font-bold md:text-left">
+          PUTWiki{' '}
+          <span className="text-secondary-foreground">• wiedza od studentów dla studentów</span>
+        </p>
+        <nav aria-label="Linki w stopce">
+          <ul className="flex flex-col items-center justify-center gap-x-6 gap-y-2 md:flex-row md:flex-wrap">
+            {footerLinks.map((link) => (
+              <li key={link.label}>
+                <a className="hover:text-border" href={link.href}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </footer>
   );
