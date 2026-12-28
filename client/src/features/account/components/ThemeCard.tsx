@@ -28,12 +28,6 @@ const previewStyles: Record<Theme, PreviewStyle> = {
     line: 'bg-preview-dark',
     accent: 'bg-preview-dark-accent',
   },
-  'high-contrast': {
-    page: 'bg-black',
-    header: 'border border-white',
-    line: 'bg-white',
-    accent: 'bg-preview-contrast-accent',
-  },
 };
 
 export default function ThemeCard({ value, label, isSelected }: ThemeCardProps) {

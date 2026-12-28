@@ -48,10 +48,11 @@ export default function AccountManagementSection() {
           title="Zakończ sesję na tym urządzeniu"
         >
           <Button
-            className="h-10.75 bg-surface-action px-6 text-surface-action-foreground hover:bg-surface-action/90"
             disabled={isPending}
             onClick={handleLogout}
+            size="lg"
             type="button"
+            variant="action"
           >
             <LogOut aria-hidden="true" />
             Wyloguj się

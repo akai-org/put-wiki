@@ -7,14 +7,14 @@ import AppearanceSection from '../components/AppearanceSection';
 describe('AppearanceSection', () => {
   afterEach(() => {
     localStorage.clear();
-    document.documentElement.classList.remove('dark', 'high-contrast');
+    document.documentElement.classList.remove('dark');
   });
 
   it('should select the clicked theme', async () => {
     renderWithProviders(<AppearanceSection />, { theme: 'light' });
 
-    await userEvent.click(await screen.findByRole('radio', { name: 'Wysoki kontrast' }));
+    await userEvent.click(await screen.findByRole('radio', { name: 'Ciemny' }));
 
-    expect(screen.getByRole('radio', { name: 'Wysoki kontrast' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Ciemny' })).toBeChecked();
   });
 });

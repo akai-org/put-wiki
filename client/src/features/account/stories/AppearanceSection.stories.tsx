@@ -17,6 +17,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-export const HighContrastSelected: Story = {
-  parameters: { theme: 'high-contrast' },
+export const DarkSelected: Story = {
+  parameters: { theme: 'dark' },
 };

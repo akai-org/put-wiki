@@ -18,6 +18,9 @@ const buttonVariants = cva(
         ghost: 'hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50',
         link: 'text-primary underline-offset-4 hover:underline',
         cta: 'bg-background font-normal text-white shadow-cta hover:bg-background/90',
+        action: 'bg-surface-action text-surface-action-foreground hover:bg-surface-action/90',
+        surface:
+          'border border-surface-border bg-surface text-surface-foreground hover:bg-tag hover:text-tag-foreground',
       },
       size: {
         default: 'h-9 px-4 py-2 has-[>svg]:px-3',

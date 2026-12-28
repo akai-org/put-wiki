@@ -14,7 +14,7 @@ export default function AppearanceSection() {
       </p>
       <RadioGroup
         aria-label="Motyw"
-        className="mt-5 grid-cols-1 gap-4 sm:grid-cols-3"
+        className="mt-5 grid-cols-1 gap-4 sm:grid-cols-2"
         onValueChange={(value) => isTheme(value) && setTheme(value)}
         value={theme}
       >

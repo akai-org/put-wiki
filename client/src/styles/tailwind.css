@@ -33,7 +33,6 @@
   --preview-light-accent: #e8e7fa;
   --preview-dark: #182132;
   --preview-dark-accent: #413e7c;
-  --preview-contrast-accent: #ffff00;
 
   /* Shadows */
   --shadow-surface: 0 8px 28px rgb(24 27 72 / 0.12);
@@ -222,7 +221,6 @@
   --color-preview-light-accent: var(--preview-light-accent);
   --color-preview-dark: var(--preview-dark);
   --color-preview-dark-accent: var(--preview-dark-accent);
-  --color-preview-contrast-accent: var(--preview-contrast-accent);
 
   /* Shadows */
   --shadow-header: 0 8px 24px rgb(22 41 87 / 0.07);

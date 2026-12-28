@@ -1,11 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { ThemeContext, themeOptions, type Theme } from './ThemeContext';
+import { ThemeContext, type Theme } from './ThemeContext';
 
 const STORAGE_KEY = 'theme';
 
 function getStoredTheme(): Theme | null {
   const stored = localStorage.getItem(STORAGE_KEY);
-  return themeOptions.find((option) => option.value === stored)?.value ?? null;
+  return stored === 'dark' || stored === 'light' ? stored : null;
 }
 
 const DEFAULT_THEME: Theme = 'light';
@@ -30,7 +30,6 @@ export function ThemeProvider({
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
-    document.documentElement.classList.toggle('high-contrast', theme === 'high-contrast');
     localStorage.setItem(STORAGE_KEY, theme);
   }, [theme]);
 
