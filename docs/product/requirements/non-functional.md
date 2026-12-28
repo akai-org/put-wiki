@@ -17,7 +17,7 @@ Conventions:
 The figures below are based on these assumptions. If an assumption stops holding, the requirements that rely on it are reviewed.
 
 - **A1 Users:** up to 500 potential users in the MVP (Informatyka, first-cycle, both Study Modes). Any PUT student can sign in, but only these Study Programmes have data in the MVP, so few others are expected.
-- **A2 Peak load:** up to 100 Students signed in at the same time, during the exam session.
+- **A2 Peak load:** up to 100 Students using PutWiki at the same time, during the exam session.
 - **A3 Hosting:** production runs on a single Raspberry Pi behind Cloudflare. See [deployment](../../architecture/deployment.md).
 - **A4 Study Programmes:** the MVP has 2 Study Programmes in scope (`S1Inf1` and `N1Inf1`). NFR-35 is reviewed whenever Study Programmes are added.
 
@@ -180,7 +180,7 @@ PutWiki MUST be reachable only over HTTPS. Session tokens MUST be kept only in H
 PutWiki MUST limit how often one Account can Publish or Report and how often one IP address can start signing in, so that a single client cannot flood it:
 
 - one Account: at most 100 Votes per hour, 30 Ratings given or changed per hour and 20 Reports per 24 hours,
-- one IP address: at most 10 sign-ins started per minute.
+- one IP address: at most 60 sign-ins started per minute.
 
 The limit on Opinions is in [BR-26](./business-rules.md#br-26-daily-limit). Reports that stay within these limits but are unfounded are accepted in the MVP: Administrators dismiss them ([UC-18](./functional.md#uc-18-review-report)). The limits MAY be adjusted after the load test of NFR-03.
 
@@ -209,7 +209,7 @@ Every business rule MUST be covered by at least one automated test that refers t
 
 Adding a Study Programme, including one of another Field of Study or faculty, MUST NOT require changes to the code, only adding its USOS programme code and the name of its Field of Study to the configuration. PutWiki MUST take a Study Programme's Study Level and Study Mode from USOS, not from its programme code. The Field of Study comes from the configuration, because USOS reports it only as part of the Study Programme's name.
 
-- **Verification:** adding a second Study Programme in a test environment.
+- **Verification:** adding a Study Programme outside the MVP scope in a test environment.
 - **Priority:** Must.
 - **Status:** open: the spike on how the Data Import finds the Courses of a Study Programme ([UC-22](./functional.md#uc-22-import-data)) may require more configuration than the programme code and the name of the Field of Study.
 

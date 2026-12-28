@@ -90,7 +90,7 @@ Conventions:
 **Main scenario**
 
 1. The Student enters a Course name, or part of it, in the search on the Home Page or in the Course Catalogue.
-2. PutWiki shows in the Course Catalogue the matching Courses with their Study Programme, whether they are taught in winter Terms, summer Terms or both, average Rating and number of Opinions.
+2. PutWiki shows in the Course Catalogue the matching Courses with their Study Programme, whether they are taught in winter Terms, summer Terms or both, average Rating and number of Opinions, and marks the Inactive ones.
 3. The Student narrows the results by Field of Study, Study Level, Study Mode or whether they are taught in winter or summer Terms.
 4. The Student sorts the results by name, average Rating or number of Opinions. When sorting by average Rating, Courses whose average Rating is not shown come last.
 5. The Student chooses a Course and PutWiki shows its Course Profile ([UC-05](#uc-05-view-course-profile)).
