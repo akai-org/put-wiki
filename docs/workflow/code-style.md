@@ -20,4 +20,4 @@
 ## Automated checks
 
 - **Before a commit:** a git hook managed by `husky` fixes the staged files: ESLint and Prettier for the frontend, `dotnet format` for the backend. The commit is aborted if something can't be fixed automatically. You need to [enable the hook](../../CONTRIBUTING.md#3-git-hooks-optional) once.
-- **In a PR:** [CI](../../.github/workflows/ci.yml) checks formatting and linting, builds the changed apps and runs their unit tests. CI skips PRs that change only documentation.
+- **In a PR:** [CI](../../.github/workflows/ci.yml) checks formatting and linting, builds the changed apps and runs their unit tests. In PRs that change only documentation these steps are skipped and the required checks pass.

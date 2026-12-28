@@ -7,10 +7,7 @@ permissions:
 on:
   pull_request:
     branches: [ main ]
-    paths-ignore:
-      - "docs/**"
-      - "**/*.md"
-      
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -109,15 +106,22 @@ jobs:
           --results-directory ./coverage
   
   ci-status:
-    needs: [client-verification, server-verification]
+    needs: [changes, client-verification, server-verification]
     if: always()
     runs-on: ubuntu-latest
     steps:
       - name: Check CI status
         run: |
+          CHANGES_RESULT="${{ needs.changes.result }}"
           CLIENT_RESULT="${{ needs.client-verification.result }}"
           SERVER_RESULT="${{ needs.server-verification.result }}"
           
+          if [[ "$CHANGES_RESULT" != "success" ]]
+          then
+            echo "Failed to detect changed paths."
+            exit 1
+          fi
+
           if [[ "$CLIENT_RESULT" == "failure" || "$CLIENT_RESULT" == "cancelled" || \
                 "$SERVER_RESULT" == "failure" || "$SERVER_RESULT" == "cancelled" ]]
           then
