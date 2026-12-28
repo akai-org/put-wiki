@@ -41,7 +41,7 @@ const degreeCoursesMock = {
 };
 
 export const degreeCoursesHandlers = [
-  http.get('/degree-courses/:slug', ({ params }) => {
+  http.get('/api/degree-courses/:slug', ({ params }) => {
     const slug = params.slug;
 
     if (slug !== 'informatyka') {

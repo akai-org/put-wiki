@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { Button } from '@/components/ui/Button';
-import { useLogin } from '@/features/auth/api/useLogin';
+import { useLogin } from '@/lib/auth';
 import welcomeCat from '@/assets/graphics/cats/welcomeCat.png';
 export const Route = createFileRoute('/')({
   component: Home,

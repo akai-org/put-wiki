@@ -1,7 +1,7 @@
 import { User } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/Button';
-import { useUserSession } from '@/features/auth';
+import { useLogin, useUserSession } from '@/lib/auth';
 import { cn } from '@/utils';
 import { focusRing } from '../focusRing';
 
@@ -12,7 +12,8 @@ export function AuthAction({
   variant: 'desktop' | 'mobile';
   onAction?: () => void;
 }) {
-  const { user, isLoggedIn, login } = useUserSession();
+  const { user, isLoggedIn } = useUserSession();
+  const { mutate: login } = useLogin();
 
   if (!isLoggedIn) {
     return (

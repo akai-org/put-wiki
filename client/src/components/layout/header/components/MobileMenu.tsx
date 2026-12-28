@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Dialog } from 'radix-ui';
-import { useUserSession } from '@/features/auth';
+import { useUserSession } from '@/lib/auth';
 import { cn } from '@/utils';
 import { focusRing } from '../focusRing';
 import { glassSurface, headerRow } from '../surface';

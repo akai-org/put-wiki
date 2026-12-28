@@ -38,7 +38,7 @@ describe('DevSessionToggle', () => {
 
     await user.click(await screen.findByRole('button', { name: /niezalogowany/i }));
 
-    expect(await screen.findByText('Zalogowany jako Lolek')).toBeInTheDocument();
+    expect(await screen.findByText('Zalogowany jako riki tiki XD')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /DEV: zalogowany/i })).toBeInTheDocument();
     expect(localStorage.getItem(DEV_SESSION_STORAGE_KEY)).toBe('logged-in');
   });
@@ -48,7 +48,7 @@ describe('DevSessionToggle', () => {
     localStorage.setItem(DEV_SESSION_STORAGE_KEY, 'logged-in');
     renderToggle();
 
-    await screen.findByText('Zalogowany jako Lolek');
+    await screen.findByText('Zalogowany jako riki tiki XD');
     await user.click(screen.getByRole('button', { name: /DEV: zalogowany/i }));
 
     expect(await screen.findByText('Brak sesji')).toBeInTheDocument();
@@ -58,7 +58,7 @@ describe('DevSessionToggle', () => {
 
 describe('useUserSession', () => {
   it('does not treat an HTML page from the SPA fallback as a session', async () => {
-    server.use(http.get('/users/me', () => HttpResponse.html('<!doctype html><html></html>')));
+    server.use(http.get('/api/users/me', () => HttpResponse.html('<!doctype html><html></html>')));
     renderWithProviders(<SessionProbe />);
 
     expect(await screen.findByText('Brak sesji')).toBeInTheDocument();

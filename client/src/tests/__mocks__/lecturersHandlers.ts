@@ -18,7 +18,7 @@ const lecturerMock = {
 };
 
 export const lecturersHandlers = [
-  http.get('/lecturers/:slug', ({ params }) => {
+  http.get('/api/lecturers/:slug', ({ params }) => {
     const slug = params.slug;
 
     if (slug !== 'jan-kowalski') {

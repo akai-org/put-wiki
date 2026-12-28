@@ -26,6 +26,14 @@
   --surface-action: oklch(0.35 0.1 275);
   --surface-action-foreground: oklch(1 0 0);
 
+  /* Colors: account page */
+  --danger: #b32d3b;
+
+  /* Colors: theme preview cards */
+  --preview-light-accent: #e8e7fa;
+  --preview-dark: #182132;
+  --preview-dark-accent: #413e7c;
+
   /* Shadows */
   --shadow-surface: 0 8px 28px rgb(24 27 72 / 0.12);
 
@@ -118,6 +126,9 @@
   --surface-action: var(--primary);
   --surface-action-foreground: var(--primary-foreground);
 
+  /* Colors: account page */
+  --danger: oklch(0.78 0.12 25);
+
   /* Shadows */
   --shadow-cta: 0px 12px 32px rgba(15, 23, 42, 0.35);
   --shadow-surface: 0 8px 28px rgb(10 12 36 / 0.35);
@@ -204,6 +215,12 @@
   --color-tag-foreground: var(--tag-foreground);
   --color-surface-action: var(--surface-action);
   --color-surface-action-foreground: var(--surface-action-foreground);
+  --color-danger: var(--danger);
+
+  /* Colors: theme preview cards */
+  --color-preview-light-accent: var(--preview-light-accent);
+  --color-preview-dark: var(--preview-dark);
+  --color-preview-dark-accent: var(--preview-dark-accent);
 
   /* Shadows */
   --shadow-header: 0 8px 24px rgb(22 41 87 / 0.07);
