@@ -1,61 +1,58 @@
-import { createFileRoute, useParams } from '@tanstack/react-router';
-import { useSuspenseQuery } from '@tanstack/react-query';
-
+import { createFileRoute, Navigate, redirect, stripSearchParams } from '@tanstack/react-router';
+import { queries as authQueries, useUserSession } from '@/features/auth';
+import { lecturerQueries } from '@/features/lecturers';
 import {
-  ContactCard,
-  BaseInfoCard,
-  AboutCard,
-  ConsultationCard,
-  LecturersCoursesCard,
-  lecturerQueries,
-} from '@/features/lecturers';
+  DEFAULT_OPINION_FILTERS,
+  opinionFiltersSchema,
+  opinionQueries,
+  type OpinionFilters,
+} from '@/features/opinions';
 import throwRouteError from '@/utils/throwRouteError';
+import { LecturerProfile } from './-LecturerProfile';
+import { LecturerProfilePending } from './-LecturerProfilePending';
 
 export const Route = createFileRoute('/lecturers/$slug')({
-  component: LecturerPage,
-  pendingComponent: LecturerPageSkeleton,
-  loader: async ({ context: { queryClient }, params: { slug } }) => {
+  validateSearch: opinionFiltersSchema,
+  search: {
+    middlewares: [stripSearchParams(DEFAULT_OPINION_FILTERS)],
+  },
+  // Lecturer profiles are available to logged-in users only.
+  loaderDeps: ({ search }) => search,
+  beforeLoad: async ({ context: { queryClient } }) => {
+    const user = await queryClient.query(authQueries.user());
+    if (!user) throw redirect({ to: '/' });
+  },
+  loader: async ({ context: { queryClient }, params: { slug }, deps: filters }) => {
+    // Not awaited: the opinions section has its own loading and error states.
+    void queryClient.prefetchQuery(opinionQueries.byLecturer(slug, filters));
+
     try {
-      return queryClient.query({
-        ...lecturerQueries.bySlug(slug),
-      });
+      await Promise.all([
+        queryClient.query(lecturerQueries.bySlug(slug)),
+        queryClient.query(lecturerQueries.courses(slug)),
+      ]);
     } catch (error) {
       throwRouteError(error);
     }
   },
+  component: LecturerPage,
+  pendingComponent: LecturerProfilePending,
 });
 
 function LecturerPage() {
-  const { slug } = useParams({ from: '/lecturers/$slug' });
-  const { data } = useSuspenseQuery(lecturerQueries.bySlug(slug));
+  const { slug } = Route.useParams();
+  const filters = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const { isLoggedIn, isLoading } = useUserSession();
 
-  return (
-    <div className="mx-auto mt-4 w-full max-w-7xl">
-      <div className="grid grid-cols-1 self-stretch md:grid-cols-[7fr_3fr]">
-        <BaseInfoCard {...data.baseInfo} />
-        <ContactCard {...data.contactInfo} />
-      </div>
-      <AboutCard description={data.description} />
-      <div className="grid grid-cols-1 self-stretch md:grid-cols-2">
-        <LecturersCoursesCard />
-        <ConsultationCard />
-      </div>
-    </div>
-  );
-}
+  // The session can also end while the page is open.
+  if (!isLoggedIn && !isLoading) {
+    return <Navigate to="/" />;
+  }
 
-function LecturerPageSkeleton() {
-  return (
-    <div aria-label="Loading lecturer" className="mx-auto mt-4 w-full max-w-7xl animate-pulse">
-      <div className="grid grid-cols-1 self-stretch md:grid-cols-[7fr_3fr]">
-        <div className="m-3 h-56 rounded-xl bg-muted" />
-        <div className="m-3 h-56 rounded-xl bg-muted" />
-      </div>
-      <div className="m-3 h-40 rounded-xl bg-muted" />
-      <div className="grid grid-cols-1 self-stretch md:grid-cols-2">
-        <div className="m-3 h-56 rounded-xl bg-muted" />
-        <div className="m-3 h-56 rounded-xl bg-muted" />
-      </div>
-    </div>
-  );
+  function handleFiltersChange(nextFilters: OpinionFilters) {
+    void navigate({ search: nextFilters, resetScroll: false });
+  }
+
+  return <LecturerProfile filters={filters} onFiltersChange={handleFiltersChange} slug={slug} />;
 }

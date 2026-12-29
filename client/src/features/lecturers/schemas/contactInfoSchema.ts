@@ -1,9 +1,10 @@
 import { z } from 'zod';
 
 export const contactInfoSchema = z.object({
-  email: z.email(),
-  phone: z.string(),
-  websiteUrl: z.url(),
+  place: z.string().nullable(),
+  officeHours: z.string().nullable(),
+  email: z.email().nullable(),
+  staffDirectoryUrl: z.httpUrl(),
 });
 
 export type ContactInfo = z.infer<typeof contactInfoSchema>;

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Manrope:wght@200..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=IBM+Plex+Mono:wght@600&family=Inter:wght@400..700&family=Manrope:wght@200..800&display=swap');
 
 @import 'tailwindcss';
 @import 'tw-animate-css';
@@ -25,6 +25,17 @@
   --tag-foreground: oklch(0.36 0.09 276);
   --surface-action: oklch(0.35 0.1 275);
   --surface-action-foreground: oklch(1 0 0);
+
+  /* Colors: course and lecturer content */
+  --content-foreground: #14213d;
+  --content-muted-foreground: #5b667c;
+  --content-accent: #413e7c;
+  --content-accent-foreground: #ffffff;
+  --content-accent-soft: #e8e7fa;
+  --content-border: #dde2ec;
+  --content-rating: #d99e36;
+  --content-danger: #b32d3b;
+  --content-hint-border: #e7ded3;
 
   /* Shadows */
   --shadow-surface: 0 8px 28px rgb(24 27 72 / 0.12);
@@ -117,6 +128,17 @@
   --tag-foreground: var(--foreground);
   --surface-action: var(--primary);
   --surface-action-foreground: var(--primary-foreground);
+
+  /* Colors: course and lecturer content (provisional, the dark design is a separate task) */
+  --content-foreground: var(--card-foreground);
+  --content-muted-foreground: var(--muted-foreground);
+  --content-accent: var(--primary);
+  --content-accent-foreground: var(--primary-foreground);
+  --content-accent-soft: var(--muted);
+  --content-border: var(--border);
+  --content-rating: #d99e36;
+  --content-danger: var(--destructive);
+  --content-hint-border: var(--border);
 
   /* Shadows */
   --shadow-cta: 0px 12px 32px rgba(15, 23, 42, 0.35);
@@ -217,6 +239,46 @@
     hsla(240, 42%, 69%, 1) 50%,
     hsla(233, 51%, 37%, 1) 90%
   );
+
+  /* Colors: course and lecturer content */
+  --color-content-foreground: var(--content-foreground);
+  --color-content-muted-foreground: var(--content-muted-foreground);
+  --color-content-accent: var(--content-accent);
+  --color-content-accent-foreground: var(--content-accent-foreground);
+  --color-content-accent-soft: var(--content-accent-soft);
+  --color-content-border: var(--content-border);
+  --color-content-rating: var(--content-rating);
+  --color-content-danger: var(--content-danger);
+  --color-content-hint-border: var(--content-hint-border);
+
+  /* Colors: text placed directly on the page gradient, which is the same in every theme */
+  --color-on-gradient: #ffffff;
+  --color-on-gradient-soft: #f6f7fa;
+  --color-on-gradient-context: #e8e7fa;
+  --color-on-gradient-muted: #5b667c;
+  --color-on-gradient-strong: #0f1b2d;
+
+  /* Fonts: course and lecturer content (custom sizes are registered in utils/cn) */
+  --font-content: 'Inter', ui-sans-serif, sans-serif, system-ui;
+  --font-label: 'IBM Plex Mono', ui-monospace, monospace;
+  --text-3xs: 0.625rem;
+  --text-2xs: 0.6875rem;
+  --text-compact: 0.8125rem;
+  --text-rating: 1.0625rem;
+  --text-card-heading: 1.1875rem;
+  --text-section-heading: 1.4375rem;
+  --text-initials: 2.5rem;
+  --tracking-label: 0.2em;
+  --tracking-initials: -3px;
+
+  /* Sizes: course and lecturer content */
+  --container-content: 73.75rem;
+  --grid-template-columns-content: minmax(0, 1fr) 17rem;
+  --grid-template-rows-content: auto 1fr;
+
+  /* Radius: course and lecturer content */
+  --radius-field: 7px;
+  --radius-panel: 12px;
 
   /* Colors: header */
   --color-search-placeholder: var(--search-placeholder);

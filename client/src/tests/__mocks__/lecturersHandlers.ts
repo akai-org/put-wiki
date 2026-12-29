@@ -1,30 +1,86 @@
 import { http, HttpResponse } from 'msw/http';
+import type { Lecturer } from '@/features/lecturers/schemas/lecturerSchema';
+import type { LecturerCourse } from '@/features/lecturers/schemas/lecturerCourseSchema';
 
-const lecturerMock = {
-  id: 67,
+export const lecturerMock: Lecturer = {
+  id: '0197a3c2-5f1e-7c4b-9d3a-2b6f8e1c4a70',
   slug: 'jan-kowalski',
   baseInfo: {
+    title: 'prof. dr hab. inż.',
     name: 'Jan Kowalski',
-    title: 'dr inż.',
-    photoUrl: 'https://placehold.co/300x300',
+    photoUrl: null,
+    fieldOfStudy: 'Informatyka',
+    areas: ['Algorytmika', 'Programowanie'],
   },
   contactInfo: {
+    place: 'ul. Przykładowa 2, pok. 1.23',
+    officeHours: 'wtorek, 11:45–13:15',
     email: 'jan.kowalski@example.com',
-    phone: '+48 600 123 456',
-    websiteUrl: 'https://github.com/akai-org/put-wiki/issues',
+    staffDirectoryUrl: 'https://put.poznan.pl',
   },
-  description:
-    'Doktor inżynier specjalizujący się w programowaniu, projektowaniu systemów informatycznych oraz tworzeniu i optymalizacji baz danych. W swojej pracy łączy wiedzę teoretyczną z praktycznym doświadczeniem, zwracając szczególną uwagę na jakość, bezpieczeństwo i skalowalność tworzonych rozwiązań. Prowadzi zajęcia obejmujące zarówno podstawy informatyki, jak i zaawansowane zagadnienia związane z tworzeniem oprogramowania. Chętnie wspiera studentów w realizacji projektów, rozwijaniu umiejętności analitycznego myślenia oraz poszukiwaniu skutecznych rozwiązań problemów technicznych.',
 };
 
+/** Lecturer without contact data, course ratings and opinions. */
+export const sparseLecturerMock: Lecturer = {
+  id: '0197a3c2-5f1e-7c4b-9d3a-2b6f8e1c4a71',
+  slug: 'adam-lesicki',
+  baseInfo: {
+    title: 'dr inż.',
+    name: 'Adam Lesicki',
+    photoUrl: null,
+    fieldOfStudy: 'Informatyka',
+    areas: [],
+  },
+  contactInfo: {
+    place: null,
+    officeHours: null,
+    email: null,
+    staffDirectoryUrl: 'https://put.poznan.pl',
+  },
+};
+
+export const lecturerCoursesMock: LecturerCourse[] = [
+  {
+    slug: 'algorytmy-i-struktury-danych',
+    name: 'Algorytmy i struktury danych',
+    fieldOfStudy: 'Informatyka',
+    degree: 'I stopień',
+    mode: 'stacjonarne',
+    semester: 2,
+    classType: 'laboratorium',
+    hours: 30,
+    rating: 4.3,
+  },
+  {
+    slug: 'programowanie-i',
+    name: 'Programowanie I',
+    fieldOfStudy: 'Informatyka',
+    degree: 'I stopień',
+    mode: 'stacjonarne',
+    semester: 1,
+    classType: 'laboratorium',
+    hours: 30,
+    rating: 4.5,
+  },
+];
+
+const lecturers: Record<string, { lecturer: Lecturer; courses: LecturerCourse[] }> = {
+  [lecturerMock.slug]: { lecturer: lecturerMock, courses: lecturerCoursesMock },
+  [sparseLecturerMock.slug]: {
+    lecturer: sparseLecturerMock,
+    courses: [{ ...lecturerCoursesMock[0], classType: 'wyklad', rating: null }],
+  },
+};
+
+const notFoundResponse = () => HttpResponse.json({ message: 'Not found' }, { status: 404 });
+
 export const lecturersHandlers = [
-  http.get('/lecturers/:slug', ({ params }) => {
-    const slug = params.slug;
-
-    if (slug !== 'jan-kowalski') {
-      return HttpResponse.json({ message: 'Not found' }, { status: 404 });
-    }
-
-    return HttpResponse.json(lecturerMock);
+  http.get<{ slug: string }>('/api/lecturers/:slug', ({ params }) => {
+    const entry = lecturers[params.slug];
+    return entry ? HttpResponse.json(entry.lecturer) : notFoundResponse();
+  }),
+  http.get<{ slug: string }>('/api/lecturers/:slug/courses', ({ params }) => {
+    const entry = lecturers[params.slug];
+    return entry ? HttpResponse.json(entry.courses) : notFoundResponse();
   }),
 ];

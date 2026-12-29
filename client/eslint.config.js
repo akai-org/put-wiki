@@ -176,9 +176,14 @@ export default defineConfig([
               except: ['./degree-courses'],
             },
             {
-              target: `./src/features/lectures`,
+              target: './src/features/lecturers',
               from: './src/features',
-              except: ['./lectures'],
+              except: ['./lecturers'],
+            },
+            {
+              target: './src/features/opinions',
+              from: './src/features',
+              except: ['./opinions'],
             },
             {
               target: './src/features/user-public-profile',

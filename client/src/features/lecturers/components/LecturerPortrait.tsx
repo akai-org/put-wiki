@@ -6,14 +6,19 @@ export interface LecturerPortraitProps {
   name: string;
   photoUrl?: string | null;
   shape?: 'square' | 'circle';
+  /** Pass an empty string when the name is already written next to the portrait. */
+  alt?: string;
   className?: string;
+  initialsClassName?: string;
 }
 
 export function LecturerPortrait({
   name,
   photoUrl,
   shape = 'square',
+  alt = name,
   className,
+  initialsClassName,
 }: LecturerPortraitProps) {
   const [failedPhotoUrl, setFailedPhotoUrl] = useState<string | null>(null);
   const trimmedPhotoUrl = photoUrl?.trim() ?? '';
@@ -30,13 +35,16 @@ export function LecturerPortrait({
     >
       {showImage ? (
         <img
-          alt={name}
+          alt={alt}
           className="size-full object-cover"
           onError={() => setFailedPhotoUrl(trimmedPhotoUrl)}
           src={trimmedPhotoUrl}
         />
       ) : (
-        <span aria-hidden="true" className="font-normal tracking-tight select-none">
+        <span
+          aria-hidden="true"
+          className={cn('font-normal tracking-tight select-none', initialsClassName)}
+        >
           {initials}
         </span>
       )}

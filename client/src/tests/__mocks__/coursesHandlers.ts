@@ -1,4 +1,5 @@
 import { http, HttpResponse } from 'msw/http';
+import { lecturerCoursesMock } from './lecturersHandlers';
 
 const coursesMock = {
   name: {
@@ -41,14 +42,21 @@ const coursesMock = {
   ],
 };
 
+/** Courses the mocked lecturers link to. */
+const courseNames: Record<string, string> = {
+  [coursesMock.slug]: coursesMock.name.pl,
+  ...Object.fromEntries(lecturerCoursesMock.map(({ slug, name }) => [slug, name])),
+};
+
 export const coursesHandlers = [
   http.get('/courses/:slug', ({ params }) => {
-    const slug = params.slug;
+    const slug = String(params.slug);
+    const name = courseNames[slug];
 
-    if (slug !== 'skibidi-sigma') {
+    if (!name) {
       return HttpResponse.json({ message: 'Not found' }, { status: 404 });
     }
 
-    return HttpResponse.json(coursesMock);
+    return HttpResponse.json({ ...coursesMock, slug, name: { pl: name, en: name } });
   }),
 ];

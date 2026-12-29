@@ -24,6 +24,8 @@ export interface FilterSelectProps {
   placeholder?: string;
   allOptionLabel?: string;
   className?: string;
+  labelClassName?: string;
+  triggerClassName?: string;
   disabled?: boolean;
 }
 
@@ -36,6 +38,8 @@ export function FilterSelect({
   placeholder,
   allOptionLabel,
   className,
+  labelClassName,
+  triggerClassName,
   disabled = false,
 }: FilterSelectProps) {
   const selectValue = value === '' && allOptionLabel ? ALL_OPTION_VALUE : value;
@@ -46,12 +50,18 @@ export function FilterSelect({
 
   return (
     <div className={cn('flex flex-col gap-2', className)}>
-      <Label className="text-xs font-medium text-surface-muted-foreground" htmlFor={id}>
+      <Label
+        className={cn('text-xs font-medium text-surface-muted-foreground', labelClassName)}
+        htmlFor={id}
+      >
         {label}
       </Label>
       <Select disabled={disabled} onValueChange={handleValueChange} value={selectValue}>
         <SelectTrigger
-          className="h-10 w-full border-surface-border bg-surface text-surface-foreground shadow-none data-placeholder:text-surface-muted-foreground data-[size=default]:h-10"
+          className={cn(
+            'h-10 w-full border-surface-border bg-surface text-surface-foreground shadow-none data-placeholder:text-surface-muted-foreground data-[size=default]:h-10',
+            triggerClassName
+          )}
           id={id}
         >
           <SelectValue placeholder={placeholder} />
