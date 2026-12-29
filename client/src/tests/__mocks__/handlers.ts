@@ -2,6 +2,7 @@ import { http, HttpResponse } from 'msw';
 import { lecturersHandlers } from './lecturersHandlers';
 import { coursesHandlers } from './coursesHandlers';
 import { degreeCoursesHandlers } from './degreeCoursesHandlers';
+import { homepageHandlers } from './homepageHandlers';
 import { userPublicProfileHandlers } from './userPublicProfileHandlers';
 
 export const handlers = [
@@ -14,6 +15,7 @@ export const handlers = [
   }),
 
   ...userPublicProfileHandlers,
+  ...homepageHandlers,
   ...lecturersHandlers,
   ...coursesHandlers,
   ...degreeCoursesHandlers,
