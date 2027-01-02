@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { withRouterDecorator } from '@/tests/utils/withRouterDecorator';
+import { withAppProvidersDecorator } from '../../../tests/utils/withAppProvidersDecorator';
 import type { Subject } from '../schemas/subjectSchema';
 import TableOfSubjects from './TableOfSubjects';
 
@@ -7,7 +7,7 @@ const meta = {
   title: 'Features/Homepage/TableOfSubjects',
   component: TableOfSubjects,
   tags: ['autodocs'],
-  decorators: [withRouterDecorator],
+  decorators: [withAppProvidersDecorator],
 } satisfies Meta<typeof TableOfSubjects>;
 
 export default meta;
