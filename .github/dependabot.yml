@@ -4,6 +4,8 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    commit-message:
+      prefix: "ci(github-actions)"
     groups:
       github-actions-minor-patch:
         patterns:
@@ -21,6 +23,8 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    commit-message:
+      prefix: "build(docker-compose)"
     groups:
       docker-compose-minor-patch:
         patterns:
@@ -38,6 +42,8 @@ updates:
     directory: "/client"
     schedule:
       interval: "weekly"
+    commit-message:
+      prefix: "build(docker-client)"
     groups:
       docker-client-minor-patch:
         patterns:
@@ -55,6 +61,8 @@ updates:
     directory: "/server"
     schedule:
       interval: "weekly"
+    commit-message:
+      prefix: "build(docker-server)"
     groups:
       docker-server-minor-patch:
         patterns:
@@ -72,6 +80,8 @@ updates:
     directory: "/client"
     schedule:
       interval: "weekly"
+    commit-message:
+      prefix: "build(client)"
     groups:
       client-bun-minor-patch:
         patterns:
@@ -89,6 +99,8 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    commit-message:
+      prefix: "chore(husky)"
     groups:
       husky-bun-minor-patch:
         patterns:
@@ -96,7 +108,7 @@ updates:
         update-types:
           - "minor"
           - "patch"
-      husky-bun-major-patch:
+      husky-bun-major:
         patterns:
           - "*"
         update-types:
@@ -106,6 +118,8 @@ updates:
     directory: "/server"
     schedule:
       interval: "weekly"
+    commit-message:
+      prefix: "build(server)"
     groups:
       server-nuget-minor-patch:
         patterns:

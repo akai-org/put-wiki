@@ -2,13 +2,15 @@ import { CalendarDays, CircleCheckBig, CircleQuestionMark } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/Tooltip';
 import type { UserPublicProfileStatusProps } from '../schemas/userPublicProfileStatusSchema';
 
-export function UserPublicProfileStatus({ joinedDate, userStatus }: UserPublicProfileStatusProps) {
+export function UserPublicProfileStatus({ joinedAt, userStatus }: UserPublicProfileStatusProps) {
+  const formattedJoinedAt = joinedAt ? new Date(joinedAt).toLocaleDateString() : '';
+
   return (
     <div className="flex justify-center gap-8">
       <p className="flex items-center gap-2">
         <CalendarDays aria-hidden="true" className="size-4" />
         <span>Dołączono</span>
-        <span className="whitespace-nowrap">{joinedDate}</span>
+        <span className="whitespace-nowrap">{formattedJoinedAt}</span>
       </p>
       <p className="relative flex items-center gap-2">
         <CircleCheckBig aria-hidden="true" className="size-4" />

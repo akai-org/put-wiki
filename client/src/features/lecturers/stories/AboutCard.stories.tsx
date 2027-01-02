@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import AboutCard from './../components/AboutCard';
+import AboutCard from '../components/profile/AboutCard';
 
 const meta = {
   title: 'Features/Lecturers/AboutCard',

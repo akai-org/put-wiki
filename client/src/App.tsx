@@ -7,6 +7,7 @@ import { ToastsProvider } from '@/components/ui/ToastsProvider';
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
 import { queryClient } from '@/lib/queryClient';
 import { TooltipProvider } from '@/components/ui/Tooltip';
+import { DevSessionToggle } from '@/features/auth';
 
 export function App() {
   return (
@@ -17,6 +18,7 @@ export function App() {
           <ToastsProvider position="top-center" />
           <TanStackRouterDevtools router={router} />
           <ReactQueryDevtools />
+          {import.meta.env.DEV ? <DevSessionToggle /> : null}
         </TooltipProvider>
       </QueryClientProvider>
     </ThemeProvider>

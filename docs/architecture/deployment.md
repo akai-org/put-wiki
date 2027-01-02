@@ -72,7 +72,7 @@ graph TD
 ## How to deploy released changes to production?
 
 > [!TIP]
-> If you are interested in the decision behind deployment process see [this ADR](./adr/DEVOPS-001_independent-versioning-and-2-step-deployment.md).
+> If you are interested in the decision behind deployment process see [this ADR](./adr/DEVOPS-001-independent-versioning-and-2-step-deployment.md).
 
 Once your changes has been merged to main, then continous delivery pipeline should automatically create client, server or both docker images with bumped versions depending on what changes you made. When CD workflow completes successfully, you can deploy your changes to production environment. 
 

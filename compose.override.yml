@@ -9,7 +9,7 @@ services:
       - UsosOAuth__CallbackUrl=http://localhost:8080/api/auth/callback
 
   pgadmin:
-    image: dpage/pgadmin4:9.19
+    image: dpage/pgadmin4:9.20
     container_name: pgadmin
     restart: always
     environment:

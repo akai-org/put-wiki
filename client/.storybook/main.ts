@@ -10,6 +10,5 @@ const config: StorybookConfig = {
     'msw-storybook-addon',
   ],
   framework: '@storybook/react-vite',
-  staticDirs: ['../public'],
 };
 export default config;

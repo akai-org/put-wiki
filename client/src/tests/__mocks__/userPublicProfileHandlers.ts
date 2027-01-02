@@ -1,10 +1,10 @@
-import { http, HttpResponse } from 'msw';
+import { http, HttpResponse } from 'msw/http';
 
 export const userPublicProfileHandlers = [
   http.get<{ nicknameSlug: string }>('/profiles/:nicknameSlug', () => {
     return HttpResponse.json({
       nickname: 'Lolek',
-      joinedDate: '2022-01-01',
+      joinedAt: '2022-01-01T00:00:00+00:00',
       userStatus: 'Aktywny',
       opinions: 10,
       reactions: 5,

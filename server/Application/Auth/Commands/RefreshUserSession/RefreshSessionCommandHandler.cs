@@ -1,0 +1,27 @@
+﻿using System.Threading;
+using System.Threading.Tasks;
+
+using Application.Abstractions;
+using Application.Errors;
+
+using FluentResults;
+
+namespace Application.Auth.Commands.RefreshUserSession;
+
+public class RefreshSessionCommandHandler(
+    IUserSessionService userSessionService,
+    IUnitOfWork unitOfWork)
+{
+    public async Task<Result<SessionTokens>> ExecuteAsync(RefreshSessionCommand cmd, CancellationToken ct)
+    {
+        var tokens = await userSessionService.RefreshSession(cmd.RefreshToken);
+        if (tokens is null)
+        {
+            return Result.Fail(new UnauthorizedError("Cannot refresh user's session"));
+        }
+
+        await unitOfWork.SaveChangesAsync(ct);
+
+        return Result.Ok(tokens);
+    }
+}
